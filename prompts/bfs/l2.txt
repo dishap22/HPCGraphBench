@@ -1,0 +1,10 @@
+Write a parallel implementation of BFS in C++ using OpenMP.
+Background:
+The graph is stored in CSR (Compressed Sparse Row) format: row_offsets[] (size n+1) gives, for vertex v, the range [row_offsets[v], row_offsets[v+1]) of indices into col_indices[] that lists v's neighbours.
+BFS proceeds in levels. Maintain a "current frontier" - the set of vertices discovered at the current distance - and build a "next frontier" from their unvisited neighbours.
+All vertices in the current frontier can be explored concurrently, since they do not depend on each other. The next frontier is only advanced to once the current frontier has been fully processed (barrier between levels).
+Multiple threads may attempt to discover the same neighbour at the same time; the visited/distance update must be handled safely to avoid vertex being added to the next frontier more than once.
+Function Signature: 
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist);
+dist[] should hold the BFS distance from source to every vertex (-1 if unreachable).
+Return only the C++ function. Do not include a driver/main function or explanation.

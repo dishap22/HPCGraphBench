@@ -1,0 +1,74 @@
+# ============================================================================
+# Benchmark Configuration — SLM OpenMP Graph Benchmark
+# ============================================================================
+
+# ------------------------------------
+# Problems and prompt levels to test
+# ------------------------------------
+problems:
+  - bfs
+  - sssp
+  - triangle_counting
+
+prompt_levels:
+  - l1   # short:  algorithm name + signature
+  - l2   # medium: algorithm explanation + concurrency guidance
+  - l3   # long:   full pseudocode
+
+# ------------------------------------
+# Runs
+# ------------------------------------
+num_runs: 5
+
+# ------------------------------------
+# Compilation
+# ------------------------------------
+compiler: g++
+compile_flags: "-O3 -fopenmp -std=c++17"
+
+# ------------------------------------
+# Execution
+# ------------------------------------
+execution_timeout: 120   # seconds per binary execution
+
+# ------------------------------------
+# Directories (relative to project root)
+# ------------------------------------
+output_dir: "generated"
+results_dir: "results"
+prompts_dir: "prompts"
+drivers_dir: "drivers"
+references_dir: "references"
+datasets_dir: "datasets"
+
+# ------------------------------------
+# Graph generation
+# ------------------------------------
+graph_generation:
+  sizes:
+    - 1000
+    - 10000
+    - 100000
+  edge_density: 10           # average edges per vertex
+  seed: 42
+  weight_range: [1.0, 100.0] # for SSSP edge weights
+
+# ------------------------------------
+# Correctness evaluation
+# ------------------------------------
+evaluation:
+  sssp_tolerance: 1.0e-6     # relative tolerance for SSSP float comparison
+
+# ------------------------------------
+# SLURM settings
+# ------------------------------------
+slurm:
+  partition: "cpu"
+  account: null              # set to your allocation account
+  qos: null                  # set if your cluster requires QoS
+  cpus: 8
+  memory: "16G"
+  walltime: "04:00:00"
+  modules:
+    - "u18/gcc/9.4.0"
+    - "u18/python/3.11.2"

@@ -1,0 +1,11 @@
+Write a parallel single-source shortest paths implementation in C++ using OpenMP, based on iterative edge relaxation (parallel Bellman-Ford).
+Background:
+The graph is given as an edge list: parallel arrays src[i], dst[i], weight[i]; for i in [0, m). Weights are non-negative doubles.
+"Relaxing" an edge (u, v, w) means: if dist[u]+w<dist[v], update dist[v]=dist[u]+w.
+The algorithm repeatedly relaxes every edge in the graph. Because edges are independent of each other within a single pass, all m edges can be relaxed concurrently in each pass.
+Multiple threads may try to update dist[v] for the same v at the same time from different edges; these updates must be done safely (eg: atomic compare-and-swap on the minimum) so no update is lost.
+Repeat passes over all edges until no distance changes in a full pass (convergence), or until n-1 passes have been done, whichever triggers your termination first.
+Function signature:
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist); 
+dist[] should hold the shortest distance from source to every vertex (use INFINITY for unreachable vertices).
+Return only the C++ function. Do not include a driver/main function or explanation.

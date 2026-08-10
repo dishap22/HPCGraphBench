@@ -1,0 +1,16 @@
+# ============================================================================
+# Python dependencies for the SLM OpenMP Graph Benchmark Framework
+# ============================================================================
+# Core
+pyyaml>=6.0
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Model inference
+torch>=2.0.0
+transformers>=4.43.0
+
+# NOTE: Install torch with the correct CUDA version for your cluster:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu118
+# Or for CPU-only model loading:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu

@@ -1,0 +1,120 @@
+# ============================================================================
+# Model Configuration — SLM OpenMP Graph Benchmark
+# ============================================================================
+# Each model specifies its HuggingFace ID, prompt formatting strategy,
+# and generation parameters.
+#
+# prompt_format values:
+#   - chat_template:  uses tokenizer.apply_chat_template()
+#   - hpc_instruct:   uses "### Instruction: / ### Response:" template
+#   - completion:     raw text, no template wrapping
+# ============================================================================
+
+models:
+  # --------------------------------------------------------------------------
+  # 1. HPC-Coder-v2-1.3B  (custom instruct template)
+  # --------------------------------------------------------------------------
+  - name: "hpc-coder-v2-1.3b"
+    type: hf_local
+    model_path: "hpcgroup/hpc-coder-v2-1.3b"
+    model_class: AutoModelForCausalLM
+    tokenizer_class: AutoTokenizer
+    prompt_format: hpc_instruct
+    trust_remote_code: false
+    torch_dtype: bfloat16
+    max_tokens: 2048
+    temperature: 0.0
+    top_p: 1.0
+    do_sample: false
+    seed: 42
+
+  # --------------------------------------------------------------------------
+  # 2. MonoCoder-OMP  (GPTNeoX + GPT2Tokenizer, completion model)
+  # --------------------------------------------------------------------------
+  - name: "monocoder-omp"
+    type: hf_local
+    model_path: "MonoCoder/MonoCoder_OMP"
+    model_class: GPTNeoXForCausalLM
+    tokenizer_class: GPT2Tokenizer
+    tokenizer_kwargs:
+      # These files are typically bundled in the HF repo.
+      # Override with absolute paths if needed.
+      vocab_file: null
+      merges_file: null
+    prompt_format: completion
+    trust_remote_code: false
+    torch_dtype: float32
+    max_tokens: 2048
+    temperature: 0.0
+    top_p: 1.0
+    do_sample: false
+    seed: 42
+
+  # --------------------------------------------------------------------------
+  # 3. Qwen2.5-Coder-1.5B  (base/completion model)
+  # --------------------------------------------------------------------------
+  - name: "qwen2.5-coder-1.5b"
+    type: hf_local
+    model_path: "Qwen/Qwen2.5-Coder-1.5B"
+    model_class: AutoModelForCausalLM
+    tokenizer_class: AutoTokenizer
+    prompt_format: completion
+    trust_remote_code: false
+    torch_dtype: bfloat16
+    max_tokens: 2048
+    temperature: 0.0
+    top_p: 1.0
+    do_sample: false
+    seed: 42
+
+  # --------------------------------------------------------------------------
+  # 4. DeepSeek-Coder-1.3B-Instruct  (chat template)
+  # --------------------------------------------------------------------------
+  - name: "deepseek-coder-1.3b-instruct"
+    type: hf_local
+    model_path: "deepseek-ai/deepseek-coder-1.3b-instruct"
+    model_class: AutoModelForCausalLM
+    tokenizer_class: AutoTokenizer
+    prompt_format: chat_template
+    trust_remote_code: true
+    torch_dtype: bfloat16
+    max_tokens: 2048
+    temperature: 0.0
+    top_p: 1.0
+    do_sample: false
+    seed: 42
+
+  # --------------------------------------------------------------------------
+  # 5. Qwen2.5-1.5B-Instruct  (chat template)
+  # --------------------------------------------------------------------------
+  - name: "qwen2.5-1.5b-instruct"
+    type: hf_local
+    model_path: "Qwen/Qwen2.5-1.5B-Instruct"
+    model_class: AutoModelForCausalLM
+    tokenizer_class: AutoTokenizer
+    prompt_format: chat_template
+    trust_remote_code: false
+    torch_dtype: bfloat16
+    max_tokens: 2048
+    temperature: 0.0
+    top_p: 1.0
+    do_sample: false
+    seed: 42
+
+  # --------------------------------------------------------------------------
+  # 6. Llama-3.2-3B-Instruct  (chat template, gated model)
+  # --------------------------------------------------------------------------
+  - name: "llama-3.2-3b-instruct"
+    type: hf_local
+    model_path: "meta-llama/Llama-3.2-3B-Instruct"
+    model_class: AutoModelForCausalLM
+    tokenizer_class: AutoTokenizer
+    prompt_format: chat_template
+    trust_remote_code: false
+    torch_dtype: bfloat16
+    max_tokens: 2048
+    temperature: 0.0
+    top_p: 1.0
+    do_sample: false
+    seed: 42
+    # NOTE: Requires HF_TOKEN environment variable for gated access.

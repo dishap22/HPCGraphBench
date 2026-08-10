@@ -1,0 +1,10 @@
+Write a parallel implementation of triangle counting in C++ using OpenMP.
+Background:
+The graph is undirected and stored in CSR format: row_offsets[] (size n+1) gives, for vertex v, the range [row_offsets[v], row_offsets[v+1]) of indices into col_indices[] listing v's neighbors. Each undirected edge appears in both endpoints' adjacency lists, and each vertex's neighbour list is sorted in ascending vertex-index order.
+A triangle is a set of three vertices {u, v, w} that are all pairwise connected. Each triangle should be counted exactly once in the final total.
+A standard way to count each triangle exactly once: only consider ordered triples u<v<w. For each vertex u, look at its neighbours v where v>u; for each such v, count how many common neighbours u and v share among vertices w>v. Since both neighbour lists are sorted, the common neighbours of u and v can be found efficiently by intersecting the two sorted lists. 
+Each vertex (and the work of intersecting its neighbours pairs) is independent of every other vertex's work, so this computation can be distributed across threads. The only shared state is the total triangle count, which every thread contributed to - that accumulation must be done safely so concurrent contributions from different threads aren't lost.
+Function signature:
+long long count_triangles(int n, int* row_offsets, int* col_indices);
+Return the total number of triangles in the graph.
+Return only the C++ function. Do not include a driver/main function or explanation.
