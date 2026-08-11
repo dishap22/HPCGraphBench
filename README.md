@@ -208,20 +208,30 @@ scp -r C:\path\to\SLM-GraphBench username@ada.iiit.ac.in:~/SLM-GraphBench
 ssh -X username@ada.iiit.ac.in
 cd ~/SLM-GraphBench
 
-# Remove carriage returns if uploaded from Windows
-sed -i 's/\r$//' slurm/run_models.slurm slurm/run_benchmark.slurm scripts/*.sh
+# Ensure log directory exists
+mkdir -p logs/slurm
+
+# Fix line endings (only if you uploaded from Windows)
+sed -i 's/\r$//' slurm/*.slurm scripts/*.sh
 ```
+
 
 **Option A: Run specific models in a single job (pass model names as argument)**:
 ```bash
 sbatch --export=ALL,MODELS="deepseek-coder-1.3b-instruct qwen2.5-coder-1.5b qwen2.5-1.5b-instruct" slurm/run_models.slurm
 ```
 
-
-**Option B: Run full benchmark across all 6 models**:
+**Option B: Run Llama-3.2 (requires HuggingFace token)**:
 ```bash
-sbatch slurm/run_benchmark.slurm
+# Pass your HF token via sbatch export:
+sbatch --export=ALL,HF_TOKEN="hf_your_token_here",MODELS="llama-3.2-3b-instruct" slurm/run_models.slurm
 ```
+
+**Option C: Run full benchmark across all 6 models**:
+```bash
+sbatch --export=ALL,HF_TOKEN="hf_your_token_here" slurm/run_benchmark.slurm
+```
+
 
 ### 3. Monitor Job Logs
 
