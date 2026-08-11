@@ -1,0 +1,95 @@
+#!/bin/bash
+# ============================================================================
+# SLURM Job: Custom Model Benchmark Runner
+# ============================================================================
+# Runs the benchmark pipeline for one or more requested models in a single job.
+#
+# Usage examples:
+#   1. Single model:
+#      sbatch --export=ALL,MODELS="deepseek-coder-1.3b-instruct" slurm/run_models.slurm
+#
+#   2. Multiple models:
+#      sbatch --export=ALL,MODELS="deepseek-coder-1.3b-instruct qwen2.5-coder-1.5b qwen2.5-1.5b-instruct" slurm/run_models.slurm
+# ============================================================================
+
+
+#SBATCH --job-name=graph-bench-models
+#SBATCH --output=logs/slurm/models_%j.out
+#SBATCH --error=logs/slurm/models_%j.err
+#SBATCH -A research
+#SBATCH --qos=low
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=16G
+#SBATCH --time=04:00:00
+
+set -euo pipefail
+
+# Check argument
+if [ -z "${MODELS:-}" ]; then
+    echo "ERROR: MODELS environment variable is not set."
+    echo "Usage: sbatch --export=ALL,MODELS=\"model1 model2 ...\" slurm/run_models.slurm"
+    exit 1
+fi
+
+# Convert commas to spaces if present
+MODELS_LIST=$(echo "$MODELS" | tr ',' ' ')
+
+echo "============================================"
+echo "Job ID:        $SLURM_JOB_ID"
+echo "Job Name:      $SLURM_JOB_NAME"
+echo "Requested:     $MODELS_LIST"
+echo "Node:          $(hostname)"
+echo "Start Time:    $(date)"
+echo "============================================"
+
+# ---- Module Loading ----
+module load u22/python/3.12.4
+
+# ---- Environment Setup ----
+VENV_DIR="${VENV_DIR:-venv}"
+if [ ! -d "$VENV_DIR" ]; then
+    echo "Creating virtualenv with Python 3.12..."
+    python3 -m venv "$VENV_DIR"
+fi
+
+source "$VENV_DIR/bin/activate"
+echo "Activated virtualenv: $VENV_DIR ($(python --version))"
+
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
+mkdir -p logs/slurm
+
+# ---- Step 0: Ensure graphs & reference outputs exist ----
+if [ ! -d "datasets/bfs" ]; then
+    echo "=== Generating test graphs ==="
+    python scripts/generate_graphs.py --config configs/benchmark.yaml
+fi
+
+if [ ! -f "datasets/bfs/expected_1000.txt" ]; then
+    echo "=== Generating reference outputs ==="
+    bash scripts/generate_reference_outputs.sh
+fi
+
+# ---- Run specified models sequentially in this single job ----
+for model in $MODELS_LIST; do
+    echo ""
+    echo "============================================================"
+    echo " Running benchmark for model: $model"
+    echo "============================================================"
+    python scripts/benchmark.py \
+        --config configs/benchmark.yaml \
+        --models configs/models.yaml \
+        --model "$model"
+done
+
+echo ""
+echo "============================================================"
+echo " Summarizing benchmark results..."
+echo "============================================================"
+python scripts/summarize.py
+
+echo ""
+echo "============================================"
+echo "Benchmark complete at $(date)"
+echo "============================================"

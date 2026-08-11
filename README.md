@@ -203,23 +203,41 @@ rsync -avz ./ username@ada.iiit.ac.in:~/SLM-GraphBench
 scp -r C:\path\to\SLM-GraphBench username@ada.iiit.ac.in:~/SLM-GraphBench
 ```
 
-### 2. Connect & Submit SLURM Job
+### 2. Connect & Submit SLURM Benchmark Job
 ```bash
 ssh -X username@ada.iiit.ac.in
 cd ~/SLM-GraphBench
 
 # Remove carriage returns if uploaded from Windows
-sed -i 's/\r$//' slurm/run_benchmark.slurm scripts/*.sh
+sed -i 's/\r$//' slurm/run_models.slurm slurm/run_benchmark.slurm scripts/*.sh
+```
 
-# Submit job to SLURM
+**Option A: Run specific models in a single job (pass model names as argument)**:
+```bash
+sbatch --export=ALL,MODELS="deepseek-coder-1.3b-instruct qwen2.5-coder-1.5b qwen2.5-1.5b-instruct" slurm/run_models.slurm
+```
+
+
+**Option B: Run full benchmark across all 6 models**:
+```bash
 sbatch slurm/run_benchmark.slurm
 ```
 
 ### 3. Monitor Job Logs
+
 ```bash
+# Check queue status
 squeue -u $USER
-tail -f logs/slurm/benchmark_*.out
+
+# Watch live output (use models_*.out for specific models, or benchmark_*.out for full benchmark)
+tail -f logs/slurm/models_*.out
+# or: tail -f logs/slurm/benchmark_*.out
+
+# View error logs if needed
+cat logs/slurm/*.err
 ```
+
+
 
 
 ## Running Individual Steps

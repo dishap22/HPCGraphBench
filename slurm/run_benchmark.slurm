@@ -12,8 +12,9 @@
 # ============================================================================
 
 #SBATCH --job-name=graph-bench-full
-#SBATCH --output=slurm-%j.out
-#SBATCH --error=slurm-%j.err
+#SBATCH --output=logs/slurm/benchmark_%j.out
+#SBATCH --error=logs/slurm/benchmark_%j.err
+
 
 #SBATCH -A research
 #SBATCH --qos=low
