@@ -12,17 +12,17 @@
 # ============================================================================
 
 #SBATCH --job-name=graph-bench-full
-#SBATCH --output=logs/slurm/benchmark_%j.out
-#SBATCH --error=logs/slurm/benchmark_%j.err
-#SBATCH --partition=cpu
+#SBATCH --output=slurm-%j.out
+#SBATCH --error=slurm-%j.err
+
+#SBATCH -A research
+#SBATCH --qos=low
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=16G
-#SBATCH --time=04:00:00
-## Uncomment and set these if required by your cluster:
-## #SBATCH --account=YOUR_ACCOUNT
-## #SBATCH --qos=YOUR_QOS
+#SBATCH --time=06:00:00
+
 
 set -euo pipefail
 
@@ -36,17 +36,27 @@ echo "CPUs:          $SLURM_CPUS_PER_TASK"
 echo "============================================"
 
 # ---- Module Loading ----
-module purge
-module load u18/gcc/9.4.0
-module load u18/python/3.11.2
+module load u22/python/3.12.4
 
 # ---- Environment Setup ----
-# Activate virtual environment if it exists.
+export HF_TOKEN="${HF_TOKEN:-$HUGGING_FACE_HUB_TOKEN}"
+
 VENV_DIR="${VENV_DIR:-venv}"
-if [ -d "$VENV_DIR" ]; then
-    source "$VENV_DIR/bin/activate"
-    echo "Activated virtualenv: $VENV_DIR"
+if [ ! -d "$VENV_DIR" ]; then
+    echo "Creating virtualenv with Python 3.12..."
+    python3 -m venv "$VENV_DIR"
 fi
+
+
+source "$VENV_DIR/bin/activate"
+echo "Activated virtualenv: $VENV_DIR ($(python --version))"
+
+# Install requirements if packages are missing
+if ! python -c "import yaml, torch, transformers" 2>/dev/null; then
+    echo "Installing requirements..."
+    pip install --no-cache-dir -r requirements.txt || python -m pip install -r requirements.txt
+fi
+
 
 # Set OpenMP threads to match SLURM allocation.
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
@@ -68,6 +78,7 @@ if [ ! -f "datasets/bfs/expected_1000.txt" ]; then
     echo "=== Generating reference outputs ==="
     bash scripts/generate_reference_outputs.sh
 fi
+
 
 # ---- Step 1-4: Run full benchmark ----
 echo ""

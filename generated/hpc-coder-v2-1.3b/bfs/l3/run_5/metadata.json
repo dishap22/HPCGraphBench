@@ -1,0 +1,18 @@
+{
+  "model": "hpc-coder-v2-1.3b",
+  "problem": "bfs",
+  "prompt_level": "l3",
+  "run": 5,
+  "timestamp": "2026-08-10T19:40:43.547450+00:00",
+  "generation_time": 89.44927901308984,
+  "code_extracted": true,
+  "prompt_tokens": 291,
+  "output_tokens": 588,
+  "compile_success": null,
+  "compile_time": null,
+  "execution_success": null,
+  "execution_time": null,
+  "timed_out": null,
+  "output_correct": null,
+  "correctness_details": null
+}

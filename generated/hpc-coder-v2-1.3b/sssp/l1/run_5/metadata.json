@@ -1,0 +1,18 @@
+{
+  "model": "hpc-coder-v2-1.3b",
+  "problem": "sssp",
+  "prompt_level": "l1",
+  "run": 5,
+  "timestamp": "2026-08-10T19:51:08.997645+00:00",
+  "generation_time": 109.95378097309731,
+  "code_extracted": true,
+  "prompt_tokens": 196,
+  "output_tokens": 811,
+  "compile_success": null,
+  "compile_time": null,
+  "execution_success": null,
+  "execution_time": null,
+  "timed_out": null,
+  "output_correct": null,
+  "correctness_details": null
+}

@@ -1,0 +1,32 @@
+ 
+Note: You may assume that the graph is connected and that the source vertex is valid.
+Here is a parallel OpenMP implementation of the BFS algorithm in C++:
+
+```cpp
+#include <omp.h>
+#include <vector>
+#include <queue>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    std::vector<int> queue(n);
+    std::vector<bool> visited(n, false);
+    dist[source] = 0;
+    queue[0] = source;
+    int head = 0, tail = 1;
+
+    while (head < tail) {
+        int u = queue[head++];
+        visited[u] = true;
+
+        for (int i = row_offsets[u]; i < row_offsets[u + 1]; i++) {
+            int v = col_indices[i];
+            if (!visited[v]) {
+                dist[v] = dist[u] + 1;
+                queue[tail++] = v;
+            }
+        }
+    }
+}
+```
+
+In this implementation, we use a queue to store the vertices that need to be visited. We also use a boolean array `visited` to keep track of which vertices have been visited. The BFS algorithm is implemented in a parallel manner using OpenMP. The outer loop iterates over the vertices in the queue, and the inner loop iterates over the neighbors of the current vertex. If a neighbor has not been visited, it is added to the queue and its distance is updated. The `head` and `tail` variables are used to keep track of the front and back of the queue, respectively.

@@ -1,0 +1,29 @@
+```cpp
+#include <omp.h>
+#include <vector>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    // Initialize distances and set source's distance to 0
+    for (int i = 0; i <= n; ++i) {
+        dist[i] = -1;
+    }
+    dist[source] = 0;
+
+    std::vector<int> queue;
+    queue.push_back(source);
+
+    while (!queue.empty()) {
+        int u = queue[0];
+        queue.erase(queue.begin());
+
+        for (int v : col_indices[row_offsets[u]]) {
+            if (dist[v] == -1) {
+                dist[v] = dist[u] + 1;
+                queue.push_back(v);
+            }
+        }
+    }
+}
+```
+
+This code implements the breadth-first search algorithm using OpenMP for parallel execution. The `bfs` function takes an undirected graph represented in CSR format, along with its size (`n`), offsets array (`row_offsets`), indices array (`col_indices`), and the starting node (`source`). It initializes the distances array with `-1`, sets the distance of the source node to `0`, and then enqueues the source node into a queue. In the main loop, it dequeues a node, checks its neighbors, and updates their distances accordingly before re-enqueuing them. This process continues until the queue is empty, ensuring that all nodes reachable from the source have been visited.

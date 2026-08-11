@@ -1,0 +1,18 @@
+{
+  "model": "hpc-coder-v2-1.3b",
+  "problem": "triangle_counting",
+  "prompt_level": "l1",
+  "run": 3,
+  "timestamp": "2026-08-10T20:03:40.547809+00:00",
+  "generation_time": 70.42026038095355,
+  "code_extracted": true,
+  "prompt_tokens": 181,
+  "output_tokens": 513,
+  "compile_success": null,
+  "compile_time": null,
+  "execution_success": null,
+  "execution_time": null,
+  "timed_out": null,
+  "output_correct": null,
+  "correctness_details": null
+}

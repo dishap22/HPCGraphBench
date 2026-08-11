@@ -1,0 +1,18 @@
+{
+  "model": "deepseek-coder-1.3b-instruct",
+  "problem": "bfs",
+  "prompt_level": "l3",
+  "run": 2,
+  "timestamp": "2026-08-10T21:44:39.048571+00:00",
+  "generation_time": 76.06908228783868,
+  "code_extracted": true,
+  "prompt_tokens": 346,
+  "output_tokens": 438,
+  "compile_success": null,
+  "compile_time": null,
+  "execution_success": null,
+  "execution_time": null,
+  "timed_out": null,
+  "output_correct": null,
+  "correctness_details": null
+}

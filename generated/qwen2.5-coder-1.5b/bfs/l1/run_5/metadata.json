@@ -1,0 +1,18 @@
+{
+  "model": "qwen2.5-coder-1.5b",
+  "problem": "bfs",
+  "prompt_level": "l1",
+  "run": 5,
+  "timestamp": "2026-08-10T20:48:03.714178+00:00",
+  "generation_time": 341.62697654101066,
+  "code_extracted": false,
+  "prompt_tokens": 102,
+  "output_tokens": 2048,
+  "compile_success": null,
+  "compile_time": null,
+  "execution_success": null,
+  "execution_time": null,
+  "timed_out": null,
+  "output_correct": null,
+  "correctness_details": null
+}

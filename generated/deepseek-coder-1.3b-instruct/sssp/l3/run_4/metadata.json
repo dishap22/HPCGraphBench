@@ -1,0 +1,18 @@
+{
+  "model": "deepseek-coder-1.3b-instruct",
+  "problem": "sssp",
+  "prompt_level": "l3",
+  "run": 4,
+  "timestamp": "2026-08-10T22:10:16.523265+00:00",
+  "generation_time": 88.46992980898358,
+  "code_extracted": true,
+  "prompt_tokens": 301,
+  "output_tokens": 589,
+  "compile_success": null,
+  "compile_time": null,
+  "execution_success": null,
+  "execution_time": null,
+  "timed_out": null,
+  "output_correct": null,
+  "correctness_details": null
+}

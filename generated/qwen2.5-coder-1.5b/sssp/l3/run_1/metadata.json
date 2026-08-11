@@ -1,0 +1,18 @@
+{
+  "model": "qwen2.5-coder-1.5b",
+  "problem": "sssp",
+  "prompt_level": "l3",
+  "run": 1,
+  "timestamp": "2026-08-10T21:01:24.754668+00:00",
+  "generation_time": 339.34475771686994,
+  "code_extracted": false,
+  "prompt_tokens": 200,
+  "output_tokens": 2048,
+  "compile_success": null,
+  "compile_time": null,
+  "execution_success": null,
+  "execution_time": null,
+  "timed_out": null,
+  "output_correct": null,
+  "correctness_details": null
+}

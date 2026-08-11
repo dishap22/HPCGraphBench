@@ -1,0 +1,18 @@
+{
+  "model": "deepseek-coder-1.3b-instruct",
+  "problem": "triangle_counting",
+  "prompt_level": "l3",
+  "run": 3,
+  "timestamp": "2026-08-10T22:30:40.996038+00:00",
+  "generation_time": 105.88275648211129,
+  "code_extracted": true,
+  "prompt_tokens": 439,
+  "output_tokens": 606,
+  "compile_success": null,
+  "compile_time": null,
+  "execution_success": null,
+  "execution_time": null,
+  "timed_out": null,
+  "output_correct": null,
+  "correctness_details": null
+}

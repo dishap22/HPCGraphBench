@@ -156,51 +156,71 @@ python scripts/summarize.py
 #   results/benchmark_results.json
 ```
 
-## Running on HPC (SLURM)
+## Running Locally
 
-### Setup on the Cluster
-
+### On Linux / macOS (Bash)
 ```bash
-# Load modules
-module load u18/gcc/9.4.0
-module load u18/python/3.11.2
-
-# Create and activate virtualenv
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 
-# Generate graphs and reference outputs
-python scripts/generate_graphs.py
+# Generate graphs & reference outputs
+python scripts/generate_graphs.py --config configs/benchmark.yaml
 bash scripts/generate_reference_outputs.sh
+
+# Run benchmark (e.g. single model & problem)
+python scripts/benchmark.py --model hpc-coder-v2-1.3b --problem bfs
 ```
 
-### Submit Jobs
+### On Windows (PowerShell)
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 
+# Generate graphs & reference outputs
+python scripts/generate_graphs.py --config configs/benchmark.yaml
+.\scripts\generate_reference_outputs.ps1
+
+# Run benchmark (e.g. single model & problem)
+python scripts/benchmark.py --model hpc-coder-v2-1.3b --problem bfs
+```
+
+---
+
+## Running on IIIT Ada HPC Cluster (SLURM)
+
+### 1. Upload Project to Ada
+Connect to IIIT VPN, then copy the project directory to Ada:
+
+**From Linux:**
 ```bash
-# Full benchmark
-sbatch slurm/run_benchmark.slurm
-
-# Per-model (submit all 6 as separate jobs)
-for model in hpc-coder-v2-1.3b monocoder-omp qwen2.5-coder-1.5b \
-             deepseek-coder-1.3b-instruct qwen2.5-1.5b-instruct \
-             llama-3.2-3b-instruct; do
-    sbatch --export=MODEL=$model slurm/run_model.slurm
-done
-
-# Per-problem
-sbatch --export=PROBLEM=bfs slurm/run_problem.slurm
-sbatch --export=PROBLEM=sssp slurm/run_problem.slurm
-sbatch --export=PROBLEM=triangle_counting slurm/run_problem.slurm
+rsync -avz ./ username@ada.iiit.ac.in:~/SLM-GraphBench
 ```
 
-### Monitor Jobs
+**From Windows PowerShell:**
+```powershell
+scp -r C:\path\to\SLM-GraphBench username@ada.iiit.ac.in:~/SLM-GraphBench
+```
 
+### 2. Connect & Submit SLURM Job
+```bash
+ssh -X username@ada.iiit.ac.in
+cd ~/SLM-GraphBench
+
+# Remove carriage returns if uploaded from Windows
+sed -i 's/\r$//' slurm/run_benchmark.slurm scripts/*.sh
+
+# Submit job to SLURM
+sbatch slurm/run_benchmark.slurm
+```
+
+### 3. Monitor Job Logs
 ```bash
 squeue -u $USER
-sacct -j <job_id>
-cat logs/slurm/benchmark_<job_id>.out
+tail -f logs/slurm/benchmark_*.out
 ```
+
 
 ## Running Individual Steps
 
