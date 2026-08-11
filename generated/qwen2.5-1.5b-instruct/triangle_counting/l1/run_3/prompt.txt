@@ -1,6 +1,0 @@
-Write a parallel implementation of triangle counting in C++ using OpenMP.
-Graph representation: undirected graph in CSR format, with row_offsets[] (size n+1) and col_indices[] (size=2*number of edges, since each edge appears in both endpoints' adjacency lists). Each vertex's neighbour list is sorted in ascending order.
-Function signature:
-long long count_triangles(int n, int* row_offsets, int* col_indices);
-Return the total number of triangles in the graph.
-Return only the C++ function. Do not include a driver/main function or explanation.

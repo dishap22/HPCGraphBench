@@ -1,0 +1,32 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <omp.h>
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    long long num_triangles = 0;
+    
+    #pragma omp parallel for reduction(+:num_triangles)
+    for (int i = 0; i < n; ++i) {
+        // Get the start and end indices of the current vertex's neighbours
+        int start = row_offsets[i];
+        int end = row_offsets[i + 1];
+        
+        // Iterate over all pairs of neighbours
+        for (int j = start; j < end - 1; ++j) {
+            for (int k = j + 1; k < end; ++k) {
+                // Check if the two neighbours form a triangle with the current vertex
+                if (col_indices[j] == col_indices[k]) {
+                    num_triangles++;
+                }
+            }
+        }
+    }
+    
+    return num_triangles;
+}
+```
+
+This parallel implementation uses OpenMP to distribute the workload across multiple threads. The `#pragma omp parallel for` directive divides the vertices into chunks that can be processed independently. The `reduction(+:num_triangles)` clause ensures that the sum of triangles counted by each thread is accumulated correctly.
+
+The nested loops iterate over all possible pairs of neighbours for each vertex. If the two neighbours share the same column index (indicating they form a triangle), the counter `num_triangles` is incremented. This approach efficiently counts the triangles in an undirected graph represented in CSR format.

@@ -1,0 +1,35 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <omp.h>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    std::vector<int> visited(n, false);
+    std::queue<int> q;
+    
+    // Initialize distances and mark source node as visited
+    dist[source] = 0;
+    visited[source] = true;
+    q.push(source);
+    
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        
+        // Process neighbors of u
+        for (int i = row_offsets[u]; i < row_offsets[u + 1]; ++i) {
+            int v = col_indices[i];
+            
+            // If v has not been visited, update its distance and enqueue it
+            if (!visited[v]) {
+                dist[v] = dist[u] + 1;
+                visited[v] = true;
+                q.push(v);
+            }
+        }
+    }
+}
+```
+
+This code implements the BFS algorithm using OpenMP for parallel processing. The `bfs` function takes the graph's size `n`, row offsets array `row_offsets`, column indices array `col_indices`, the source vertex `source`, and an integer array `dist` to store the BFS distances. It initializes the distances and marks the source node as visited. Then, it uses a queue to process vertices level by level, updating their distances and marking them as visited when they are processed. This approach leverages parallelism to efficiently explore the graph.

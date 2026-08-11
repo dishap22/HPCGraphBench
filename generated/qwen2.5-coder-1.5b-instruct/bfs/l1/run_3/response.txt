@@ -1,0 +1,27 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <omp.h>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    std::vector<bool> visited(n, false);
+    std::vector<int> queue;
+    queue.push_back(source);
+    visited[source] = true;
+
+#pragma omp parallel for
+    for (int i = 0; i < queue.size(); ++i) {
+        int u = queue[i];
+        for (int j = row_offsets[u]; j < row_offsets[u + 1]; ++j) {
+            int v = col_indices[j];
+            if (!visited[v]) {
+                visited[v] = true;
+                queue.push_back(v);
+                dist[v] = dist[u] + 1;
+            }
+        }
+    }
+}
+```
+
+This solution uses OpenMP to parallelize the BFS traversal. The `bfs` function initializes a boolean array `visited` to keep track of which vertices have been visited, and an integer array `queue` to store the vertices that need to be processed next. It then iterates over the vertices in the queue, marking them as visited and adding their neighbors to the queue if they haven't been visited yet. The BFS distance is updated for each neighbor based on the current vertex's distance. This approach leverages the parallelism provided by OpenMP to speed up the BFS traversal, especially for large graphs.

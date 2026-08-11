@@ -4,15 +4,14 @@ A production-quality framework for evaluating Small Language Models (SLMs) on pa
 
 ## Overview
 
-This framework evaluates **6 language models** across **3 graph problems** and **3 prompt difficulty levels**, measuring their ability to generate correct, parallel C++ code.
+This framework evaluates **5 language models** across **3 graph problems** and **3 prompt difficulty levels**, measuring their ability to generate correct, parallel C++ code.
 
 ### Models
 
 | Model | HuggingFace ID | Type |
 |-------|---------------|------|
 | HPC-Coder-v2-1.3B | `hpcgroup/hpc-coder-v2-1.3b` | Instruct (custom) |
-| MonoCoder-OMP | `MonoCoder/MonoCoder_OMP` | Completion |
-| Qwen2.5-Coder-1.5B | `Qwen/Qwen2.5-Coder-1.5B` | Completion |
+| Qwen2.5-Coder-1.5B-Instruct | `Qwen/Qwen2.5-Coder-1.5B-Instruct` | Instruct (chat) |
 | DeepSeek-Coder-1.3B | `deepseek-ai/deepseek-coder-1.3b-instruct` | Instruct (chat) |
 | Qwen2.5-1.5B-Instruct | `Qwen/Qwen2.5-1.5B-Instruct` | Instruct (chat) |
 | Llama-3.2-3B-Instruct | `meta-llama/Llama-3.2-3B-Instruct` | Instruct (chat) |
@@ -216,20 +215,23 @@ sed -i 's/\r$//' slurm/*.slurm scripts/*.sh
 ```
 
 
-**Option A: Run specific models in a single job (pass model names as argument)**:
+**Option A: Run specific models in a single job**:
 ```bash
-sbatch --export=ALL,MODELS="deepseek-coder-1.3b-instruct qwen2.5-coder-1.5b qwen2.5-1.5b-instruct" slurm/run_models.slurm
+export MODELS="qwen2.5-coder-1.5b-instruct qwen2.5-1.5b-instruct"
+sbatch --export=ALL slurm/run_models.slurm
 ```
 
 **Option B: Run Llama-3.2 (requires HuggingFace token)**:
 ```bash
-# Pass your HF token via sbatch export:
-sbatch --export=ALL,HF_TOKEN="hf_your_token_here",MODELS="llama-3.2-3b-instruct" slurm/run_models.slurm
+export MODELS="llama-3.2-3b-instruct"
+export HF_TOKEN="hf_your_token_here"
+sbatch --export=ALL slurm/run_models.slurm
 ```
 
-**Option C: Run full benchmark across all 6 models**:
+**Option C: Run full benchmark across all 5 models**:
 ```bash
-sbatch --export=ALL,HF_TOKEN="hf_your_token_here" slurm/run_benchmark.slurm
+export HF_TOKEN="hf_your_token_here"
+sbatch --export=ALL slurm/run_benchmark.slurm
 ```
 
 

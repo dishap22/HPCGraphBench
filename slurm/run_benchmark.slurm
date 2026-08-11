@@ -44,6 +44,19 @@ module load u22/python/3.12.4
 # ---- Environment Setup ----
 export HF_TOKEN="${HF_TOKEN:-$HUGGING_FACE_HUB_TOKEN}"
 
+# Use Ada's high-capacity local compute node storage (/ssd_scratch or /scratch) to avoid filling /home quota (25 GB limit)
+if [ -d "/ssd_scratch" ]; then
+    export HF_HOME="/ssd_scratch/$USER/hf_cache"
+elif [ -d "/scratch" ]; then
+    export HF_HOME="/scratch/$USER/hf_cache"
+elif [ -d "/share1/$USER" ]; then
+    export HF_HOME="/share1/$USER/hf_cache"
+else
+    export HF_HOME="${TMPDIR:-/tmp}/${USER}_hf_cache"
+fi
+mkdir -p "$HF_HOME"
+echo "HF_HOME cache path: $HF_HOME"
+
 VENV_DIR="${VENV_DIR:-venv}"
 if [ ! -d "$VENV_DIR" ]; then
     echo "Creating virtualenv with Python 3.12..."

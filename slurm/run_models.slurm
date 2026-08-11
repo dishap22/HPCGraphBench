@@ -6,10 +6,12 @@
 #
 # Usage examples:
 #   1. Single model:
-#      sbatch --export=ALL,MODELS="deepseek-coder-1.3b-instruct" slurm/run_models.slurm
+#      export MODELS="deepseek-coder-1.3b-instruct"
+#      sbatch --export=ALL slurm/run_models.slurm
 #
 #   2. Multiple models:
-#      sbatch --export=ALL,MODELS="deepseek-coder-1.3b-instruct qwen2.5-coder-1.5b qwen2.5-1.5b-instruct" slurm/run_models.slurm
+#      export MODELS="qwen2.5-coder-1.5b-instruct qwen2.5-1.5b-instruct"
+#      sbatch --export=ALL slurm/run_models.slurm
 # ============================================================================
 
 
@@ -50,6 +52,19 @@ echo "============================================"
 module load u22/python/3.12.4
 
 # ---- Environment Setup ----
+# Use Ada's high-capacity local compute node storage (/ssd_scratch or /scratch) to avoid filling /home quota (25 GB limit)
+if [ -d "/ssd_scratch" ]; then
+    export HF_HOME="/ssd_scratch/$USER/hf_cache"
+elif [ -d "/scratch" ]; then
+    export HF_HOME="/scratch/$USER/hf_cache"
+elif [ -d "/share1/$USER" ]; then
+    export HF_HOME="/share1/$USER/hf_cache"
+else
+    export HF_HOME="${TMPDIR:-/tmp}/${USER}_hf_cache"
+fi
+mkdir -p "$HF_HOME"
+echo "HF_HOME cache path: $HF_HOME"
+
 VENV_DIR="${VENV_DIR:-venv}"
 if [ ! -d "$VENV_DIR" ]; then
     echo "Creating virtualenv with Python 3.12..."

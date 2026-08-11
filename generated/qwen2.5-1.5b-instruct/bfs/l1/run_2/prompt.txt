@@ -1,6 +1,0 @@
-Write a parallel implementation of frontier-based BFS in C++ using OpenMP.
-Graph Representation: CSR format with arrays row_offsets[] (size n+1) and col_indices[] (size=number of edges).
-Function Signature: 
-void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist);
-dist[] should hold the BFS distance from source to every vertex (-1 if unreachable).
-Return only the C++ function. Do not include a driver/main function or explanation.

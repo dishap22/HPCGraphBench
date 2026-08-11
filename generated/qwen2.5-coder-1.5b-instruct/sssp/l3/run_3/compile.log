@@ -1,0 +1,25 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_3/binary generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_3/assembled.cpp
+Return code: 1
+Compile time: 0.390s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_3/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_3/assembled.cpp:5:23: error: ‘numeric_limits’ is not a member of ‘std’
+    5 | #define INFINITY std::numeric_limits<double>::max()
+      |                       ^~~~~~~~~~~~~~
+generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_3/assembled.cpp:10:19: note: in expansion of macro ‘INFINITY’
+   10 |         dist[i] = INFINITY;
+      |                   ^~~~~~~~
+generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_3/assembled.cpp:5:38: error: expected primary-expression before ‘double’
+    5 | #define INFINITY std::numeric_limits<double>::max()
+      |                                      ^~~~~~
+generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_3/assembled.cpp:10:19: note: in expansion of macro ‘INFINITY’
+   10 |         dist[i] = INFINITY;
+      |                   ^~~~~~~~
+generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_3/assembled.cpp:38:13: error: invalid exit from OpenMP structured block
+   38 |             return;
+      |             ^~~~~~
+

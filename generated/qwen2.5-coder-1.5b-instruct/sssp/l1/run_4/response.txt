@@ -1,0 +1,46 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <omp.h>
+
+#define INFINITY 1e9
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    // Initialize distances to infinity except the source vertex
+    for (int i = 0; i < n; ++i) {
+        if (i == source) {
+            dist[i] = 0;
+        } else {
+            dist[i] = INFINITY;
+        }
+    }
+
+    // Use OpenMP to perform the Bellman-Ford algorithm in parallel
+#pragma omp parallel for reduction(min:dist[])
+    for (int k = 0; k < n - 1; ++k) {
+        for (int i = 0; i < m; ++i) {
+            int u = src[i];
+            int v = dst[i];
+            double w = weight[i];
+
+            if (dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+            }
+        }
+    }
+
+    // Check for negative cycles
+    for (int i = 0; i < m; ++i) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+
+        if (dist[u] + w < dist[v]) {
+            std::cout << "Graph contains a negative cycle." << std::endl;
+            return;
+        }
+    }
+}
+```
+
+This code snippet defines a parallel implementation of the Bellman-Ford single-source shortest paths algorithm in C++. It uses OpenMP to distribute the workload across multiple threads, which can significantly speed up the computation on multi-core processors. The `ssp` function initializes the distances to infinity except for the source vertex and then iteratively relaxes the edges to find the shortest paths. After the main loop, it checks for any negative cycles in the graph to ensure that the algorithm terminates correctly.

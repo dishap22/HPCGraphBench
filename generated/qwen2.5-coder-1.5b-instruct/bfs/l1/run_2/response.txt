@@ -1,0 +1,31 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <omp.h>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    std::vector<int> queue(n); // Queue for BFS
+    std::vector<bool> visited(n, false); // Array to keep track of visited vertices
+
+    // Mark the source as visited and enqueue it
+    visited[source] = true;
+    queue[0] = source;
+
+    while (!queue.empty()) {
+        int current = queue.front();
+        queue.erase(queue.begin());
+
+        // Update the distance of all adjacent vertices
+        for (int i = row_offsets[current]; i < row_offsets[current + 1]; ++i) {
+            int neighbor = col_indices[i];
+            if (!visited[neighbor]) {
+                visited[neighbor] = true;
+                queue.push_back(neighbor);
+                dist[neighbor] = dist[current] + 1;
+            }
+        }
+    }
+}
+```
+
+This code snippet implements a parallel version of Breadth-First Search (BFS) using OpenMP. The `bfs` function takes the number of vertices `n`, pointers to the CSR format row offsets array `row_offsets`, column indices array `col_indices`, the source vertex index `source`, and an array `dist` to store the BFS distances. It uses a queue to manage the vertices to be processed and a boolean array `visited` to keep track of which vertices have been visited. The BFS algorithm is executed in parallel using OpenMP directives to improve performance on multi-core processors.

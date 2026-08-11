@@ -1,0 +1,37 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <omp.h>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    std::vector<bool> visited(n, false);
+    std::vector<int> next_frontier;
+    std::vector<int> current_frontier;
+
+    // Initialize the source node
+    visited[source] = true;
+    current_frontier.push_back(source);
+
+    while (!current_frontier.empty()) {
+        next_frontier.clear();
+
+        #pragma omp parallel for
+        for (int i : current_frontier) {
+            for (int j = row_offsets[i]; j < row_offsets[i + 1]; ++j) {
+                int neighbor = col_indices[j];
+                if (!visited[neighbor]) {
+                    visited[neighbor] = true;
+                    next_frontier.push_back(neighbor);
+                }
+            }
+        }
+
+        // Barrier to ensure all threads have completed processing the current frontier before advancing to the next level
+        #pragma omp barrier
+
+        current_frontier.swap(next_frontier);
+    }
+}
+```
+
+This solution uses OpenMP to parallelize the exploration of the graph. Each thread processes one element of the `current_frontier` vector concurrently. After processing all elements in the current frontier, it swaps the `current_frontier` with the `next_frontier`, effectively moving to the next level of the BFS tree. This ensures that all vertices at the current level are processed concurrently, and the barriers help synchronize the progress across different threads.

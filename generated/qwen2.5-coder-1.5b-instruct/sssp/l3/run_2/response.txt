@@ -1,0 +1,27 @@
+```cpp
+#include <omp.h>
+#include <limits>
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    #pragma omp parallel for reduction(min:dist[*])
+    for (int i = 0; i < n; ++i) {
+        dist[i] = std::numeric_limits<double>::infinity();
+    }
+    dist[source] = 0;
+
+    for (int i = 1; i < n; ++i) {
+        #pragma omp parallel for reduction(min:dist[*])
+        for (int j = 0; j < m; ++j) {
+            int u = src[j];
+            int v = dst[j];
+            double w = weight[j];
+
+            if (dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+            }
+        }
+    }
+}
+```
+
+In this solution, we use OpenMP's `parallel for` directive to parallelize the inner loop over the edges. The `reduction(min:dist[*])` clause ensures that the minimum distance from the source node to any other node is updated atomically across all threads. This approach significantly improves the performance of the algorithm when dealing with large graphs.

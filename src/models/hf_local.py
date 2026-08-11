@@ -1,15 +1,13 @@
 """
 HuggingFace local model implementation.
 
-Supports all 6 models in the benchmark, each with their own prompt
+Supports models in the benchmark, each with their own prompt
 formatting strategy:
 
-- chat_template:  DeepSeek-Coder, Qwen2.5-Instruct, Llama-3.2
+- chat_template:  DeepSeek-Coder, Qwen2.5-Coder-Instruct, Qwen2.5-Instruct, Llama-3.2
 - hpc_instruct:   HPC-Coder-v2  (### Instruction / ### Response)
-- completion:     MonoCoder, Qwen2.5-Coder  (raw text, no wrapping)
 
 Special handling:
-- MonoCoder uses GPTNeoXForCausalLM + GPT2Tokenizer
 - DeepSeek-Coder requires trust_remote_code=True
 - Llama-3.2 requires HF_TOKEN for gated access
 """
@@ -62,7 +60,7 @@ def _sanitize_response(text: str) -> str:
 class HFLocalModel(BaseModel):
     """HuggingFace Transformers local inference model.
 
-    Handles loading, prompt formatting, and generation for all 6 models
+    Handles loading, prompt formatting, and generation for models
     in the benchmark.
     """
 
@@ -127,7 +125,7 @@ class HFLocalModel(BaseModel):
         if tokenizer_class_name == "GPT2Tokenizer":
             from transformers import GPT2Tokenizer
 
-            # MonoCoder uses custom vocab/merge files.
+            # Custom vocab/merge files if specified.
             # If not provided, try loading from the model repo.
             vocab_file = tokenizer_kwargs.get("vocab_file")
             merges_file = tokenizer_kwargs.get("merges_file")

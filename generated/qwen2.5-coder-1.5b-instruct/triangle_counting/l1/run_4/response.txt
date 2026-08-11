@@ -1,0 +1,36 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <omp.h>
+
+// Function to count triangles in an undirected graph represented in CSR format
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    long long num_triangles = 0;
+    std::vector<int> degree(n + 1, 0);
+
+    // Calculate degrees of all vertices
+    for (int i = 1; i <= n; ++i) {
+        degree[i] = row_offsets[i + 1] - row_offsets[i];
+    }
+
+    #pragma omp parallel for reduction(+:num_triangles)
+    for (int i = 1; i <= n; ++i) {
+        for (int j = i + 1; j <= n; ++j) {
+            if (degree[j] >= 2 && degree[i] >= 2) {
+                int k = row_offsets[j];
+                while (k < row_offsets[j + 1]) {
+                    if (col_indices[k] == i) {
+                        num_triangles += degree[i] * degree[j] - degree[i] * degree[k] - degree[j] * degree[k];
+                        break;
+                    }
+                    k++;
+                }
+            }
+        }
+    }
+
+    return num_triangles / 6; // Since each triangle is counted three times
+}
+```
+
+This code snippet defines a parallel version of the triangle counting algorithm using OpenMP. It first calculates the degrees of all vertices in the graph. Then, it iterates through each pair of vertices and checks if they have at least two neighbors. If so, it counts the number of common neighbors between them and adds this count to the total number of triangles. The result is divided by 6 because each triangle is counted three times in the nested loops.

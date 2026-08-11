@@ -1,0 +1,19 @@
+{
+  "model": "qwen2.5-coder-1.5b-instruct",
+  "problem": "triangle_counting",
+  "prompt_level": "l1",
+  "run": 5,
+  "timestamp": "2026-08-11T12:40:09.287509+00:00",
+  "generation_time": 70.78732390000005,
+  "code_extracted": true,
+  "prompt_tokens": 146,
+  "output_tokens": 326,
+  "compile_success": true,
+  "compile_time": 0.4510273830019287,
+  "execution_success": null,
+  "execution_time": null,
+  "timed_out": null,
+  "output_correct": null,
+  "correctness_details": null,
+  "compile_return_code": 0
+}

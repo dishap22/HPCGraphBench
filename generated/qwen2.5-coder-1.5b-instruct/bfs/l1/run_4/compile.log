@@ -1,0 +1,13 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-coder-1.5b-instruct/bfs/l1/run_4/binary generated/qwen2.5-coder-1.5b-instruct/bfs/l1/run_4/assembled.cpp
+Return code: 1
+Compile time: 0.327s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-coder-1.5b-instruct/bfs/l1/run_4/assembled.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/qwen2.5-coder-1.5b-instruct/bfs/l1/run_4/assembled.cpp:12:15: error: ‘class std::vector<int>’ has no member named ‘pop_front’
+   12 |         queue.pop_front();
+      |               ^~~~~~~~~
+

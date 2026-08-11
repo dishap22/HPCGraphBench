@@ -25,29 +25,12 @@ models:
     do_sample: true
     seed: 42
 
-  - name: "monocoder-omp"
+  - name: "qwen2.5-coder-1.5b-instruct"
     type: hf_local
-    model_path: "MonoCoder/MonoCoder_OMP"
-    model_class: GPTNeoXForCausalLM
-    tokenizer_class: GPT2Tokenizer
-    tokenizer_kwargs:
-      vocab_file: null
-      merges_file: null
-    prompt_format: completion
-    trust_remote_code: false
-    torch_dtype: float32
-    max_tokens: 2048
-    temperature: 0.2
-    top_p: 0.95
-    do_sample: true
-    seed: 42
-
-  - name: "qwen2.5-coder-1.5b"
-    type: hf_local
-    model_path: "Qwen/Qwen2.5-Coder-1.5B"
+    model_path: "Qwen/Qwen2.5-Coder-1.5B-Instruct"
     model_class: AutoModelForCausalLM
     tokenizer_class: AutoTokenizer
-    prompt_format: completion
+    prompt_format: chat_template
     trust_remote_code: false
     torch_dtype: bfloat16
     max_tokens: 2048

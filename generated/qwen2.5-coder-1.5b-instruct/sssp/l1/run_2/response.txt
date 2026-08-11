@@ -1,0 +1,46 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <omp.h>
+
+#define INFINITY 1e9
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    // Initialize distances to infinity except the source vertex
+    for (int i = 0; i < n; ++i) {
+        if (i == source) {
+            dist[i] = 0;
+        } else {
+            dist[i] = INFINITY;
+        }
+    }
+
+    // Use OpenMP to parallelize the Bellman-Ford algorithm
+#pragma omp parallel for reduction(min:dist[])
+    for (int k = 0; k < n - 1; ++k) {
+        for (int i = 0; i < m; ++i) {
+            int u = src[i];
+            int v = dst[i];
+            double w = weight[i];
+
+            if (dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+            }
+        }
+    }
+
+    // Check for negative cycles
+    for (int i = 0; i < m; ++i) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+
+        if (dist[u] + w < dist[v]) {
+            std::cerr << "Graph contains a negative cycle." << std::endl;
+            return;
+        }
+    }
+}
+```
+
+This code snippet defines a parallel version of the Bellman-Ford algorithm using OpenMP. It initializes the distances to infinity except for the source vertex and then iterates through all edges multiple times, updating the distances based on the shortest path found so far. After the main loop, it checks for any negative cycles that might have been introduced during the iterations. If a negative cycle is detected, it prints an error message and returns. Otherwise, it updates the `dist` array with the shortest distances from the source to each vertex.
