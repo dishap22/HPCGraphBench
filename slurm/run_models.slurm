@@ -59,6 +59,14 @@ fi
 source "$VENV_DIR/bin/activate"
 echo "Activated virtualenv: $VENV_DIR ($(python --version))"
 
+# Install missing dependencies inside the virtual environment
+if ! python -c "import torch, yaml, transformers" 2>/dev/null; then
+    echo "=== Installing requirements into virtual environment ==="
+    python -m pip install --upgrade pip
+    python -m pip install -r requirements.txt
+fi
+
+
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 mkdir -p logs/slurm
 
