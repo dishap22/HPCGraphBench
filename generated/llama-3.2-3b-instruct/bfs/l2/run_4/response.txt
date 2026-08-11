@@ -1,0 +1,43 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <omp.h>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    // Initialize distance array with -1
+    std::fill(dist, dist + n, -1);
+
+    // Create a barrier for synchronization
+    #pragma omp parallel for
+    for (int i = 0; i < n; i++) {
+        dist[i] = -1;
+    }
+
+    // Initialize the current frontier
+    std::vector<int> frontier;
+    frontier.push_back(source);
+    dist[source] = 0;
+
+    #pragma omp barrier
+
+    while (!frontier.empty()) {
+        int size = frontier.size();
+        #pragma omp parallel for reduction(merge:dist)
+        for (int i = 0; i < size; i++) {
+            int v = frontier[i];
+            for (int j = row_offsets[v]; j < row_offsets[v + 1]; j++) {
+                int u = col_indices[j];
+                if (dist[u] == -1) {
+                    dist[u] = dist[v] + 1;
+                    frontier.push_back(u);
+                }
+            }
+        }
+        #pragma omp barrier
+        frontier.erase(frontier.begin());
+    }
+}
+```
+
+This function uses OpenMP to parallelize the BFS traversal. It first initializes the distance array and the current frontier. Then, it enters a loop where it processes all vertices in the current frontier. For each vertex, it checks all its unvisited neighbors and updates their distances if necessary. The `dist` array is updated atomically using the `reduction(merge:dist)` clause to ensure that the distance of a vertex is updated only once. The `#pragma omp barrier` directives are used to synchronize the threads after each level of the BFS traversal.

@@ -1,0 +1,25 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/triangle_counting/l2/run_2/binary generated/llama-3.2-3b-instruct/triangle_counting/l2/run_2/assembled.cpp
+Return code: 1
+Compile time: 0.271s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_2/assembled.cpp: In function ‘long long int count_triangles(int, int*, int*)’:
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_2/assembled.cpp:29:38: error: ‘upper_bound’ is not a member of ‘std’; did you mean ‘lower_bound’?
+   29 |                     int count = std::upper_bound(row_offsets[v], row_offsets[v + 1], w) - std::lower_bound(row_offsets[u], row_offsets[u + 1], w);
+      |                                      ^~~~~~~~~~~
+      |                                      lower_bound
+In file included from /usr/include/c++/11/bits/char_traits.h:39,
+                 from /usr/include/c++/11/ios:40,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/llama-3.2-3b-instruct/triangle_counting/l2/run_2/assembled.cpp:1:
+/usr/include/c++/11/bits/stl_algobase.h: In instantiation of ‘_ForwardIterator std::__lower_bound(_ForwardIterator, _ForwardIterator, const _Tp&, _Compare) [with _ForwardIterator = int; _Tp = int; _Compare = __gnu_cxx::__ops::_Iter_less_val]’:
+/usr/include/c++/11/bits/stl_algobase.h:1499:32:   required from ‘_ForwardIterator std::lower_bound(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = int; _Tp = int]’
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_2/assembled.cpp:29:107:   required from here
+/usr/include/c++/11/bits/stl_algobase.h:1455:9: error: no type named ‘difference_type’ in ‘struct std::iterator_traits<int>’
+ 1455 |         _DistanceType;
+      |         ^~~~~~~~~~~~~
+

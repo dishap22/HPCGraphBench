@@ -1,0 +1,19 @@
+{
+  "model": "llama-3.2-3b-instruct",
+  "problem": "triangle_counting",
+  "prompt_level": "l1",
+  "run": 1,
+  "timestamp": "2026-08-11T05:24:54.196566+00:00",
+  "generation_time": 11.870341496076435,
+  "code_extracted": true,
+  "prompt_tokens": 153,
+  "output_tokens": 271,
+  "compile_success": true,
+  "compile_time": 0.38634057296440005,
+  "execution_success": null,
+  "execution_time": null,
+  "timed_out": null,
+  "output_correct": null,
+  "correctness_details": null,
+  "compile_return_code": 0
+}

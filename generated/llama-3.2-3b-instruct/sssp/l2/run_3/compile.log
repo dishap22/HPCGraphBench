@@ -1,0 +1,60 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/sssp/l2/run_3/binary generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp
+Return code: 1
+Compile time: 0.519s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:15:28: error: ‘std::thread’ has not been declared
+   15 |     int num_threads = std::thread::hardware_concurrency();
+      |                            ^~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp: In lambda function:
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:26:18: error: ‘atomic_for_each’ is not a member of ‘std’
+   26 |             std::atomic_for_each([&](auto& e) {
+      |                  ^~~~~~~~~~~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:37:26: error: ‘thread’ is not a member of ‘std’
+   37 |         std::vector<std::thread> threads;
+      |                          ^~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:6:1: note: ‘std::thread’ is defined in header ‘<thread>’; did you forget to ‘#include <thread>’?
+    5 | #include <cmath>
+  +++ |+#include <thread>
+    6 | 
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:37:32: error: template argument 1 is invalid
+   37 |         std::vector<std::thread> threads;
+      |                                ^
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:37:32: error: template argument 2 is invalid
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:39:21: error: request for member ‘emplace_back’ in ‘threads’, which is of non-class type ‘int’
+   39 |             threads.emplace_back(relax_edge, std::ref(edges), std::get<0>(edge), std::get<1>(edge), std::get<2>(edge));
+      |                     ^~~~~~~~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:41:29: error: ‘begin’ was not declared in this scope; did you mean ‘std::begin’?
+   41 |         for (auto& thread : threads) {
+      |                             ^~~~~~~
+      |                             std::begin
+In file included from /usr/include/c++/11/string:54,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:1:
+/usr/include/c++/11/bits/range_access.h:108:37: note: ‘std::begin’ declared here
+  108 |   template<typename _Tp> const _Tp* begin(const valarray<_Tp>&) noexcept;
+      |                                     ^~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:41:29: error: ‘end’ was not declared in this scope; did you mean ‘std::end’?
+   41 |         for (auto& thread : threads) {
+      |                             ^~~~~~~
+      |                             std::end
+In file included from /usr/include/c++/11/string:54,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:1:
+/usr/include/c++/11/bits/range_access.h:110:37: note: ‘std::end’ declared here
+  110 |   template<typename _Tp> const _Tp* end(const valarray<_Tp>&) noexcept;
+      |                                     ^~~
+

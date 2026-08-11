@@ -1,0 +1,14 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/binary generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled.cpp
+Return code: 1
+Compile time: 0.271s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled.cpp: In function ‘long long int count_triangles(int, int*, int*)’:
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled.cpp:14:41: error: ‘upper_bound’ is not a member of ‘std’; did you mean ‘lower_bound’?
+   14 |             int common_neighbors = std::upper_bound(col_indices + start, col_indices + end, col_indices + v_start, std::greater<int>()) - col_indices;
+      |                                         ^~~~~~~~~~~
+      |                                         lower_bound
+

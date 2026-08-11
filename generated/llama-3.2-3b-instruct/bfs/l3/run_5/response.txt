@@ -1,0 +1,44 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <omp.h>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    // Initialize distance array with -1
+    for (int i = 0; i <= n; i++) {
+        dist[i] = -1;
+    }
+    
+    // Set distance of source to 0
+    dist[source] = 0;
+
+    // Create a queue and enqueue the source
+    std::queue<int> queue;
+    queue.push(source);
+
+    // Create a flag to track if the queue is empty
+    bool queue_empty = false;
+
+    #pragma omp parallel for
+    for (int i = 0; i < n; i++) {
+        while (!queue_empty) {
+            int u = queue.front();
+            queue.pop();
+            queue_empty = false;
+
+            #pragma omp for schedule(static)
+            for (int j = row_offsets[u]; j < row_offsets[u + 1]; j++) {
+                int v = col_indices[j];
+                if (dist[v] == -1) {
+                    dist[v] = dist[u] + 1;
+                    queue.push(v);
+                    queue_empty = true;
+                }
+            }
+        }
+    }
+}
+```
+
+This code implements the BFS algorithm using OpenMP for parallelization. The `#pragma omp parallel for` directive is used to parallelize the outer loop over the vertices. The `#pragma omp for schedule(static)` directive is used to ensure that each iteration of the inner loop is executed by a different thread. This is necessary because the inner loop is not independent of the outer loop, as it depends on the value of `u` which is updated in each iteration of the outer loop.

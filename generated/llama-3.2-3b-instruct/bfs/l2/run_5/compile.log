@@ -1,0 +1,16 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/bfs/l2/run_5/binary generated/llama-3.2-3b-instruct/bfs/l2/run_5/assembled.cpp
+Return code: 1
+Compile time: 0.358s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/bfs/l2/run_5/assembled.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/llama-3.2-3b-instruct/bfs/l2/run_5/assembled.cpp:25:13: error: not enough for loops to collapse
+   25 |             int v = col_indices[j];
+      |             ^~~
+generated/llama-3.2-3b-instruct/bfs/l2/run_5/assembled.cpp:25:33: error: ‘j’ was not declared in this scope
+   25 |             int v = col_indices[j];
+      |                                 ^
+
