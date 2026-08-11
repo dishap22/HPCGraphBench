@@ -1,0 +1,14 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/hpc-coder-v2-1.3b/sssp/l1/run_3/binary generated/hpc-coder-v2-1.3b/sssp/l1/run_3/assembled.cpp
+Return code: 1
+Compile time: 0.356s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/hpc-coder-v2-1.3b/sssp/l1/run_3/assembled.cpp: In function ‘int main()’:
+generated/hpc-coder-v2-1.3b/sssp/l1/run_3/assembled.cpp:65:5: error: ‘sssp’ was not declared in this scope; did you mean ‘ssp’?
+   65 |     sssp(n, m, src_arr.data(), dst_arr.data(), weight_arr.data(), source, dist.data());
+      |     ^~~~
+      |     ssp
+

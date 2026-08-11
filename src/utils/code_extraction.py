@@ -106,7 +106,8 @@ def _try_raw_extraction(text: str) -> Optional[str]:
     """Attempt to extract C++ code from non-fenced response text.
 
     Checks if the text looks like C++ source code (contains #include
-    directives or known function signatures).
+    directives or known function signatures) and extracts from the
+    start of the C++ code block.
 
     Args:
         text: Raw response text.
@@ -117,9 +118,20 @@ def _try_raw_extraction(text: str) -> Optional[str]:
     indicators = ["#include", "void bfs(", "void sssp(", "long long count_triangles("]
     text_stripped = text.strip()
 
+    earliest_idx = -1
     for indicator in indicators:
-        if indicator in text_stripped:
-            return text_stripped
+        idx = text_stripped.find(indicator)
+        if idx != -1:
+            if earliest_idx == -1 or idx < earliest_idx:
+                earliest_idx = idx
+
+    if earliest_idx != -1:
+        return text_stripped[earliest_idx:]
+
+    # Fallback search for C++ function declaration
+    match = re.search(r"\b(void|long long|int)\s+[a-zA-Z_]\w*\s*\(", text_stripped)
+    if match:
+        return text_stripped[match.start():]
 
     return None
 

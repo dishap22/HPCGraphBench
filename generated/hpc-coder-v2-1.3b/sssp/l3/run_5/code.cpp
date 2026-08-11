@@ -1,0 +1,1 @@
+void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist); Return only the C++ function. Do not include driver/main function or explanation.

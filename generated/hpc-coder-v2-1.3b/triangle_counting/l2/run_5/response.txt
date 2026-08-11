@@ -1,1 +1,40 @@
-TheĠproblemĠisĠtoĠcountĠtheĠnumberĠofĠtrianglesĠinĠaĠgraph.ĠAĠtriangleĠisĠaĠsetĠofĠthreeĠverticesĠthatĠareĠallĠpairwiseĠconnected.ĠEachĠundirectedĠedgeĠappearsĠinĠbothĠendsĠpoints'ĠadjacencyĠlists,ĠandĠeachĠvertex'sĠneighbourĠlistĠisĠsortedĠinĠascendingĠvertex-indexĠorder.ĠAĠtriangleĠisĠsetĠofĠthreeĠverticesĠ{u,v,w}ĠthatĠareĠallĠpairwiseĠconnected.ĠEachĠtriangleĠshouldĠbeĠcountedĠexactlyĠonceĠinĠtheĠfinalĠtotal.ĠAĠstandardĠwayĠtoĠcountĠeachĠtriangleĠexactlyĠonce:ĠonlyĠconsiderĠorderedĠtriplesĠu<v<w.ĠForĠeachĠvertexĠu,ĠlookĠatĠitsĠneighboursĠvĠwhereĠv;ĠforĠsuchĠv,ĠcountĠhowĠmanyĠcommonĠneighboursĠuĠandĠvĠshareĠamongĠverticesĠw.ĠSinceĠbothĠneighbourĠlistsĠareĠsorted,ĠtheĠcommonĠneighboursĠofĠuĠandĠvĠcanĠbeĠefficientlyĠfoundĠbyĠintersectingĠtheĠtwoĠsortedĠlists.ĠEachĠvertexĠ(andĠtheĠworkĠofĠintersectingĠitsĠneighbourĠpairs)ĠisĠindependentĠofĠeveryĠotherĠvertex'sĠwork,ĠsoĠthisĠcomputationĠcanĠbeĠdistributedĠacrossĠthreads.ĠTheĠonlyĠsharedĠstateĠisĠtheĠtotalĠtriangleĠcount,ĠwhichĠeveryĠthreadĠcontributesĠto.ĠTherefore,ĠtheĠaccumulationĠmustĠbeĠdoneĠsafely,ĠsoĠconcurrentĠcontributionsĠfromĠdifferentĠthreadsĠareĠlost.ĠTheĠfunctionĠsignatureĠisĠlongĠlongĠcount_triangles(intĠn,Ġint*Ġrow_offsets,Ġint*Ġcol_indices);ĠandĠtheĠreturnĠtypeĠisĠlongĠlong.ĠTheĠfunctionĠshouldĠnotĠincludeĠaĠdriver/mainĠfunctionĠorĠexplanation.
+Here is the C++ code that uses OpenMP to count the number of triangles in a graph:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <omp.h>
+
+using namespace std;
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    long long total_triangles = 0;
+    #pragma omp parallel for reduction(+:total_triangles)
+    for (int u = 0; u < n; u++) {
+        int row_start = row_offsets[u];
+        int row_end = row_offsets[u + 1];
+        for (int v = row_start; v < row_end; v++) {
+            int start = col_indices[v];
+            int end = col_indices[v + 1];
+            for (int w = start; w < end; w++) {
+                if (col_indices[w] > u) {
+                    total_triangles++;
+                }
+            }
+        }
+    }
+    return total_triangles;
+}
+
+int main() {
+    int n = 5;
+    int row_offsets[] = {0, 2, 4, 6, 8};
+    int col_indices[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+    long long total_triangles = count_triangles(n, row_offsets, col_indices);
+    cout << "Total triangles: " << total_triangles << endl;
+    return 0;
+}
+```
+
+This code uses OpenMP to parallelize the outer loop that iterates over the vertices. The `reduction(+:total_triangles)` clause ensures that the `total_triangles` variable is correctly updated by each thread. The inner loops iterate over the edges of the graph, and the `if` statement checks if the edge is a triangle. If it is, the `total_triangles` variable is incremented. The `main` function demonstrates how to use the `count_triangles` function.

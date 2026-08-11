@@ -1,0 +1,9 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_4/binary generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_4/assembled.cpp
+Return code: 0
+Compile time: 0.523s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+

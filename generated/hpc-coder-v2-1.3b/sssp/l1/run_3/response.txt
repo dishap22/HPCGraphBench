@@ -1,1 +1,47 @@
-TheĠBellman-FordĠsingle-sourceĠshortestĠpathsĠalgorithmĠisĠaĠgraphĠtraversalĠalgorithmĠthatĠfindsĠtheĠshortestĠpathsĠfromĠaĠsingleĠsourceĠvertexĠtoĠallĠotherĠverticesĠinĠaĠgivenĠgraph.ĠItĠisĠanĠalgorithmĠthatĠcanĠbeĠusedĠtoĠfindĠtheĠshortestĠpathsĠinĠaĠweightedĠgraph.ĊĊHereĠisĠtheĠC++ĠimplementationĠofĠtheĠBellman-FordĠsingle-sourceĠshortestĠpathsĠalgorithmĠusingĠOpenMP:ĊĊ```cppĊ#includeĠ<iostream>Ċ#includeĠ<vector>Ċ#includeĠ<limits>Ċ#includeĠ<omp.h>ĊĊvoidĠssp(intĠn,ĠintĠm,Ġint*Ġsrc,Ġint*Ġdst,Ġdouble*Ġweight,ĠintĠsource,Ġdouble*Ġdist)Ġ{ĊĠĠĠĠ#pragmaĠompĠparallelĠforĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<Ġn;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠdist[i]Ġ=Ġstd::numeric_limits<double>::infinity();ĊĠĠĠĠ}ĊĠĠĠĠdist[source]Ġ=Ġ0;ĊĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<ĠnĠ-Ġ1;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠ#pragmaĠompĠparallelĠforĊĠĠĠĠĠĠĠĠforĠ(intĠjĠ=Ġ0;ĠjĠ<Ġm;Ġj++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠuĠ=Ġsrc[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠvĠ=Ġdst[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠdoubleĠwĠ=Ġweight[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠifĠ(dist[u]Ġ!=Ġstd::numeric_limits<double>::infinity()Ġ&&Ġdist[u]Ġ+ĠwĠ<Ġdist[v])Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠdist[v]Ġ=Ġdist[u]Ġ+Ġw;ĊĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}ĊĊĠĠĠĠ//ĠCheckĠforĠnegative-weightĠcyclesĊĠĠĠĠ#pragmaĠompĠparallelĠforĊĠĠĠĠforĠ(intĠjĠ=Ġ0;ĠjĠ<Ġm;Ġj++)Ġ{ĊĠĠĠĠĠĠĠĠintĠuĠ=Ġsrc[j];ĊĠĠĠĠĠĠĠĠintĠvĠ=Ġdst[j];ĊĠĠĠĠĠĠĠĠdoubleĠwĠ=Ġweight[j];ĊĠĠĠĠĠĠĠĠifĠ(dist[u]Ġ!=Ġstd::numeric_limits<double>::infinity()Ġ&&Ġdist[u]Ġ+ĠwĠ<Ġdist[v])Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠstd::coutĠ<<Ġ"Negative-weightĠcycleĠdetected!"Ġ<<Ġstd::endl;ĊĠĠĠĠĠĠĠĠĠĠĠĠreturn;ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}Ċ}ĊĊintĠmain()Ġ{ĊĠĠĠĠintĠnĠ=Ġ5;Ġ//ĠNumberĠofĠverticesĊĠĠĠĠintĠmĠ=Ġ6;Ġ//ĠNumberĠofĠedgesĊĠĠĠĠintĠsrc[m]Ġ=Ġ{0,Ġ1,Ġ2,Ġ2,Ġ3,Ġ4};ĊĠĠĠĠintĠdst[m]Ġ=Ġ{1,Ġ2,Ġ3,Ġ4,Ġ4,Ġ0};ĊĠĠĠĠdoubleĠweight[m]Ġ=Ġ{2.0,Ġ3.0,Ġ1.0,Ġ4.0,Ġ2.0,Ġ1.0};ĊĠĠĠĠintĠsourceĠ=Ġ0;ĊĠĠĠĠdoubleĠdist[n];ĊĊĠĠĠĠssp(n,Ġm,Ġsrc,Ġdst,Ġweight,Ġsource,Ġdist);ĊĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<Ġn;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠstd::coutĠ<<Ġ"ShortestĠdistanceĠfromĠsourceĠtoĠvertexĠ"Ġ<<ĠiĠ<<Ġ":Ġ"Ġ<<Ġdist[i]Ġ<<Ġstd::endl;ĊĠĠĠĠ}ĊĊĠĠĠĠreturnĠ0;Ċ}Ċ```ĊĊThisĠcodeĠusesĠOpenMPĠtoĠparallelizeĠtheĠBellman-FordĠalgorithm,ĠwhichĠcanĠsignificantlyĠimproveĠperformanceĠforĠlargeĠgraphs.ĠTheĠ`ssp`ĠfunctionĠtakesĠtheĠnumberĠofĠvertices,ĠnumberĠofĠedges,ĠsourceĠvertex,Ġsource-destinationĠpairs,Ġweights,ĠandĠtheĠdistanceĠarrayĠasĠinput.ĠTheĠfunctionĠfirstĠinitializesĠtheĠdistanceĠarrayĠtoĠinfinity,ĠthenĠperformsĠtheĠBellman-FordĠalgorithmĠforĠm-1Ġiterations,ĠandĠfinallyĠchecksĠforĠnegative-weightĠcycles.ĠTheĠ`main`ĠfunctionĠdemonstratesĠhowĠtoĠuseĠtheĠ`ssp`ĠfunctionĠwithĠaĠsampleĠgraph.
+The Bellman-Ford single source shortest paths algorithm is a dynamic programming algorithm that can be used to find the shortest paths from a single source to all other vertices in a weighted graph. It is a modification of the standard shortest path algorithm, which finds the shortest path from a single source to all other vertices in a graph.
+
+Here is the C++ implementation of the Bellman-Ford single source shortest paths algorithm using OpenMP:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <limits>
+#include <omp.h>
+
+void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    #pragma omp parallel for
+    for (int i = 0; i < m; i++) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+        if (dist[u] != std::numeric_limits<double>::infinity() && dist[u] + w < dist[v]) {
+            dist[v] = dist[u] + w;
+        }
+    }
+}
+
+int main() {
+    int n = 5; // number of vertices
+    int m = 6; // number of edges
+    int src[m] = {0, 1, 2, 3, 4, 0};
+    int dst[m] = {1, 2, 3, 4, 0, 1};
+    double weight[m] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+    int source = 0;
+    double dist[n];
+
+    for (int i = 0; i < n; i++) {
+        dist[i] = std::numeric_limits<double>::infinity();
+    }
+    dist[source] = 0.0;
+
+    ssp(n, m, src, dst, weight, source, dist);
+
+    for (int i = 0; i < n; i++) {
+        std::cout << "Shortest distance from source to vertex " << i << ": " << dist[i] << std::endl;
+    }
+
+    return 0;
+}
+```
+
+This program uses OpenMP to parallelize the loop that updates the shortest distances. The `ssp` function takes the number of vertices, number of edges, source vertex, source-destination pairs, weights, and the distance array as input and updates the distance array accordingly. The `main` function initializes the distance array, calls the `ssp` function, and prints the shortest distances from the source to all other vertices.

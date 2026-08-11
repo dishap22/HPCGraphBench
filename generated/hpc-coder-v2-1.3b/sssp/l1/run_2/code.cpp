@@ -1,1 +1,36 @@
-TheĠBellman-FordĠsingle-sourceĠshortestĠpathsĠalgorithmĠisĠaĠgraphĠtraversalĠalgorithmĠthatĠfindsĠtheĠshortestĠpathsĠfromĠaĠsingleĠsourceĠvertexĠtoĠallĠotherĠverticesĠinĠaĠgivenĠgraph.ĠItĠisĠanĠalgorithmĠthatĠcanĠbeĠusedĠtoĠfindĠtheĠshortestĠpathsĠinĠaĠweightedĠgraph.ĊĊHereĠisĠtheĠC++ĠimplementationĠofĠtheĠBellman-FordĠsingle-sourceĠshortestĠpathsĠalgorithmĠusingĠOpenMP:ĊĊ```cppĊ#includeĠ<iostream>Ċ#includeĠ<vector>Ċ#includeĠ<limits>Ċ#includeĠ<omp.h>ĊĊvoidĠssp(intĠn,ĠintĠm,Ġint*Ġsrc,Ġint*Ġdst,Ġdouble*Ġweight,ĠintĠsource,Ġdouble*Ġdist)Ġ{ĊĠĠĠĠ#pragmaĠompĠparallelĠforĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<Ġn;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠdist[i]Ġ=Ġstd::numeric_limits<double>::infinity();ĊĠĠĠĠ}ĊĠĠĠĠdist[source]Ġ=Ġ0;ĊĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<ĠnĠ-Ġ1;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠ#pragmaĠompĠparallelĠforĊĠĠĠĠĠĠĠĠforĠ(intĠjĠ=Ġ0;ĠjĠ<Ġm;Ġj++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠuĠ=Ġsrc[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠvĠ=Ġdst[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠdoubleĠwĠ=Ġweight[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠifĠ(dist[u]Ġ!=Ġstd::numeric_limits<double>::infinity()Ġ&&Ġdist[u]Ġ+ĠwĠ<Ġdist[v])Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠdist[v]Ġ=Ġdist[u]Ġ+Ġw;ĊĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}ĊĊĠĠĠĠ//ĠCheckĠforĠnegative-weightĠcyclesĊĠĠĠĠ#pragmaĠompĠparallelĠforĊĠĠĠĠforĠ(intĠjĠ=Ġ0;ĠjĠ<Ġm;Ġj++)Ġ{ĊĠĠĠĠĠĠĠĠintĠuĠ=Ġsrc[j];ĊĠĠĠĠĠĠĠĠintĠvĠ=Ġdst[j];ĊĠĠĠĠĠĠĠĠdoubleĠwĠ=Ġweight[j];ĊĠĠĠĠĠĠĠĠifĠ(dist[u]Ġ!=Ġstd::numeric_limits<double>::infinity()Ġ&&Ġdist[u]Ġ+ĠwĠ<Ġdist[v])Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠstd::coutĠ<<Ġ"Negative-weightĠcycleĠdetected!"Ġ<<Ġstd::endl;ĊĠĠĠĠĠĠĠĠĠĠĠĠreturn;ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}Ċ}ĊĊintĠmain()Ġ{ĊĠĠĠĠintĠnĠ=Ġ5;Ġ//ĠNumberĠofĠverticesĊĠĠĠĠintĠmĠ=Ġ6;Ġ//ĠNumberĠofĠedgesĊĠĠĠĠintĠsrc[m]Ġ=Ġ{0,Ġ1,Ġ2,Ġ2,Ġ3,Ġ4};ĊĠĠĠĠintĠdst[m]Ġ=Ġ{1,Ġ2,Ġ3,Ġ4,Ġ4,Ġ0};ĊĠĠĠĠdoubleĠweight[m]Ġ=Ġ{2.0,Ġ3.0,Ġ1.0,Ġ4.0,Ġ2.0,Ġ1.0};ĊĠĠĠĠintĠsourceĠ=Ġ0;ĊĠĠĠĠdoubleĠdist[n];ĊĊĠĠĠĠssp(n,Ġm,Ġsrc,Ġdst,Ġweight,Ġsource,Ġdist);ĊĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<Ġn;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠstd::coutĠ<<Ġ"ShortestĠdistanceĠfromĠsourceĠtoĠvertexĠ"Ġ<<ĠiĠ<<Ġ":Ġ"Ġ<<Ġdist[i]Ġ<<Ġstd::endl;ĊĠĠĠĠ}ĊĊĠĠĠĠreturnĠ0;Ċ}Ċ```ĊĊThisĠcodeĠusesĠOpenMPĠtoĠparallelizeĠtheĠBellman-FordĠalgorithm,ĠwhichĠcanĠsignificantlyĠimproveĠperformanceĠforĠlargeĠgraphs.ĠTheĠ`ssp`ĠfunctionĠtakesĠtheĠnumberĠofĠvertices,ĠnumberĠofĠedges,ĠsourceĠvertex,Ġsource-destinationĠpairs,Ġweights,ĠandĠtheĠdistanceĠarrayĠasĠinput.ĠTheĠfunctionĠfirstĠinitializesĠtheĠdistanceĠarrayĠtoĠinfinity,ĠthenĠperformsĠtheĠBellman-FordĠalgorithmĠforĠm-1Ġiterations,ĠandĠfinallyĠchecksĠforĠnegative-weightĠcycles.ĠTheĠ`main`ĠfunctionĠdemonstratesĠhowĠtoĠuseĠtheĠ`ssp`ĠfunctionĠwithĠaĠsampleĠgraph.
+#include <iostream>
+#include <vector>
+#include <limits>
+#include <omp.h>
+
+void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    #pragma omp parallel for
+    for (int i = 0; i < n; i++) {
+        dist[i] = std::numeric_limits<double>::infinity();
+    }
+    dist[source] = 0;
+
+    for (int i = 0; i < n - 1; i++) {
+        #pragma omp parallel for
+        for (int j = 0; j < m; j++) {
+            int u = dst[j];
+            int v = src[j];
+            double w = weight[j];
+            if (dist[u] != std::numeric_limits<double>::infinity() && dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+            }
+        }
+    }
+
+    // Check for negative-weight cycles
+    #pragma omp parallel for
+    for (int j = 0; j < m; j++) {
+        int u = dst[j];
+        int v = src[j];
+        double w = weight[j];
+        if (dist[u] != std::numeric_limits<double>::infinity() && dist[u] + w < dist[v]) {
+            std::cout << "Negative-weight cycle detected!" << std::endl;
+            return;
+        }
+    }
+}

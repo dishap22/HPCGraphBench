@@ -1,1 +1,28 @@
-TheĠpseudocodeĠgivenĠisĠaĠBreadth-FirstĠSearchĠ(BFS)ĠalgorithmĠinĠC++.ĠTheĠalgorithmĠisĠimplementedĠasĠaĠparallelĠOpenMPĠimplementation.ĠTheĠpseudocodeĠbelowĠdescribesĠtheĠalgorithmĠsequentially.ĊĊ```cppĊ#includeĠ<iostream>Ċ#includeĠ<vector>Ċ#includeĠ<queue>Ċ#includeĠ<omp.h>ĊĊvoidĠbfs(intĠn,Ġint*Ġrow_offsets,Ġint*Ġcol_indices,ĠintĠsource,Ġint*Ġdist)Ġ{ĊĠĠĠĠstd::queue<int>Ġqueue;ĊĠĠĠĠqueue.push(source);ĊĠĠĠĠdist[source]Ġ=Ġ0;ĊĊĠĠĠĠwhileĠ(!queue.empty())Ġ{ĊĠĠĠĠĠĠĠĠintĠuĠ=Ġqueue.front();ĊĠĠĠĠĠĠĠĠqueue.pop();ĊĊĠĠĠĠĠĠĠĠforĠ(intĠvĠ=Ġrow_offsets[u];ĠvĠ<Ġrow_offsets[uĠ+Ġ1];Ġv++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠifĠ(dist[v]Ġ==Ġ-1)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠdist[v]Ġ=Ġdist[u]Ġ+Ġ1;ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠqueue.push(v);ĊĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}Ċ}ĊĊintĠmain()Ġ{ĊĠĠĠĠintĠnĠ=Ġ5;ĊĠĠĠĠintĠrow_offsets[]Ġ=Ġ{0,Ġ2,Ġ3,Ġ5,Ġ6,Ġ8};ĊĠĠĠĠintĠcol_indices[]Ġ=Ġ{0,Ġ1,Ġ2,Ġ0,Ġ1,Ġ3};ĊĠĠĠĠintĠsourceĠ=Ġ0;ĊĠĠĠĠintĠdist[n];ĊĊĠĠĠĠ#pragmaĠompĠparallelĊĠĠĠĠ{ĊĠĠĠĠĠĠĠĠ#pragmaĠompĠsingleĊĠĠĠĠĠĠĠĠ{ĊĠĠĠĠĠĠĠĠĠĠĠĠbfs(n,Ġrow_offsets,Ġcol_indices,Ġsource,Ġdist);ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}ĊĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<Ġn;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠstd::coutĠ<<Ġ"Dist["Ġ<<ĠiĠ<<Ġ"]Ġ=Ġ"Ġ<<Ġdist[i]Ġ<<Ġstd::endl;ĊĠĠĠĠ}ĊĊĠĠĠĠreturnĠ0;Ċ}Ċ```ĊĊTheĠaboveĠcodeĠimplementsĠtheĠBFSĠalgorithmĠinĠC++.ĠTheĠ`bfs`ĠfunctionĠisĠaĠrecursiveĠfunctionĠthatĠperformsĠtheĠBFSĠonĠaĠgraphĠrepresentedĠbyĠtheĠrow_offsetsĠandĠcol_indicesĠarrays.ĠTheĠ`main`ĠfunctionĠinitializesĠtheĠgraph,Ġsource,ĠandĠdistĠarrays,ĠandĠthenĠusesĠOpenMPĠtoĠparallelizeĠtheĠBFSĠalgorithm.ĠTheĠ`#pragmaĠompĠsingle`ĠdirectiveĠensuresĠthatĠtheĠ`bfs`ĠfunctionĠisĠexecutedĠonlyĠonce,ĠandĠtheĠ`#pragmaĠompĠparallel`ĠdirectiveĠcreatesĠaĠteamĠofĠthreadsĠthatĠexecuteĠtheĠ`bfs`ĠfunctionĠinĠparallel.ĠTheĠ`dist`ĠarrayĠisĠupdatedĠwithĠtheĠBFSĠdistancesĠfromĠtheĠsourceĠvertex.ĠTheĠ`main`ĠfunctionĠthenĠprintsĠtheĠBFSĠdistancesĠfromĠtheĠsourceĠvertexĠtoĠallĠotherĠvertices.
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    // Initialize the distance array
+    for (int i = 0; i < n; i++) {
+        dist[i] = -1;
+    }
+
+    // Enqueue the source vertex
+    std::queue<int> queue;
+    queue.push(source);
+
+    // While the queue is not empty
+    while (!queue.empty()) {
+        // Dequeue a vertex
+        int u = queue.front();
+        queue.pop();
+
+        // For each neighbor of u
+        for (int v = row_offsets[u]; v < row_offsets[u + 1]; v++) {
+            // If the distance to v is -1
+            if (dist[col_indices[v]] == -1) {
+                // Update the distance to v
+                dist[col_indices[v]] = dist[u] + 1;
+                // Enqueue v
+                queue.push(col_indices[v]);
+            }
+        }
+    }
+}

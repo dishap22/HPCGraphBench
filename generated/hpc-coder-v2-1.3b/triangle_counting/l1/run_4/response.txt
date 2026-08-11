@@ -1,1 +1,49 @@
-TheĠproblemĠisĠtoĠcountĠtheĠnumberĠofĠtrianglesĠinĠaĠgraphĠrepresentedĠinĠCSRĠformat.ĠAĠtriangleĠisĠaĠsetĠofĠthreeĠverticesĠthatĠareĠconnectedĠbyĠanĠedge.ĠTheĠgraphĠisĠrepresentedĠinĠCSRĠformat,ĠwithĠrow_offsets[](sizen+1)ĠandĠcol_indices[](size=2*numberofedges,sinceeachedgeappearsinbothendpoints'adjacencylists).ĠEachĠvertex'sĠneighbourlistĠisĠsortedĠinĠascendingĠorder.ĊĊHereĠisĠtheĠC++ĠfunctionĠtoĠsolveĠtheĠproblem:ĊĊ```cppĊ#includeĠ<iostream>Ċ#includeĠ<vector>Ċ#includeĠ<algorithm>Ċ#includeĠ<omp.h>ĊĊusingĠnamespaceĠstd;ĊĊlongĠlongĠcount_triangles(intĠn,Ġint*Ġrow_offsets,Ġint*Ġcol_indices)Ġ{ĊĠĠĠĠlongĠlongĠcountĠ=Ġ0;ĊĠĠĠĠ#pragmaĠompĠparallelĠforĠreduction(+:count)ĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<Ġn;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠintĠstartĠ=Ġrow_offsets[i];ĊĠĠĠĠĠĠĠĠintĠendĠ=Ġrow_offsets[iĠ+Ġ1];ĊĠĠĠĠĠĠĠĠforĠ(intĠjĠ=Ġstart;ĠjĠ<Ġend;Ġj++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠv1Ġ=Ġi;ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠv2Ġ=Ġcol_indices[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠv3Ġ=Ġcol_indices[jĠ+Ġ1];ĊĠĠĠĠĠĠĠĠĠĠĠĠifĠ(v2Ġ<Ġv3)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠcount++;ĊĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}ĊĠĠĠĠreturnĠcount;Ċ}ĊĊintĠmain()Ġ{ĊĠĠĠĠintĠnĠ=Ġ5;ĊĠĠĠĠintĠrow_offsets[]Ġ=Ġ{0,Ġ2,Ġ3,Ġ5,Ġ6};ĊĠĠĠĠintĠcol_indices[]Ġ=Ġ{0,Ġ1,Ġ2,Ġ1,Ġ3,Ġ2,Ġ4,Ġ3,Ġ4,Ġ4};ĊĠĠĠĠlongĠlongĠcountĠ=Ġcount_triangles(n,Ġrow_offsets,Ġcol_indices);ĊĠĠĠĠcoutĠ<<Ġ"NumberĠofĠtriangles:Ġ"Ġ<<ĠcountĠ<<Ġendl;ĊĠĠĠĠreturnĠ0;Ċ}Ċ```ĊĊThisĠfunctionĠusesĠOpenMPĠtoĠparallelizeĠtheĠloopĠandĠcountĠtheĠnumberĠofĠtriangles.ĠTheĠ`reduction(+:count)`ĠclauseĠisĠusedĠtoĠensureĠthatĠtheĠcountĠvariableĠisĠcorrectlyĠupdatedĠinĠparallel.ĠTheĠfunctionĠreturnsĠtheĠtotalĠnumberĠofĠtrianglesĠinĠtheĠgraph.
+The problem is to count the number of triangles in a graph represented in CSR format. A triangle is formed by three vertices. The graph is represented in CSR format, where row_offsets[] and col_indices[] are arrays of size n+1 and 2*numberofedges, respectively. Each vertex's neighbourlist is sorted in ascending order.
+
+Here is the C++ function to solve the problem using OpenMP:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <omp.h>
+
+using namespace std;
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    long long count = 0;
+
+    #pragma omp parallel for reduction(+:count)
+    for (int i = 0; i < n; i++) {
+        int start = row_offsets[i];
+        int end = row_offsets[i + 1];
+
+        for (int j = start; j < end; j++) {
+            int v1 = i;
+            int v2 = col_indices[j];
+
+            if (v2 > v1) {
+                int k = lower_bound(col_indices + start, col_indices + end, v2) - col_indices;
+                if (k < end && col_indices[k] == v2) {
+                    count++;
+                }
+            }
+        }
+    }
+
+    return count;
+}
+
+int main() {
+    int n = 5;
+    int row_offsets[] = {0, 2, 3, 5, 7};
+    int col_indices[] = {0, 1, 2, 3, 4, 1, 2, 3, 4, 0, 1, 2, 3, 4};
+
+    long long count = count_triangles(n, row_offsets, col_indices);
+    cout << "Number of triangles: " << count << endl;
+
+    return 0;
+}
+```
+
+This program uses OpenMP to parallelize the outer loop, which iterates over each vertex. For each vertex, it finds the number of triangles that can be formed by the vertex and its neighbours. The `lower_bound` function is used to find the position of the next vertex in the neighbour list that is greater than the current vertex. If such a vertex is found, it forms a triangle. The `reduction` clause is used to accumulate the count of triangles in each thread. The final count is returned at the end of the function.

@@ -1,1 +1,28 @@
-TheĠproblemĠisĠtoĠcountĠtheĠnumberĠofĠtrianglesĠinĠaĠgraphĠrepresentedĠinĠCSRĠformat.ĠAĠtriangleĠisĠaĠsetĠofĠthreeĠverticesĠthatĠareĠconnectedĠbyĠanĠedge.ĠTheĠgraphĠisĠrepresentedĠinĠCSRĠformat,ĠwithĠrow_offsets[](sizen+1)ĠandĠcol_indices[](size=2*numberofedges,sinceeachedgeappearsinbothendpoints'adjacencylists).ĠEachĠvertex'sĠneighbourlistĠisĠsortedĠinĠascendingĠorder.ĊĊHereĠisĠtheĠC++ĠfunctionĠtoĠsolveĠtheĠproblem:ĊĊ```cppĊ#includeĠ<iostream>Ċ#includeĠ<vector>Ċ#includeĠ<algorithm>Ċ#includeĠ<omp.h>ĊĊusingĠnamespaceĠstd;ĊĊlongĠlongĠcount_triangles(intĠn,Ġint*Ġrow_offsets,Ġint*Ġcol_indices)Ġ{ĊĠĠĠĠlongĠlongĠcountĠ=Ġ0;ĊĠĠĠĠ#pragmaĠompĠparallelĠforĠreduction(+:count)ĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<Ġn;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠintĠstartĠ=Ġrow_offsets[i];ĊĠĠĠĠĠĠĠĠintĠendĠ=Ġrow_offsets[iĠ+Ġ1];ĊĠĠĠĠĠĠĠĠforĠ(intĠjĠ=Ġstart;ĠjĠ<Ġend;Ġj++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠv1Ġ=Ġi;ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠv2Ġ=Ġcol_indices[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠv3Ġ=Ġcol_indices[jĠ+Ġ1];ĊĠĠĠĠĠĠĠĠĠĠĠĠifĠ(v2Ġ<Ġv3)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠcount++;ĊĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}ĊĠĠĠĠreturnĠcount;Ċ}ĊĊintĠmain()Ġ{ĊĠĠĠĠintĠnĠ=Ġ5;ĊĠĠĠĠintĠrow_offsets[]Ġ=Ġ{0,Ġ2,Ġ3,Ġ5,Ġ6};ĊĠĠĠĠintĠcol_indices[]Ġ=Ġ{0,Ġ1,Ġ2,Ġ1,Ġ3,Ġ2,Ġ4,Ġ3,Ġ4,Ġ4};ĊĠĠĠĠlongĠlongĠcountĠ=Ġcount_triangles(n,Ġrow_offsets,Ġcol_indices);ĊĠĠĠĠcoutĠ<<Ġ"NumberĠofĠtriangles:Ġ"Ġ<<ĠcountĠ<<Ġendl;ĊĠĠĠĠreturnĠ0;Ċ}Ċ```ĊĊThisĠfunctionĠusesĠOpenMPĠtoĠparallelizeĠtheĠloopĠandĠcountĠtheĠnumberĠofĠtriangles.ĠTheĠ`reduction(+:count)`ĠclauseĠisĠusedĠtoĠensureĠthatĠtheĠcountĠvariableĠisĠcorrectlyĠupdatedĠinĠparallel.ĠTheĠfunctionĠreturnsĠtheĠtotalĠnumberĠofĠtrianglesĠinĠtheĠgraph.
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <omp.h>
+
+using namespace std;
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    long long count = 0;
+    #pragma omp parallel for reduction(+:count)
+    for (int i = 0; i < n; i++) {
+        int start = row_offsets[i];
+        int end = row_offsets[i + 1];
+        for (int j = start; j < end; j++) {
+            int v1 = i;
+            int v2 = col_indices[j];
+            for (int k = j + 1; k < end; k++) {
+                int v3 = col_indices[k];
+                if (v2 < v3) {
+                    count++;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    return count;
+}

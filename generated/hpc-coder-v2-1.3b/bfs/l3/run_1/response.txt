@@ -1,1 +1,70 @@
-TheĠpseudocodeĠgivenĠisĠaĠBreadth-FirstĠSearchĠ(BFS)ĠalgorithmĠinĠC++.ĠTheĠalgorithmĠisĠimplementedĠasĠaĠparallelĠOpenMPĠimplementation.ĠTheĠpseudocodeĠbelowĠdescribesĠtheĠalgorithmĠsequentially.ĊĊ```cppĊ#includeĠ<iostream>Ċ#includeĠ<vector>Ċ#includeĠ<queue>Ċ#includeĠ<omp.h>ĊĊvoidĠbfs(intĠn,Ġint*Ġrow_offsets,Ġint*Ġcol_indices,ĠintĠsource,Ġint*Ġdist)Ġ{ĊĠĠĠĠstd::queue<int>Ġqueue;ĊĠĠĠĠqueue.push(source);ĊĠĠĠĠdist[source]Ġ=Ġ0;ĊĊĠĠĠĠwhileĠ(!queue.empty())Ġ{ĊĠĠĠĠĠĠĠĠintĠuĠ=Ġqueue.front();ĊĠĠĠĠĠĠĠĠqueue.pop();ĊĊĠĠĠĠĠĠĠĠforĠ(intĠvĠ=Ġrow_offsets[u];ĠvĠ<Ġrow_offsets[uĠ+Ġ1];Ġv++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠifĠ(dist[v]Ġ==Ġ-1)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠdist[v]Ġ=Ġdist[u]Ġ+Ġ1;ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠqueue.push(v);ĊĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}Ċ}ĊĊintĠmain()Ġ{ĊĠĠĠĠintĠnĠ=Ġ5;ĊĠĠĠĠintĠrow_offsets[]Ġ=Ġ{0,Ġ2,Ġ3,Ġ5,Ġ6,Ġ8};ĊĠĠĠĠintĠcol_indices[]Ġ=Ġ{0,Ġ1,Ġ2,Ġ0,Ġ1,Ġ3};ĊĠĠĠĠintĠsourceĠ=Ġ0;ĊĠĠĠĠintĠdist[n];ĊĊĠĠĠĠ#pragmaĠompĠparallelĊĠĠĠĠ{ĊĠĠĠĠĠĠĠĠ#pragmaĠompĠsingleĊĠĠĠĠĠĠĠĠ{ĊĠĠĠĠĠĠĠĠĠĠĠĠbfs(n,Ġrow_offsets,Ġcol_indices,Ġsource,Ġdist);ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}ĊĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<Ġn;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠstd::coutĠ<<Ġ"Dist["Ġ<<ĠiĠ<<Ġ"]Ġ=Ġ"Ġ<<Ġdist[i]Ġ<<Ġstd::endl;ĊĠĠĠĠ}ĊĊĠĠĠĠreturnĠ0;Ċ}Ċ```ĊĊTheĠaboveĠcodeĠimplementsĠtheĠBFSĠalgorithmĠinĠC++.ĠTheĠ`bfs`ĠfunctionĠisĠaĠrecursiveĠfunctionĠthatĠperformsĠtheĠBFSĠonĠaĠgraphĠrepresentedĠbyĠtheĠrow_offsetsĠandĠcol_indicesĠarrays.ĠTheĠ`main`ĠfunctionĠinitializesĠtheĠgraph,Ġsource,ĠandĠdistĠarrays,ĠandĠthenĠusesĠOpenMPĠtoĠparallelizeĠtheĠBFSĠalgorithm.ĠTheĠ`#pragmaĠompĠsingle`ĠdirectiveĠensuresĠthatĠtheĠ`bfs`ĠfunctionĠisĠexecutedĠonlyĠonce,ĠandĠtheĠ`#pragmaĠompĠparallel`ĠdirectiveĠcreatesĠaĠteamĠofĠthreadsĠthatĠexecuteĠtheĠ`bfs`ĠfunctionĠinĠparallel.ĠTheĠ`dist`ĠarrayĠisĠupdatedĠwithĠtheĠBFSĠdistancesĠfromĠtheĠsourceĠvertex.ĠTheĠ`main`ĠfunctionĠthenĠprintsĠtheĠBFSĠdistancesĠfromĠtheĠsourceĠvertexĠtoĠallĠotherĠvertices.
+The pseudocode provided is a Breadth-First Search (BFS) algorithm in C++. It is a parallel implementation using OpenMP. The function bfs is designed to find the shortest path from a source vertex to all other vertices in a graph represented by a CSR format. The pseudocode below describes the algorithm sequentially:
+
+```cpp
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    // Initialize the distance array
+    for (int i = 0; i < n; i++) {
+        dist[i] = -1;
+    }
+
+    // Enqueue the source vertex
+    std::queue<int> queue;
+    queue.push(source);
+
+    // While the queue is not empty
+    while (!queue.empty()) {
+        // Dequeue a vertex
+        int u = queue.front();
+        queue.pop();
+
+        // For each neighbor of u
+        for (int v = row_offsets[u]; v < row_offsets[u + 1]; v++) {
+            // If the distance to v is -1
+            if (dist[col_indices[v]] == -1) {
+                // Update the distance to v
+                dist[col_indices[v]] = dist[u] + 1;
+                // Enqueue v
+                queue.push(col_indices[v]);
+            }
+        }
+    }
+}
+```
+
+The function bfs takes in the number of vertices n, the row offsets array, the column indices array, the source vertex, and the distance array as input. The function initializes the distance array and enqueues the source vertex. Then, it enters a loop where it dequeues a vertex and for each neighbor of the dequeued vertex, it checks if the distance to the neighbor is -1. If it is, it updates the distance to the neighbor and enqueues the neighbor. The function continues this process until the queue is empty.
+
+The function bfs can be parallelized using OpenMP. The following is the parallelized version of the function bfs:
+
+```cpp
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    // Initialize the distance array
+    for (int i = 0; i < n; i++) {
+        dist[i] = -1;
+    }
+
+    // Enqueue the source vertex
+    std::queue<int> queue;
+    queue.push(source);
+
+    // While the queue is not empty
+    while (!queue.empty()) {
+        // Dequeue a vertex
+        int u = queue.front();
+        queue.pop();
+
+        // For each neighbor of u
+        #pragma omp parallel for
+        for (int v = row_offsets[u]; v < row_offsets[u + 1]; v++) {
+            // If the distance to v is -1
+            if (dist[col_indices[v]] == -1) {
+                // Update the distance to v
+                dist[col_indices[v]] = dist[u] + 1;
+                // Enqueue v
+                queue.push(col_indices[v]);
+            }
+        }
+    }
+}
+```
+
+The #pragma omp parallel for directive is used to parallelize the for loop. This loop is executed in parallel by multiple threads. The number of threads is determined by the OpenMP runtime environment. The function bfs can be parallelized using OpenMP, but it is important to note that the parallelization of the BFS algorithm can lead to performance degradation due to the overhead of thread creation and synchronization.

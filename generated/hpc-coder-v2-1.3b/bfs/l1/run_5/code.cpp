@@ -1,1 +1,29 @@
-TheĠBreadth-FirstĠSearchĠ(BFS)ĠalgorithmĠisĠaĠgraphĠtraversalĠalgorithmĠthatĠstartsĠatĠaĠspecifiedĠsourceĠvertexĠandĠexploresĠtheĠneighborĠverticesĠatĠtheĠpresentĠdepthĠpriorĠtoĠmovingĠonĠtoĠtheĠverticesĠatĠtheĠnextĠdepthĠlevel.ĠTheĠBFSĠalgorithmĠisĠusedĠtoĠfindĠtheĠshortestĠpathĠbetweenĠtwoĠnodesĠinĠaĠgraph.ĊĊHereĠisĠtheĠC++ĠimplementationĠofĠtheĠBFSĠalgorithmĠusingĠOpenMP:ĊĊ```cppĊ#includeĠ<iostream>Ċ#includeĠ<vector>Ċ#includeĠ<queue>Ċ#includeĠ<omp.h>ĊĊvoidĠbfs(intĠn,Ġint*Ġrow_offsets,Ġint*Ġcol_indices,ĠintĠsource,Ġint*Ġdist)Ġ{ĊĠĠĠĠstd::vector<bool>Ġvisited(n,Ġfalse);ĊĠĠĠĠstd::queue<int>Ġq;ĊĠĠĠĠq.push(source);ĊĠĠĠĠvisited[source]Ġ=Ġtrue;ĊĠĠĠĠdist[source]Ġ=Ġ0;ĊĊĠĠĠĠ#pragmaĠompĠparallelĠforĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<Ġn;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠifĠ(visited[i])Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠforĠ(intĠjĠ=Ġrow_offsets[i];ĠjĠ<Ġrow_offsets[iĠ+Ġ1];Ġj++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠintĠneighborĠ=Ġcol_indices[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠifĠ(!visited[neighbor])Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠq.push(neighbor);ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠvisited[neighbor]Ġ=Ġtrue;ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠdist[neighbor]Ġ=Ġdist[i]Ġ+Ġ1;ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}Ċ}ĊĊintĠmain()Ġ{ĊĠĠĠĠintĠnĠ=Ġ5;Ġ//ĠnumberĠofĠverticesĊĠĠĠĠintĠrow_offsets[]Ġ=Ġ{0,Ġ1,Ġ2,Ġ3,Ġ4,Ġ5};Ġ//ĠrowĠoffsetsĠforĠeachĠvertexĊĠĠĠĠintĠcol_indices[]Ġ=Ġ{0,Ġ1,Ġ2,Ġ3,Ġ4,Ġ0};Ġ//ĠcolumnĠindicesĠforĠeachĠedgeĊĠĠĠĠintĠsourceĠ=Ġ0;Ġ//ĠsourceĠvertexĊĠĠĠĠintĠdist[n];Ġ//ĠarrayĠtoĠstoreĠBFSĠdistancesĊĊĠĠĠĠbfs(n,Ġrow_offsets,Ġcol_indices,Ġsource,Ġdist);ĊĊĠĠĠĠ//ĠprintĠtheĠBFSĠdistancesĠfromĠtheĠsourceĠvertexĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<Ġn;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠstd::coutĠ<<Ġ"DistanceĠfromĠ"Ġ<<ĠsourceĠ<<Ġ"ĠtoĠ"Ġ<<ĠiĠ<<Ġ":Ġ"Ġ<<Ġdist[i]Ġ<<Ġstd::endl;ĊĠĠĠĠ}ĊĊĠĠĠĠreturnĠ0;Ċ}Ċ```ĊĊInĠthisĠimplementation,ĠweĠuseĠanĠarrayĠ`visited`ĠtoĠkeepĠtrackĠofĠwhichĠverticesĠhaveĠbeenĠvisited.ĠWeĠuseĠaĠqueueĠ`q`ĠtoĠstoreĠtheĠverticesĠtoĠbeĠvisitedĠnext.ĠWeĠinitializeĠtheĠsourceĠvertexĠasĠvisitedĠandĠitsĠdistanceĠtoĠ0.ĠWeĠthenĠuseĠanĠOpenMPĠparallelĠforĠloopĠtoĠiterateĠoverĠtheĠvertices,ĠandĠforĠeachĠvertex,ĠweĠiterateĠoverĠitsĠedgesĠandĠpushĠtheĠunvisitedĠneighborsĠintoĠtheĠqueue.ĠWeĠalsoĠupdateĠtheĠdistanceĠofĠtheĠneighborĠtoĠtheĠcurrentĠvertex'sĠdistanceĠplusĠ1.ĠFinally,ĠweĠprintĠtheĠBFSĠdistancesĠfromĠtheĠsourceĠvertex.
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <omp.h>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    std::queue<int> q;
+    std::vector<bool> visited(n, false);
+    std::vector<int> parent(n, -1);
+
+    q.push(source);
+    visited[source] = true;
+    dist[source] = 0;
+
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+
+        for (int i = row_offsets[u]; i < row_offsets[u + 1]; i++) {
+            int v = col_indices[i];
+            if (!visited[v]) {
+                q.push(v);
+                visited[v] = true;
+                dist[v] = dist[u] + 1;
+                parent[v] = u;
+            }
+        }
+    }
+}

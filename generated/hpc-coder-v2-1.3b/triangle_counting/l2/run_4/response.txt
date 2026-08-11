@@ -1,1 +1,57 @@
-TheĠproblemĠisĠtoĠcountĠtheĠnumberĠofĠtrianglesĠinĠaĠgraph.ĠAĠtriangleĠisĠaĠsetĠofĠthreeĠverticesĠthatĠareĠallĠpairwiseĠconnected.ĠEachĠundirectedĠedgeĠappearsĠinĠbothĠendsĠpoints'ĠadjacencyĠlists,ĠandĠeachĠvertex'sĠneighbourĠlistĠisĠsortedĠinĠascendingĠvertex-indexĠorder.ĠAĠtriangleĠisĠsetĠofĠthreeĠverticesĠ{u,v,w}ĠthatĠareĠallĠpairwiseĠconnected.ĠEachĠtriangleĠshouldĠbeĠcountedĠexactlyĠonceĠinĠtheĠfinalĠtotal.ĠAĠstandardĠwayĠtoĠcountĠeachĠtriangleĠexactlyĠonce:ĠonlyĠconsiderĠorderedĠtriplesĠu<v<w.ĠForĠeachĠvertexĠu,ĠlookĠatĠitsĠneighboursĠvĠwhereĠv;ĠforĠsuchĠv,ĠcountĠhowĠmanyĠcommonĠneighboursĠuĠandĠvĠshareĠamongĠverticesĠw.ĠSinceĠbothĠneighbourĠlistsĠareĠsorted,ĠtheĠcommonĠneighboursĠofĠuĠandĠvĠcanĠbeĠefficientlyĠfoundĠbyĠintersectingĠtheĠtwoĠsortedĠlists.ĠEachĠvertexĠ(andĠtheĠworkĠofĠintersectingĠitsĠneighbourĠpairs)ĠisĠindependentĠofĠeveryĠotherĠvertex'sĠwork,ĠsoĠthisĠcomputationĠcanĠbeĠdistributedĠacrossĠthreads.ĠTheĠonlyĠsharedĠstateĠisĠtheĠtotalĠtriangleĠcount,ĠwhichĠeveryĠthreadĠcontributesĠto.ĠTherefore,ĠtheĠaccumulationĠmustĠbeĠdoneĠsafely,ĠsoĠconcurrentĠcontributionsĠfromĠdifferentĠthreadsĠareĠlost.ĠTheĠfunctionĠsignatureĠisĠlongĠlongĠcount_triangles(intĠn,Ġint*Ġrow_offsets,Ġint*Ġcol_indices);ĠandĠtheĠreturnĠtypeĠisĠlongĠlong.ĠTheĠfunctionĠshouldĠnotĠincludeĠaĠdriver/mainĠfunctionĠorĠexplanation.
+The problem is to count the number of triangles in a graph. A triangle is a set of three vertices that are all pairwise connected. We need to find the number of triangles in the graph.
+
+Here is a C++ implementation using OpenMP to solve this problem.
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <omp.h>
+
+using namespace std;
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    vector<int> adj_list(n);
+    for (int i = 0; i < n; i++) {
+        for (int j = row_offsets[i]; j < row_offsets[i + 1]; j++) {
+            adj_list[i] = col_indices[j];
+        }
+    }
+
+    long long total_triangles = 0;
+    #pragma omp parallel for reduction(+:total_triangles)
+    for (int u = 0; u < n; u++) {
+        for (int v = row_offsets[u]; v < row_offsets[u + 1]; v++) {
+            int w = adj_list[u];
+            int count = 0;
+            for (int x = row_offsets[w]; x < row_offsets[w + 1]; x++) {
+                if (col_indices[x] > u && col_indices[x] < w) {
+                    count++;
+                }
+            }
+            total_triangles += count;
+        }
+    }
+
+    return total_triangles;
+}
+
+int main() {
+    int n = 5;
+    int row_offsets[] = {0, 2, 3, 6, 7, 9};
+    int col_indices[] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+
+    long long result = count_triangles(n, row_offsets, col_indices);
+    cout << "Total triangles: " << result << endl;
+
+    return 0;
+}
+```
+
+This code uses OpenMP to parallelize the computation of the number of triangles. The `count_triangles` function takes the number of vertices `n`, the `row_offsets` array, and the `col_indices` array as input. It creates an adjacency list `adj_list` from the input data.
+
+The outer loop iterates over each vertex `u`. For each vertex `u`, the inner loop iterates over the neighbours of `u`. For each neighbour `v` of `u`, the code counts the number of common neighbours `w` of `u` and `v`. It does this by iterating over the neighbours of `w` and counting the number of common neighbours of `u` and `v`.
+
+The `total_triangles` variable is used to store the total number of triangles. The `#pragma omp parallel for reduction(+:total_triangles)` directive is used to parallelize the computation of the total number of triangles. The `reduction(+:total_triangles)` clause specifies that the `total_triangles` variable should be reduced using the `+` operator. This means that each thread will have its own copy of `total_triangles`, and the final result will be the sum of all the copies.
+
+The `main` function initializes the input data and calls the `count_triangles` function to get the total number of triangles. The result is printed to the console.

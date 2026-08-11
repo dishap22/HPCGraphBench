@@ -1,1 +1,45 @@
-HereĠisĠtheĠC++ĠfunctionĠthatĠimplementsĠtheĠparallelĠBellman-FordĠalgorithmĠusingĠOpenMP:ĊĊ```cppĊ#includeĠ<iostream>Ċ#includeĠ<vector>Ċ#includeĠ<limits>Ċ#includeĠ<omp.h>ĊĊvoidĠssp(intĠn,ĠintĠm,Ġint*Ġsrc,Ġint*Ġdst,Ġdouble*Ġweight,ĠintĠsource,Ġdouble*Ġdist)Ġ{ĊĠĠĠĠ#pragmaĠompĠparallelĠforĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<Ġn;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠdist[i]Ġ=Ġstd::numeric_limits<double>::infinity();ĊĠĠĠĠ}ĊĠĠĠĠdist[source]Ġ=Ġ0.0;ĊĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<ĠnĠ-Ġ1;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠ#pragmaĠompĠparallelĠforĊĠĠĠĠĠĠĠĠforĠ(intĠjĠ=Ġ0;ĠjĠ<Ġm;Ġj++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠuĠ=Ġsrc[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠvĠ=Ġdst[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠdoubleĠwĠ=Ġweight[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠifĠ(dist[u]Ġ+ĠwĠ<Ġdist[v])Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠ#pragmaĠompĠatomicĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠdist[v]Ġ=Ġdist[u]Ġ+Ġw;ĊĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}Ċ}Ċ```ĊĊThisĠfunctionĠinitializesĠtheĠdistanceĠarrayĠwithĠinfinityĠforĠallĠvertices,ĠexceptĠforĠtheĠsourceĠvertex,ĠwhichĠisĠsetĠtoĠ0.ĠThen,ĠitĠperformsĠtheĠrelaxationĠofĠallĠedgesĠinĠparallelĠusingĠOpenMP.ĠTheĠ`#pragmaĠompĠatomic`ĠdirectiveĠisĠusedĠtoĠensureĠthatĠtheĠupdateĠtoĠ`dist[v]`ĠisĠdoneĠsafely,ĠasĠmultipleĠthreadsĠmayĠtryĠtoĠupdateĠtheĠsameĠvertexĠatĠtheĠsameĠtime.ĠTheĠrelaxationĠofĠallĠedgesĠisĠrepeatedĠuntilĠnoĠfurtherĠdistanceĠchangesĠareĠmadeĠinĠaĠfullĠpass.ĠTheĠterminationĠconditionĠisĠcheckedĠafterĠeachĠpass,ĠandĠtheĠfunctionĠreturnsĠonlyĠifĠtheĠterminationĠconditionĠisĠmet.
+Here is the C++ code for the parallel Bellman-Ford algorithm using OpenMP:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <limits>
+#include <omp.h>
+
+void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    #pragma omp parallel for
+    for (int i = 0; i < m; i++) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+        if (dist[u] + w < dist[v]) {
+            #pragma omp atomic
+            dist[v] = dist[u] + w;
+        }
+    }
+}
+
+int main() {
+    int n = 5; // number of vertices
+    int m = 6; // number of edges
+    int src[m] = {0, 1, 2, 2, 3, 4};
+    int dst[m] = {1, 2, 3, 4, 5, 4};
+    double weight[m] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+    int source = 0;
+    double dist[n];
+    for (int i = 0; i < n; i++) {
+        dist[i] = std::numeric_limits<double>::infinity();
+    }
+    dist[source] = 0.0;
+
+    ssp(n, m, src, dst, weight, source, dist);
+
+    for (int i = 0; i < n; i++) {
+        std::cout << "Shortest distance from source to vertex " << i << ": " << dist[i] << std::endl;
+    }
+
+    return 0;
+}
+```
+
+This code uses OpenMP to parallelize the Bellman-Ford algorithm. The `ssp` function is the main function that performs the relaxation of edges. The `#pragma omp parallel for` directive is used to parallelize the loop that iterates over the edges. The `#pragma omp atomic` directive is used to ensure that the update to `dist[v]` is done safely, as multiple threads may try to update it at the same time. The `std::numeric_limits<double>::infinity()` is used to initialize the `dist` array with infinity values. The `main` function initializes the `dist` array and calls the `ssp` function to perform the relaxation of edges.

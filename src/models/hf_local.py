@@ -41,6 +41,24 @@ _DTYPE_MAP = {
 }
 
 
+def _sanitize_response(text: str) -> str:
+    """Replace GPT-2/BPE byte-level representation characters with normal ASCII characters.
+
+    - Ġ (U+0120) -> ' ' (space)
+    - Ċ (U+010A) -> '\n' (newline)
+    - ĉ (U+0109) -> '\t' (tab)
+    """
+    if not text:
+        return text
+    if "Ġ" in text:
+        text = text.replace("Ġ", " ")
+    if "Ċ" in text:
+        text = text.replace("Ċ", "\n")
+    if "ĉ" in text:
+        text = text.replace("ĉ", "\t")
+    return text
+
+
 class HFLocalModel(BaseModel):
     """HuggingFace Transformers local inference model.
 
@@ -75,14 +93,16 @@ class HFLocalModel(BaseModel):
         if torch.cuda.is_available():
             torch.cuda.manual_seed_all(self._seed)
 
+        # Move to available device.
+        self._device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        if self._device.type == "cpu":
+            self._torch_dtype = torch.float32
+
         # Load tokenizer.
         self._tokenizer = self._load_tokenizer(config)
 
         # Load model.
         self._model = self._load_model(config)
-
-        # Move to available device.
-        self._device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         self._model.to(self._device)
         self._model.eval()
 
@@ -103,6 +123,7 @@ class HFLocalModel(BaseModel):
         tokenizer_class_name = config.get("tokenizer_class", "AutoTokenizer")
         tokenizer_kwargs = config.get("tokenizer_kwargs", {})
 
+        tokenizer = None
         if tokenizer_class_name == "GPT2Tokenizer":
             from transformers import GPT2Tokenizer
 
@@ -115,23 +136,43 @@ class HFLocalModel(BaseModel):
                 tokenizer = GPT2Tokenizer(
                     vocab_file=vocab_file,
                     merges_file=merges_file,
-                    model_input_names=["input_ids"],
+                    model_input_names=["input_ids", "attention_mask"],
                 )
             else:
-                # Attempt to load from the HF repo directly.
-                tokenizer = GPT2Tokenizer.from_pretrained(
+                # Attempt to load from HF repo directly with fallback
+                try:
+                    tokenizer = GPT2Tokenizer.from_pretrained(
+                        config["model_path"],
+                        trust_remote_code=self._trust_remote_code,
+                    )
+                except Exception as e:
+                    logger.warning(
+                        "GPT2Tokenizer.from_pretrained failed for '%s': %s. Trying AutoTokenizer.",
+                        config["model_path"], e,
+                    )
+
+        if tokenizer is None:
+            from transformers import AutoTokenizer
+            try:
+                tokenizer = AutoTokenizer.from_pretrained(
                     config["model_path"],
                     trust_remote_code=self._trust_remote_code,
                 )
-        else:
-            from transformers import AutoTokenizer
+            except Exception as e:
+                logger.warning(
+                    "AutoTokenizer.from_pretrained failed for '%s': %s. Falling back to default GPT2Tokenizer.",
+                    config["model_path"], e,
+                )
+                from transformers import GPT2Tokenizer
+                tokenizer = GPT2Tokenizer.from_pretrained("gpt2")
 
-            tokenizer = AutoTokenizer.from_pretrained(
-                config["model_path"],
-                trust_remote_code=self._trust_remote_code,
-            )
+        # Ensure model_input_names is set safely
+        if hasattr(tokenizer, "model_input_names") and not tokenizer.model_input_names:
+            tokenizer.model_input_names = ["input_ids", "attention_mask"]
 
-        # Ensure pad token is set.
+        # Ensure special tokens are set.
+        if tokenizer.eos_token is None:
+            tokenizer.eos_token = "<|endoftext|>"
         if tokenizer.pad_token is None:
             tokenizer.pad_token = tokenizer.eos_token
 
@@ -207,7 +248,13 @@ class HFLocalModel(BaseModel):
             truncation=True,
         ).to(self._device)
 
+        # Pop token_type_ids if present (GPTNeoX does not accept token_type_ids)
+        if "token_type_ids" in inputs:
+            inputs.pop("token_type_ids")
+
         prompt_length = inputs["input_ids"].shape[1]
+        if prompt_length == 0:
+            raise ValueError(f"Tokenizer returned empty input_ids for model '{self._name}'")
 
         # Build generation kwargs.
         gen_kwargs: Dict[str, Any] = {
@@ -230,6 +277,17 @@ class HFLocalModel(BaseModel):
             generated_ids, skip_special_tokens=True
         )
 
+        # Sanitize BPE byte-level characters (Ġ -> space, Ċ -> newline, ĉ -> tab)
+        response_text = _sanitize_response(response_text)
+
+        # Strip extra instruction turns if model generated past its response
+        if self._prompt_format == "hpc_instruct":
+            if "### Instruction:" in response_text:
+                response_text = response_text.split("### Instruction:")[0]
+            if "### Response:" in response_text:
+                response_text = response_text.split("### Response:")[0]
+
+        response_text = response_text.strip()
         output_tokens = len(generated_ids)
 
         logger.info(

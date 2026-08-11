@@ -1,1 +1,33 @@
-HereĠisĠtheĠC++ĠfunctionĠthatĠimplementsĠtheĠtriangleĠcountingĠalgorithmĠasĠaĠparallelĠOpenMPĠimplementation:ĊĊ```cppĊ#includeĠ<iostream>Ċ#includeĠ<vector>Ċ#includeĠ<algorithm>Ċ#includeĠ<omp.h>ĊĊlongĠlongĠcount_triangles(intĠn,Ġint*Ġrow_offsets,Ġint*Ġcol_indices)Ġ{ĊĠĠĠĠlongĠlongĠcountĠ=Ġ0;ĊĠĠĠĠ#pragmaĠompĠparallelĠforĠreduction(+:count)ĊĠĠĠĠforĠ(intĠuĠ=Ġ0;ĠuĠ<Ġn;Ġu++)Ġ{ĊĠĠĠĠĠĠĠĠforĠ(intĠiĠ=Ġrow_offsets[u];ĠiĠ<Ġrow_offsets[uĠ+Ġ1];Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠvĠ=Ġcol_indices[i];ĊĠĠĠĠĠĠĠĠĠĠĠĠforĠ(intĠjĠ=Ġrow_offsets[v];ĠjĠ<Ġrow_offsets[vĠ+Ġ1];Ġj++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠifĠ(col_indices[j]Ġ>Ġv)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠintĠaĠ=Ġcol_indices[i];ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠintĠbĠ=Ġcol_indices[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠifĠ(aĠ==Ġb)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠcount++;ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}ĊĠĠĠĠreturnĠcount;Ċ}Ċ```ĊĊThisĠfunctionĠusesĠOpenMPĠtoĠparallelizeĠtheĠouterĠloop,ĠwhichĠiteratesĠoverĠtheĠvertices.ĠTheĠ`reduction(+:count)`ĠclauseĠisĠusedĠtoĠensureĠthatĠtheĠ`count`ĠvariableĠisĠcorrectlyĠupdatedĠacrossĠallĠthreads.ĠTheĠinnerĠloopsĠareĠnotĠparallelized,ĠasĠtheyĠareĠalreadyĠoptimizedĠforĠcacheĠlocalityĠandĠdoĠnotĠbenefitĠfromĠparallelization.ĊĊNoteĠthatĠthisĠimplementationĠassumesĠthatĠtheĠinputĠdataĠisĠalreadyĠsortedĠinĠascendingĠorder.ĠIfĠtheĠinputĠdataĠisĠnotĠsorted,ĠtheĠalgorithmĠmayĠnotĠworkĠcorrectly.
+Here is the C++ function that implements the triangle counting algorithm as a parallel OpenMP implementation:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <omp.h>
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    long long count = 0;
+    #pragma omp parallel for reduction(+:count)
+    for (int u = 0; u < n; u++) {
+        for (int i = row_offsets[u]; i < row_offsets[u + 1]; i++) {
+            int v = col_indices[i];
+            for (int j = row_offsets[v]; j < row_offsets[v + 1]; j++) {
+                if (col_indices[j] > v) {
+                    int a = col_indices[i];
+                    int b = col_indices[j];
+                    if (a == b) {
+                        #pragma omp atomic
+                        count++;
+                    }
+                }
+            }
+        }
+    }
+    return count;
+}
+```
+
+This function uses OpenMP's `parallel for` directive to parallelize the outer loop over `u`. The `reduction` clause is used to accumulate the `count` variable in a thread-safe manner. The inner loop over `v` is also parallelized using the same `parallel for` directive. The `atomic` directive is used to ensure that the increment of `count` is thread-safe.
+
+Note that this implementation assumes that the `col_indices` array is sorted in ascending order for each vertex. If this is not the case, the implementation may need to be modified accordingly.

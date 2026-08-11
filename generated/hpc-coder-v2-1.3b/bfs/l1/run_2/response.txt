@@ -1,1 +1,58 @@
-TheĠBreadth-FirstĠSearchĠ(BFS)ĠalgorithmĠisĠaĠgraphĠtraversalĠalgorithmĠthatĠstartsĠatĠaĠspecifiedĠsourceĠvertexĠandĠexploresĠtheĠneighborĠverticesĠatĠtheĠpresentĠdepthĠpriorĠtoĠmovingĠonĠtoĠtheĠverticesĠatĠtheĠnextĠdepthĠlevel.ĠTheĠBFSĠalgorithmĠisĠusedĠtoĠfindĠtheĠshortestĠpathĠbetweenĠtwoĠnodesĠinĠaĠgraph.ĊĊHereĠisĠtheĠC++ĠimplementationĠofĠtheĠBFSĠalgorithmĠusingĠOpenMP:ĊĊ```cppĊ#includeĠ<iostream>Ċ#includeĠ<vector>Ċ#includeĠ<queue>Ċ#includeĠ<omp.h>ĊĊvoidĠbfs(intĠn,Ġint*Ġrow_offsets,Ġint*Ġcol_indices,ĠintĠsource,Ġint*Ġdist)Ġ{ĊĠĠĠĠstd::vector<bool>Ġvisited(n,Ġfalse);ĊĠĠĠĠstd::queue<int>Ġq;ĊĠĠĠĠq.push(source);ĊĠĠĠĠvisited[source]Ġ=Ġtrue;ĊĠĠĠĠdist[source]Ġ=Ġ0;ĊĊĠĠĠĠ#pragmaĠompĠparallelĠforĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<Ġn;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠifĠ(visited[i])Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠforĠ(intĠjĠ=Ġrow_offsets[i];ĠjĠ<Ġrow_offsets[iĠ+Ġ1];Ġj++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠintĠneighborĠ=Ġcol_indices[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠifĠ(!visited[neighbor])Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠq.push(neighbor);ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠvisited[neighbor]Ġ=Ġtrue;ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠdist[neighbor]Ġ=Ġdist[i]Ġ+Ġ1;ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}Ċ}ĊĊintĠmain()Ġ{ĊĠĠĠĠintĠnĠ=Ġ5;Ġ//ĠnumberĠofĠverticesĊĠĠĠĠintĠrow_offsets[]Ġ=Ġ{0,Ġ1,Ġ2,Ġ3,Ġ4,Ġ5};Ġ//ĠrowĠoffsetsĠforĠeachĠvertexĊĠĠĠĠintĠcol_indices[]Ġ=Ġ{0,Ġ1,Ġ2,Ġ3,Ġ4,Ġ0};Ġ//ĠcolumnĠindicesĠforĠeachĠedgeĊĠĠĠĠintĠsourceĠ=Ġ0;Ġ//ĠsourceĠvertexĊĠĠĠĠintĠdist[n];Ġ//ĠarrayĠtoĠstoreĠBFSĠdistancesĊĊĠĠĠĠbfs(n,Ġrow_offsets,Ġcol_indices,Ġsource,Ġdist);ĊĊĠĠĠĠ//ĠprintĠtheĠBFSĠdistancesĠfromĠtheĠsourceĠvertexĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<Ġn;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠstd::coutĠ<<Ġ"DistanceĠfromĠ"Ġ<<ĠsourceĠ<<Ġ"ĠtoĠ"Ġ<<ĠiĠ<<Ġ":Ġ"Ġ<<Ġdist[i]Ġ<<Ġstd::endl;ĊĠĠĠĠ}ĊĊĠĠĠĠreturnĠ0;Ċ}Ċ```ĊĊInĠthisĠimplementation,ĠweĠuseĠanĠarrayĠ`visited`ĠtoĠkeepĠtrackĠofĠwhichĠverticesĠhaveĠbeenĠvisited.ĠWeĠuseĠaĠqueueĠ`q`ĠtoĠstoreĠtheĠverticesĠtoĠbeĠvisitedĠnext.ĠWeĠinitializeĠtheĠsourceĠvertexĠasĠvisitedĠandĠitsĠdistanceĠtoĠ0.ĠWeĠthenĠuseĠanĠOpenMPĠparallelĠforĠloopĠtoĠiterateĠoverĠtheĠvertices,ĠandĠforĠeachĠvertex,ĠweĠiterateĠoverĠitsĠedgesĠandĠpushĠtheĠunvisitedĠneighborsĠintoĠtheĠqueue.ĠWeĠalsoĠupdateĠtheĠdistanceĠofĠtheĠneighborĠtoĠtheĠcurrentĠvertex'sĠdistanceĠplusĠ1.ĠFinally,ĠweĠprintĠtheĠBFSĠdistancesĠfromĠtheĠsourceĠvertex.
+The Breadth-First Search (BFS) algorithm is a graph traversal algorithm that starts at a specified source vertex and explores the neighbor vertices at the present depth prior to moving on to the vertices at the next depth level. The BFS algorithm is used to find the shortest path from a source vertex to all other vertices in a graph.
+
+Here is the C++ implementation of the BFS algorithm using OpenMP:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <omp.h>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    std::vector<bool> visited(n, false);
+    std::queue<int> q;
+    q.push(source);
+    dist[source] = 0;
+    visited[source] = true;
+
+    #pragma omp parallel for
+    for (int i = 0; i < n; i++) {
+        if (!visited[i]) {
+            dist[i] = -1;
+        }
+    }
+
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+
+        #pragma omp parallel for
+        for (int v = row_offsets[u]; v < row_offsets[u + 1]; v++) {
+            if (!visited[col_indices[v]]) {
+                q.push(col_indices[v]);
+                visited[col_indices[v]] = true;
+                dist[col_indices[v]] = dist[u] + 1;
+            }
+        }
+    }
+}
+
+int main() {
+    int n = 5; // number of vertices
+    int row_offsets[] = {0, 2, 3, 5, 6, 8}; // row offsets for each vertex
+    int col_indices[] = {1, 2, 3, 4, 5, 0}; // column indices for each edge
+    int source = 0; // source vertex
+    int dist[n]; // distance array to store BFS distances
+
+    bfs(n, row_offsets, col_indices, source, dist);
+
+    // print the BFS distances from the source vertex
+    for (int i = 0; i < n; i++) {
+        std::cout << "Distance from " << source << " to " << i << ": " << dist[i] << std::endl;
+    }
+
+    return 0;
+}
+```
+
+In this implementation, we use OpenMP to parallelize the BFS algorithm by using a parallel for loop to traverse the edges of each vertex. We also use a queue to keep track of the vertices to be visited. The `dist` array is used to store the BFS distances from the source vertex. The `bfs` function is called with the number of vertices, row offsets, column indices, source vertex, and the `dist` array as arguments. The `main` function demonstrates how to use the `bfs` function and print the BFS distances from the source vertex.

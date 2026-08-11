@@ -1,1 +1,22 @@
-HereĠisĠtheĠC++ĠfunctionĠthatĠimplementsĠtheĠtriangleĠcountingĠalgorithmĠasĠaĠparallelĠOpenMPĠimplementation:ĊĊ```cppĊ#includeĠ<iostream>Ċ#includeĠ<vector>Ċ#includeĠ<algorithm>Ċ#includeĠ<omp.h>ĊĊlongĠlongĠcount_triangles(intĠn,Ġint*Ġrow_offsets,Ġint*Ġcol_indices)Ġ{ĊĠĠĠĠlongĠlongĠcountĠ=Ġ0;ĊĠĠĠĠ#pragmaĠompĠparallelĠforĠreduction(+:count)ĊĠĠĠĠforĠ(intĠuĠ=Ġ0;ĠuĠ<Ġn;Ġu++)Ġ{ĊĠĠĠĠĠĠĠĠforĠ(intĠiĠ=Ġrow_offsets[u];ĠiĠ<Ġrow_offsets[uĠ+Ġ1];Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠvĠ=Ġcol_indices[i];ĊĠĠĠĠĠĠĠĠĠĠĠĠforĠ(intĠjĠ=Ġrow_offsets[v];ĠjĠ<Ġrow_offsets[vĠ+Ġ1];Ġj++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠifĠ(col_indices[j]Ġ>Ġv)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠintĠaĠ=Ġcol_indices[i];ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠintĠbĠ=Ġcol_indices[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠifĠ(aĠ==Ġb)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠcount++;ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}ĊĠĠĠĠreturnĠcount;Ċ}Ċ```ĊĊThisĠfunctionĠusesĠOpenMPĠtoĠparallelizeĠtheĠouterĠloop,ĠwhichĠiteratesĠoverĠtheĠvertices.ĠTheĠ`reduction(+:count)`ĠclauseĠisĠusedĠtoĠensureĠthatĠtheĠ`count`ĠvariableĠisĠcorrectlyĠupdatedĠacrossĠallĠthreads.ĠTheĠinnerĠloopsĠareĠnotĠparallelized,ĠasĠtheyĠareĠalreadyĠoptimizedĠforĠcacheĠlocalityĠandĠdoĠnotĠbenefitĠfromĠparallelization.ĊĊNoteĠthatĠthisĠimplementationĠassumesĠthatĠtheĠinputĠdataĠisĠalreadyĠsortedĠinĠascendingĠorder.ĠIfĠtheĠinputĠdataĠisĠnotĠsorted,ĠtheĠalgorithmĠmayĠnotĠworkĠcorrectly.
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <omp.h>
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    long long count = 0;
+    #pragma omp parallel for reduction(+:count)
+    for (int u = 0; u < n; u++) {
+        for (int v = row_offsets[u]; v < row_offsets[u + 1]; v++) {
+            int i = col_indices[v];
+            int j = col_indices[v + 1];
+            while (i < j) {
+                if (col_indices[i] > u && col_indices[i] < v) {
+                    count++;
+                }
+                i++;
+            }
+        }
+    }
+    return count;
+}

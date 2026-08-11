@@ -1,0 +1,22 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/hpc-coder-v2-1.3b/bfs/l3/run_1/binary generated/hpc-coder-v2-1.3b/bfs/l3/run_1/assembled.cpp
+Return code: 1
+Compile time: 0.099s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/hpc-coder-v2-1.3b/bfs/l3/run_1/assembled.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/hpc-coder-v2-1.3b/bfs/l3/run_1/assembled.cpp:8:10: error: ‘queue’ is not a member of ‘std’
+    8 |     std::queue<int> queue;
+      |          ^~~~~
+generated/hpc-coder-v2-1.3b/bfs/l3/run_1/assembled.cpp:1:1: note: ‘std::queue’ is defined in header ‘<queue>’; did you forget to ‘#include <queue>’?
+  +++ |+#include <queue>
+    1 | void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+generated/hpc-coder-v2-1.3b/bfs/l3/run_1/assembled.cpp:8:16: error: expected primary-expression before ‘int’
+    8 |     std::queue<int> queue;
+      |                ^~~
+generated/hpc-coder-v2-1.3b/bfs/l3/run_1/assembled.cpp:9:5: error: ‘queue’ was not declared in this scope
+    9 |     queue.push(source);
+      |     ^~~~~
+

@@ -1,0 +1,1 @@
+long long count_triangles(int n, int* row_offsets, int* col_indices); and the return type is long long. The function should not include a driver/main function or explanation.

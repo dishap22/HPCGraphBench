@@ -1,1 +1,45 @@
-TheĠproblemĠisĠtoĠcountĠtheĠnumberĠofĠtrianglesĠinĠaĠgraphĠrepresentedĠinĠCSRĠformat.ĠAĠtriangleĠisĠaĠsetĠofĠthreeĠverticesĠthatĠareĠconnectedĠbyĠanĠedge.ĠTheĠgraphĠisĠrepresentedĠinĠCSRĠformat,ĠwithĠrow_offsets[](sizen+1)ĠandĠcol_indices[](size=2*numberofedges,sinceeachedgeappearsinbothendpoints'adjacencylists).ĠEachĠvertex'sĠneighbourlistĠisĠsortedĠinĠascendingĠorder.ĊĊHereĠisĠtheĠC++ĠfunctionĠtoĠsolveĠtheĠproblem:ĊĊ```cppĊ#includeĠ<iostream>Ċ#includeĠ<vector>Ċ#includeĠ<algorithm>Ċ#includeĠ<omp.h>ĊĊusingĠnamespaceĠstd;ĊĊlongĠlongĠcount_triangles(intĠn,Ġint*Ġrow_offsets,Ġint*Ġcol_indices)Ġ{ĊĠĠĠĠlongĠlongĠcountĠ=Ġ0;ĊĠĠĠĠ#pragmaĠompĠparallelĠforĠreduction(+:count)ĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<Ġn;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠintĠstartĠ=Ġrow_offsets[i];ĊĠĠĠĠĠĠĠĠintĠendĠ=Ġrow_offsets[iĠ+Ġ1];ĊĠĠĠĠĠĠĠĠforĠ(intĠjĠ=Ġstart;ĠjĠ<Ġend;Ġj++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠv1Ġ=Ġi;ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠv2Ġ=Ġcol_indices[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠv3Ġ=Ġcol_indices[jĠ+Ġ1];ĊĠĠĠĠĠĠĠĠĠĠĠĠifĠ(v2Ġ<Ġv3)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠcount++;ĊĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}ĊĠĠĠĠreturnĠcount;Ċ}ĊĊintĠmain()Ġ{ĊĠĠĠĠintĠnĠ=Ġ5;ĊĠĠĠĠintĠrow_offsets[]Ġ=Ġ{0,Ġ2,Ġ3,Ġ5,Ġ6};ĊĠĠĠĠintĠcol_indices[]Ġ=Ġ{0,Ġ1,Ġ2,Ġ1,Ġ3,Ġ2,Ġ4,Ġ3,Ġ4,Ġ4};ĊĠĠĠĠlongĠlongĠcountĠ=Ġcount_triangles(n,Ġrow_offsets,Ġcol_indices);ĊĠĠĠĠcoutĠ<<Ġ"NumberĠofĠtriangles:Ġ"Ġ<<ĠcountĠ<<Ġendl;ĊĠĠĠĠreturnĠ0;Ċ}Ċ```ĊĊThisĠfunctionĠusesĠOpenMPĠtoĠparallelizeĠtheĠloopĠandĠcountĠtheĠnumberĠofĠtriangles.ĠTheĠ`reduction(+:count)`ĠclauseĠisĠusedĠtoĠensureĠthatĠtheĠcountĠvariableĠisĠcorrectlyĠupdatedĠinĠparallel.ĠTheĠfunctionĠreturnsĠtheĠtotalĠnumberĠofĠtrianglesĠinĠtheĠgraph.
+The problem is to count the number of triangles in an undirected graph represented in CSR format. The graph is represented as an array of row offsets and column indices. Each vertex's neighbour list is sorted in ascending order.
+
+Here is the C++ code to solve this problem using OpenMP:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <omp.h>
+
+using namespace std;
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    long long count = 0;
+    #pragma omp parallel for reduction(+:count)
+    for (int i = 0; i < n; i++) {
+        int start = row_offsets[i];
+        int end = row_offsets[i + 1];
+        for (int j = start; j < end; j++) {
+            int u = i;
+            int v = col_indices[j];
+            int k = lower_bound(col_indices + start, col_indices + end, v) - col_indices;
+            if (k < end && col_indices[k] == v) {
+                count++;
+            }
+        }
+    }
+    return count;
+}
+
+int main() {
+    int n = 5; // number of vertices
+    int row_offsets[] = {0, 2, 3, 5, 6}; // row offsets
+    int col_indices[] = {0, 1, 1, 2, 3, 4, 4, 4}; // column indices
+
+    long long count = count_triangles(n, row_offsets, col_indices);
+    cout << "Number of triangles: " << count << endl;
+
+    return 0;
+}
+```
+
+In this code, we use OpenMP to parallelize the outer loop, which iterates over each vertex. For each vertex, we find the number of edges that are smaller than the current vertex and add it to the count. The `reduction(+:count)` clause is used to ensure that the count is correctly updated in parallel.
+
+Note that this code assumes that the graph is connected and that the vertices are numbered from 0 to n-1. If the graph is not connected, the code may not work correctly.

@@ -1,1 +1,51 @@
-HereĠisĠtheĠC++ĠfunctionĠthatĠimplementsĠtheĠparallelĠBellman-FordĠalgorithmĠusingĠOpenMP:ĊĊ```cppĊ#includeĠ<iostream>Ċ#includeĠ<vector>Ċ#includeĠ<limits>Ċ#includeĠ<omp.h>ĊĊvoidĠssp(intĠn,ĠintĠm,Ġint*Ġsrc,Ġint*Ġdst,Ġdouble*Ġweight,ĠintĠsource,Ġdouble*Ġdist)Ġ{ĊĠĠĠĠ#pragmaĠompĠparallelĠforĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<Ġn;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠdist[i]Ġ=Ġstd::numeric_limits<double>::infinity();ĊĠĠĠĠ}ĊĠĠĠĠdist[source]Ġ=Ġ0.0;ĊĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<ĠnĠ-Ġ1;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠ#pragmaĠompĠparallelĠforĊĠĠĠĠĠĠĠĠforĠ(intĠjĠ=Ġ0;ĠjĠ<Ġm;Ġj++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠuĠ=Ġsrc[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠvĠ=Ġdst[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠdoubleĠwĠ=Ġweight[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠifĠ(dist[u]Ġ+ĠwĠ<Ġdist[v])Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠ#pragmaĠompĠatomicĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠdist[v]Ġ=Ġdist[u]Ġ+Ġw;ĊĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}Ċ}Ċ```ĊĊThisĠfunctionĠinitializesĠtheĠdistanceĠarrayĠwithĠinfinityĠforĠallĠvertices,ĠexceptĠforĠtheĠsourceĠvertex,ĠwhichĠisĠsetĠtoĠ0.ĠThen,ĠitĠperformsĠtheĠrelaxationĠofĠallĠedgesĠinĠparallelĠusingĠOpenMP.ĠTheĠ`#pragmaĠompĠatomic`ĠdirectiveĠisĠusedĠtoĠensureĠthatĠtheĠupdateĠtoĠ`dist[v]`ĠisĠdoneĠsafely,ĠasĠmultipleĠthreadsĠmayĠtryĠtoĠupdateĠtheĠsameĠvertexĠatĠtheĠsameĠtime.ĠTheĠrelaxationĠofĠallĠedgesĠisĠrepeatedĠuntilĠnoĠfurtherĠdistanceĠchangesĠareĠmadeĠinĠaĠfullĠpass.ĠTheĠterminationĠconditionĠisĠcheckedĠafterĠeachĠpass,ĠandĠtheĠfunctionĠreturnsĠonlyĠifĠtheĠterminationĠconditionĠisĠmet.
+The given problem is about finding the shortest path in a graph using Bellman-Ford algorithm with OpenMP. The problem is to find the shortest path from a source vertex to all other vertices in the graph.
+
+Here is the C++ code for the problem:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <limits>
+#include <omp.h>
+
+void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    #pragma omp parallel for
+    for (int i = 0; i < n; i++) {
+        dist[i] = std::numeric_limits<double>::infinity();
+    }
+    dist[source] = 0.0;
+
+    for (int i = 0; i < n - 1; i++) {
+        #pragma omp parallel for
+        for (int j = 0; j < m; j++) {
+            int u = src[j];
+            int v = dst[j];
+            double w = weight[j];
+            if (dist[u] + w < dist[v]) {
+                #pragma omp atomic
+                dist[v] = dist[u] + w;
+            }
+        }
+    }
+}
+
+int main() {
+    int n = 5;
+    int m = 7;
+    int src[m] = {0, 1, 2, 2, 3, 3, 4};
+    int dst[m] = {1, 2, 3, 4, 4, 0, 1};
+    double weight[m] = {2.0, 3.0, 1.0, 1.0, 4.0, 5.0, 6.0};
+    int source = 0;
+    double dist[n];
+
+    ssp(n, m, src, dst, weight, source, dist);
+
+    for (int i = 0; i < n; i++) {
+        std::cout << "Shortest distance from source to vertex " << i << " is " << dist[i] << std::endl;
+    }
+
+    return 0;
+}
+```
+
+This code uses OpenMP to parallelize the Bellman-Ford algorithm. The `ssp` function takes the number of vertices, number of edges, source vertex, source edge list, edge weight list, and destination edge list as input. It initializes the distance array to infinity and sets the distance of the source vertex to 0. Then it performs the relaxation of all edges in the graph in parallel. The relaxation is done using the atomic operation to ensure that the updates are done safely. The code also includes a main function to test the `ssp` function.

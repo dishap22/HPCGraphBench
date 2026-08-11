@@ -1,1 +1,46 @@
-TheĠfollowingĠisĠaĠshortest-pathsĠalgorithmĠimplementedĠasĠaĠparallelĠOpenMPĠimplementationĠinĠC++.ĠTheĠpseudocodeĠbelowĠdescribesĠtheĠalgorithmĠsequentially.ĠYourĠtaskĠisĠtoĠimplementĠitĠappropriately,ĠgenuinelyĠparallelĠOpenMPĠprogram,Ġdon'tĠjustĠwrapĠtheĠsequentialĠlogicĠinĠaĠparallelĠregion.ĠGraph:edgelist,ĠparallelĠarraysĠsrc[i],Ġdst[i],Ġweight[i]ĠforĠiĠinĠ[0,Ġm).ĠPseudocode:Ġdist[v]Ġ=ĠINFINITYĠforĠvĠdist[source]Ġ=Ġ0ĠforĠiĠ=Ġ1ĠtoĠ-1:ĠforeachĠedge(u,Ġv,Ġw)ĠinĠtheĠedgelist:ĠifĠdist[u]Ġ+ĠwĠ<Ġdist[v]:Ġdist[v]Ġ=Ġdist[u]Ġ+ĠwĠFunctionsignature:ĠvoidĠssp(intĠn,ĠintĠm,Ġint*Ġsrc,Ġint*Ġdst,Ġdouble*Ġweight,ĠintĠsource,Ġdouble*Ġdist);ĠReturnĠonlyĠtheĠC++Ġfunction.ĠDoĠnotĠincludeĠdriver/mainĠfunctionĠorĠexplanation.
+The following is a shortest-paths algorithm implemented as a parallel OpenMP implementation in C++. The pseudocode below describes the algorithm sequentially. Your task is to implement it appropriately, genuinely parallel OpenMP program, don't just wrap the sequential logic in a parallel region. Graph:edgelist, parallel arrays src[i], dst[i], weight[i] for i in [0, m).
+
+```c++
+#include <iostream>
+#include <vector>
+#include <omp.h>
+
+using namespace std;
+
+void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    #pragma omp parallel for
+    for (int i = 0; i < m; i++) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+        if (dist[u] + w < dist[v]) {
+            dist[v] = dist[u] + w;
+        }
+    }
+}
+
+int main() {
+    int n = 5; // number of vertices
+    int m = 6; // number of edges
+    int src[m] = {0, 1, 2, 2, 3, 4};
+    int dst[m] = {1, 2, 3, 4, 5, 4};
+    double weight[m] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+    int source = 0;
+    double dist[n];
+
+    for (int i = 0; i < n; i++) {
+        dist[i] = INFINITY;
+    }
+    dist[source] = 0;
+
+    ssp(n, m, src, dst, weight, source, dist);
+
+    for (int i = 0; i < n; i++) {
+        cout << "dist[" << i << "] = " << dist[i] << endl;
+    }
+
+    return 0;
+}
+```
+
+This code uses OpenMP to parallelize the loop that updates the shortest path distances. The `#pragma omp parallel for` directive tells OpenMP to parallelize the loop and distribute the iterations among the available threads. The `ssp` function is called with the number of vertices, edges, source vertex, and the arrays of source, destination, and weight. The `main` function initializes the arrays, calls the `ssp` function, and prints the shortest path distances.

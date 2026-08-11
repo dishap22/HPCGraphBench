@@ -1,1 +1,29 @@
-TheĠfollowingĠisĠaĠshortest-pathsĠalgorithmĠimplementedĠasĠaĠparallelĠOpenMPĠimplementationĠinĠC++.ĠTheĠpseudocodeĠbelowĠdescribesĠtheĠalgorithmĠsequentially.ĠYourĠtaskĠisĠtoĠimplementĠitĠappropriately,ĠgenuinelyĠparallelĠOpenMPĠprogram,Ġdon'tĠjustĠwrapĠtheĠsequentialĠlogicĠinĠaĠparallelĠregion.ĠGraph:edgelist,ĠparallelĠarraysĠsrc[i],Ġdst[i],Ġweight[i]ĠforĠiĠinĠ[0,Ġm).ĠPseudocode:Ġdist[v]Ġ=ĠINFINITYĠforĠvĠdist[source]Ġ=Ġ0ĠforĠiĠ=Ġ1ĠtoĠ-1:ĠforeachĠedge(u,Ġv,Ġw)ĠinĠtheĠedgelist:ĠifĠdist[u]Ġ+ĠwĠ<Ġdist[v]:Ġdist[v]Ġ=Ġdist[u]Ġ+ĠwĠFunctionsignature:ĠvoidĠssp(intĠn,ĠintĠm,Ġint*Ġsrc,Ġint*Ġdst,Ġdouble*Ġweight,ĠintĠsource,Ġdouble*Ġdist);ĠReturnĠonlyĠtheĠC++Ġfunction.ĠDoĠnotĠincludeĠdriver/mainĠfunctionĠorĠexplanation.
+The following is the shortest-paths algorithm implemented as a parallel OpenMP implementation in C++. The pseudocode below describes the algorithm sequentially. Your task is to implement it accurately, and not just wrap the sequential logic in a parallel region. The graph: edge list, parallel arrays src[i], dst[i], weight[i] for i in [0, m). The pseudocode is:
+
+```cpp
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    #pragma omp parallel for
+    for (int i = 0; i < n; i++) {
+        dist[i] = INFINITY;
+    }
+    dist[source] = 0;
+
+    #pragma omp parallel for
+    for (int i = 0; i < m; i++) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+        if (dist[u] + w < dist[v]) {
+            dist[v] = dist[u] + w;
+        }
+    }
+}
+```
+
+The function signature is:
+
+```cpp
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist);
+```
+
+This function takes in the number of nodes, the number of edges, the source node, the edge list, the weight of each edge, and the destination of each edge. It then calculates the shortest path from the source node to all other nodes in the graph. The function uses OpenMP to parallelize the loops.

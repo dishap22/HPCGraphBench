@@ -1,0 +1,12 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/hpc-coder-v2-1.3b/bfs/l2/run_2/binary generated/hpc-coder-v2-1.3b/bfs/l2/run_2/assembled.cpp
+Return code: 1
+Compile time: 0.298s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/hpc-coder-v2-1.3b/bfs/l2/run_2/assembled.cpp:39:1: error: expected unqualified-id before ‘<’ token
+   39 | <jupyter_output>
+      | ^
+

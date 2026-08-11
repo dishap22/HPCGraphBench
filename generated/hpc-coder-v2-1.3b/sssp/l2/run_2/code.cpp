@@ -1,1 +1,25 @@
-HereĠisĠtheĠC++ĠfunctionĠthatĠimplementsĠtheĠparallelĠBellman-FordĠalgorithmĠusingĠOpenMP:ĊĊ```cppĊ#includeĠ<iostream>Ċ#includeĠ<vector>Ċ#includeĠ<limits>Ċ#includeĠ<omp.h>ĊĊvoidĠssp(intĠn,ĠintĠm,Ġint*Ġsrc,Ġint*Ġdst,Ġdouble*Ġweight,ĠintĠsource,Ġdouble*Ġdist)Ġ{ĊĠĠĠĠ#pragmaĠompĠparallelĠforĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<Ġn;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠdist[i]Ġ=Ġstd::numeric_limits<double>::infinity();ĊĠĠĠĠ}ĊĠĠĠĠdist[source]Ġ=Ġ0.0;ĊĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<ĠnĠ-Ġ1;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠ#pragmaĠompĠparallelĠforĊĠĠĠĠĠĠĠĠforĠ(intĠjĠ=Ġ0;ĠjĠ<Ġm;Ġj++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠuĠ=Ġsrc[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠvĠ=Ġdst[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠdoubleĠwĠ=Ġweight[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠifĠ(dist[u]Ġ+ĠwĠ<Ġdist[v])Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠ#pragmaĠompĠatomicĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠdist[v]Ġ=Ġdist[u]Ġ+Ġw;ĊĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}Ċ}Ċ```ĊĊThisĠfunctionĠinitializesĠtheĠdistanceĠarrayĠwithĠinfinityĠforĠallĠvertices,ĠexceptĠforĠtheĠsourceĠvertex,ĠwhichĠisĠsetĠtoĠ0.ĠThen,ĠitĠperformsĠtheĠrelaxationĠofĠallĠedgesĠinĠparallelĠusingĠOpenMP.ĠTheĠ`#pragmaĠompĠatomic`ĠdirectiveĠisĠusedĠtoĠensureĠthatĠtheĠupdateĠtoĠ`dist[v]`ĠisĠdoneĠsafely,ĠasĠmultipleĠthreadsĠmayĠtryĠtoĠupdateĠtheĠsameĠvertexĠatĠtheĠsameĠtime.ĠTheĠrelaxationĠofĠallĠedgesĠisĠrepeatedĠuntilĠnoĠfurtherĠdistanceĠchangesĠareĠmadeĠinĠaĠfullĠpass.ĠTheĠterminationĠconditionĠisĠcheckedĠafterĠeachĠpass,ĠandĠtheĠfunctionĠreturnsĠonlyĠifĠtheĠterminationĠconditionĠisĠmet.
+#include <iostream>
+#include <vector>
+#include <limits>
+#include <omp.h>
+
+void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    #pragma omp parallel for
+    for (int i = 0; i < n; i++) {
+        dist[i] = std::numeric_limits<double>::infinity();
+    }
+    dist[source] = 0.0;
+
+    for (int i = 0; i < n - 1; i++) {
+        #pragma omp parallel for
+        for (int j = 0; j < m; j++) {
+            int u = src[j];
+            int v = dst[j];
+            double w = weight[j];
+            if (dist[u] + w < dist[v]) {
+                #pragma omp atomic
+                dist[v] = dist[u] + w;
+            }
+        }
+    }
+}

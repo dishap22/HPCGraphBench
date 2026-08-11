@@ -1,1 +1,36 @@
-HereĠisĠtheĠC++ĠfunctionĠthatĠimplementsĠtheĠtriangleĠcountingĠalgorithmĠasĠaĠparallelĠOpenMPĠimplementation:ĊĊ```cppĊ#includeĠ<iostream>Ċ#includeĠ<vector>Ċ#includeĠ<algorithm>Ċ#includeĠ<omp.h>ĊĊlongĠlongĠcount_triangles(intĠn,Ġint*Ġrow_offsets,Ġint*Ġcol_indices)Ġ{ĊĠĠĠĠlongĠlongĠcountĠ=Ġ0;ĊĠĠĠĠ#pragmaĠompĠparallelĠforĠreduction(+:count)ĊĠĠĠĠforĠ(intĠuĠ=Ġ0;ĠuĠ<Ġn;Ġu++)Ġ{ĊĠĠĠĠĠĠĠĠforĠ(intĠiĠ=Ġrow_offsets[u];ĠiĠ<Ġrow_offsets[uĠ+Ġ1];Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠvĠ=Ġcol_indices[i];ĊĠĠĠĠĠĠĠĠĠĠĠĠforĠ(intĠjĠ=Ġrow_offsets[v];ĠjĠ<Ġrow_offsets[vĠ+Ġ1];Ġj++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠifĠ(col_indices[j]Ġ>Ġv)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠintĠaĠ=Ġcol_indices[i];ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠintĠbĠ=Ġcol_indices[j];ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠifĠ(aĠ==Ġb)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠcount++;ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}ĊĠĠĠĠreturnĠcount;Ċ}Ċ```ĊĊThisĠfunctionĠusesĠOpenMPĠtoĠparallelizeĠtheĠouterĠloop,ĠwhichĠiteratesĠoverĠtheĠvertices.ĠTheĠ`reduction(+:count)`ĠclauseĠisĠusedĠtoĠensureĠthatĠtheĠ`count`ĠvariableĠisĠcorrectlyĠupdatedĠacrossĠallĠthreads.ĠTheĠinnerĠloopsĠareĠnotĠparallelized,ĠasĠtheyĠareĠalreadyĠoptimizedĠforĠcacheĠlocalityĠandĠdoĠnotĠbenefitĠfromĠparallelization.ĊĊNoteĠthatĠthisĠimplementationĠassumesĠthatĠtheĠinputĠdataĠisĠalreadyĠsortedĠinĠascendingĠorder.ĠIfĠtheĠinputĠdataĠisĠnotĠsorted,ĠtheĠalgorithmĠmayĠnotĠworkĠcorrectly.
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <omp.h>
+
+using namespace std;
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    long long count = 0;
+    #pragma omp parallel for reduction(+:count)
+    for (int u = 0; u < n; u++) {
+        int* neighbors = col_indices + row_offsets[u];
+        int size = row_offsets[u + 1] - row_offsets[u];
+        for (int v = u + 1; v < n; v++) {
+            int* neighbors_v = col_indices + row_offsets[v];
+            int size_v = row_offsets[v + 1] - row_offsets[v];
+            int i = 0, j = 0;
+            while (i < size && j < size_v) {
+                int a = neighbors[i];
+                int b = neighbors_v[j];
+                if (a == b) {
+                    count++;
+                    i++;
+                    j++;
+                } else if (a < b) {
+                    i++;
+                } else {
+                    j++;
+                }
+            }
+        }
+    }
+    return count;
+}
+<jupyter_output>
+<empty_output>

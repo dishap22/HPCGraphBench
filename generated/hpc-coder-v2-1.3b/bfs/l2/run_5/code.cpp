@@ -1,1 +1,32 @@
-HereĠisĠtheĠC++ĠimplementationĠofĠBFSĠusingĠOpenMP:Ċ<jupyter_code>Ċ#includeĠ<iostream>Ċ#includeĠ<vector>Ċ#includeĠ<queue>Ċ#includeĠ<omp.h>ĊĊvoidĠbfs(intĠn,Ġint*Ġrow_offsets,Ġint*Ġcol_indices,ĠintĠsource,Ġint*Ġdist)Ġ{ĊĠĠĠĠstd::vector<bool>Ġvisited(n,Ġfalse);ĊĠĠĠĠstd::queue<int>Ġq;ĊĠĠĠĠq.push(source);ĊĠĠĠĠvisited[source]Ġ=Ġtrue;ĊĠĠĠĠdist[source]Ġ=Ġ0;ĊĊĠĠĠĠwhileĠ(!q.empty())Ġ{ĊĠĠĠĠĠĠĠĠintĠcurrentĠ=Ġq.front();ĊĠĠĠĠĠĠĠĠq.pop();ĊĊĠĠĠĠĠĠĠĠ#pragmaĠompĠparallelĠforĊĠĠĠĠĠĠĠĠforĠ(intĠiĠ=Ġrow_offsets[current];ĠiĠ<Ġrow_offsets[currentĠ+Ġ1];Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠintĠneighbourĠ=Ġcol_indices[i];ĊĠĠĠĠĠĠĠĠĠĠĠĠifĠ(!visited[neighbour])Ġ{ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠq.push(neighbour);ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠvisited[neighbour]Ġ=Ġtrue;ĊĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠdist[neighbour]Ġ=Ġdist[current]Ġ+Ġ1;ĊĠĠĠĠĠĠĠĠĠĠĠĠ}ĊĠĠĠĠĠĠĠĠ}ĊĠĠĠĠ}Ċ}ĊĊintĠmain()Ġ{ĊĠĠĠĠintĠnĠ=Ġ5;ĊĠĠĠĠintĠrow_offsets[]Ġ=Ġ{0,Ġ2,Ġ3,Ġ5,Ġ6,Ġ8};ĊĠĠĠĠintĠcol_indices[]Ġ=Ġ{0,Ġ1,Ġ2,Ġ1,Ġ3,Ġ4,Ġ2,Ġ3,Ġ4,Ġ0};ĊĠĠĠĠintĠsourceĠ=Ġ0;ĊĠĠĠĠintĠdist[n];ĊĊĠĠĠĠbfs(n,Ġrow_offsets,Ġcol_indices,Ġsource,Ġdist);ĊĊĠĠĠĠforĠ(intĠiĠ=Ġ0;ĠiĠ<Ġn;Ġi++)Ġ{ĊĠĠĠĠĠĠĠĠstd::coutĠ<<Ġ"DistanceĠfromĠ"Ġ<<ĠsourceĠ<<Ġ"ĠtoĠ"Ġ<<ĠiĠ<<Ġ":Ġ"Ġ<<Ġdist[i]Ġ<<Ġstd::endl;ĊĠĠĠĠ}ĊĊĠĠĠĠreturnĠ0;Ċ}Ċ<jupyter_output>Ċ<empty_output>Ċ
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <omp.h>
+
+using namespace std;
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    queue<int> q;
+    vector<bool> visited(n, false);
+    vector<int> parent(n, -1);
+
+    q.push(source);
+    visited[source] = true;
+    dist[source] = 0;
+
+    while (!q.empty()) {
+        int current = q.front();
+        q.pop();
+
+        #pragma omp parallel for
+        for (int i = row_offsets[current]; i < row_offsets[current + 1]; i++) {
+            int neighbour = col_indices[i];
+            if (!visited[neighbour]) {
+                q.push(neighbour);
+                visited[neighbour] = true;
+                dist[neighbour] = dist[current] + 1;
+                parent[neighbour] = current;
+            }
+        }
+    }
+}
