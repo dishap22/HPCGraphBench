@@ -1,12 +1,21 @@
-Implement the following shortest-paths algorithm as a parallel OpenMP implementation in C++. 
-The pseudocode below describes the algorithm sequentially. Your task is to implement it as a correct, genuinely parallel OpenMP program - do not just wrap the sequential logic in a parallel region. 
-Graph: edge list, parallel arrays src[i], dst[i], weight[i] for i in [0, m). Pseudocode: 
-dist[v] = INFINITY for all v 
-dist[source] = 0 
-for i = 1 to n - 1: 
-for each edge (u, v, w) in the edge list: 
-if dist[u] + w < dist[v]: 
-dist[v] = dist[u] + w 
-Function signature: 
-void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist); 
+Implement the following parallel Bellman-Ford SSSP algorithm in C++ using OpenMP. Translate the pseudocode directly; do not substitute a different algorithm.
+
+Graph: edge list, parallel arrays src[i], dst[i], weight[i] for i in [0, m).
+
+Pseudocode:
+  dist[v] = INFINITY for all v; dist[source] = 0
+  changed = true
+  pass = 0
+  while changed and pass < n - 1:
+      changed = false
+      parallel for i in [0, m):
+          u = src[i]; v = dst[i]; w = weight[i]
+          if dist[u] + w < dist[v]:
+              atomically update dist[v] = min(dist[v], dist[u] + w)
+              if the update succeeded: set changed = true (thread-safely)
+      pass = pass + 1
+
+Function signature:
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist);
+
 Return only the C++ function. Do not include a driver/main function or explanation.

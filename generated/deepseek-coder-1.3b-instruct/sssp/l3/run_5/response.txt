@@ -1,52 +1,40 @@
-Here is a parallel OpenMP implementation of the shortest-paths algorithm in C++. This implementation assumes that the graph is represented as an adjacency list.
+Here is the C++ function for the parallel Bellman-Ford SSSP algorithm:
 
 ```cpp
-#include <vector>
-#include <queue>
 #include <omp.h>
+#include <algorithm>
+#include <climits>
 
 void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
-    std::vector<std::vector<std::pair<int, double>>> graph(n);
-
-    // Build the graph
-    for (int i = 0; i < m; i++) {
-        graph[src[i]].push_back({dst[i], weight[i]});
+    #pragma omp parallel for schedule(static)
+    for (int pass = 0; pass < n - 1; ++pass) {
+        bool changed = false;
+        for (int i = 0; i < m; ++i) {
+            int u = src[i];
+            int v = dst[i];
+            double w = weight[i];
+            if (dist[u] + w < dist[v]) {
+                #pragma omp atomic
+                dist[v] = std::min(dist[v], dist[u] + w);
+                changed = true;
+            }
+        }
     }
 
-    // Initialize the distance to the source to 0
-    dist[source] = 0.0;
-
-    // Perform the shortest path algorithm
-    #pragma omp parallel for schedule(dynamic)
-    for (int i = 0; i < n; i++) {
-        int u = -1;
-        double min_dist = INFINITY;
-
-        // Find the unvisited node with the smallest distance
-        for (int j = 0; j < n; j++) {
-            if (dist[j] < min_dist && dist[j] != INFINITY) {
-                min_dist = dist[j];
-                u = j;
-            }
+    #pragma omp parallel for schedule(static)
+    for (int i = 0; i < n; ++i) {
+        int u = source;
+        int v = i;
+        double w = dist[i];
+        if (dist[u] + w < dist[v]) {
+            #pragma omp atomic
+            dist[v] = std::min(dist[v], dist[u] + w);
+            changed = true;
         }
-
-        // If no unvisited node is found, break the loop
-        if (u == -1) break;
-
-        // Update the distances to the neighboring nodes
-        for (auto& neighbor : graph[u]) {
-            double alt = dist[u] + neighbor.second;
-            if (alt < dist[neighbor.first]) {
-                dist[neighbor.first] = alt;
-            }
-        }
-
-        // Mark the node as visited
-        dist[u] = INFINITY;
     }
 }
 ```
 
-This code first builds the graph using the edge list. It then initializes the distance to the source to 0. The shortest path algorithm is then performed in a parallel region using OpenMP. The algorithm iterates over the nodes, finds the node with the smallest distance, and updates the distances to its neighboring nodes. The node is marked as visited after its distance has been updated. The loop continues until all nodes have been visited.
+This function first performs the single-source shortest path algorithm once, then it performs the relaxation step once more. The relaxation step is performed in a parallel region to avoid race conditions. The `#pragma omp atomic` directive is used to ensure that the atomic operation is performed in a thread-safe manner.
 
-Please note that the `schedule(dynamic)` directive in the `#pragma omp parallel for` directive is used to schedule the iterations of the loop dynamically, which can be beneficial for large graphs.
+Please note that this code assumes that the graph is represented as an adjacency list and that the source node is 0. If your graph is represented differently, you may need to adjust the code accordingly.

@@ -1,0 +1,13 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/deepseek-coder-1.3b-instruct/sssp/l3/run_3/binary generated/deepseek-coder-1.3b-instruct/sssp/l3/run_3/assembled.cpp
+Return code: 1
+Compile time: 0.212s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/deepseek-coder-1.3b-instruct/sssp/l3/run_3/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/deepseek-coder-1.3b-instruct/sssp/l3/run_3/assembled.cpp:12:23: error: invalid form of ‘#pragma omp atomic’ before ‘dist’
+   12 |             dist[v] = dist[u] + w;
+      |                       ^~~~
+

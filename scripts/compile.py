@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """
 Compilation script — compiles all generated C++ code with OpenMP.
 

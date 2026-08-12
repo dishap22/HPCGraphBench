@@ -22,6 +22,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
 #SBATCH --gres=gpu:1
+#SBATCH --exclude=gnode035
 #SBATCH --mem=16G
 #SBATCH --time=06:00:00
 
@@ -42,7 +43,7 @@ echo "============================================"
 module load u22/python/3.12.4
 
 # ---- Environment Setup ----
-export HF_TOKEN="${HF_TOKEN:-$HUGGING_FACE_HUB_TOKEN}"
+export HF_TOKEN="${HF_TOKEN:-${HUGGING_FACE_HUB_TOKEN:-}}"
 
 # Use Ada's high-capacity local compute node storage (/ssd_scratch or /scratch) to avoid filling /home quota (25 GB limit)
 if [ -d "/ssd_scratch" ]; then

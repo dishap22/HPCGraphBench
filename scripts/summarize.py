@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """
-Result summarization — aggregates all metadata.json files into CSV and JSON.
+Result summarization - aggregates all metadata.json files into CSV and JSON.
 
 Walks the generated/ directory tree, collects metadata from each run, and
 produces summary tables for analysis.

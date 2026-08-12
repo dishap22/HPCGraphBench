@@ -11,34 +11,6 @@
 # ============================================================================
 
 models:
-  - name: "hpc-coder-v2-1.3b"
-    type: hf_local
-    model_path: "hpcgroup/hpc-coder-v2-1.3b"
-    model_class: AutoModelForCausalLM
-    tokenizer_class: AutoTokenizer
-    prompt_format: hpc_instruct
-    trust_remote_code: false
-    torch_dtype: bfloat16
-    max_tokens: 2048
-    temperature: 0.2
-    top_p: 0.95
-    do_sample: true
-    seed: 42
-
-  - name: "qwen2.5-coder-1.5b-instruct"
-    type: hf_local
-    model_path: "Qwen/Qwen2.5-Coder-1.5B-Instruct"
-    model_class: AutoModelForCausalLM
-    tokenizer_class: AutoTokenizer
-    prompt_format: chat_template
-    trust_remote_code: false
-    torch_dtype: bfloat16
-    max_tokens: 2048
-    temperature: 0.2
-    top_p: 0.95
-    do_sample: true
-    seed: 42
-
   - name: "deepseek-coder-1.3b-instruct"
     type: hf_local
     model_path: "deepseek-ai/deepseek-coder-1.3b-instruct"
@@ -46,39 +18,9 @@ models:
     tokenizer_class: AutoTokenizer
     prompt_format: chat_template
     trust_remote_code: true
-    torch_dtype: bfloat16
+    torch_dtype: float16
     max_tokens: 2048
     temperature: 0.2
     top_p: 0.95
     do_sample: true
     seed: 42
-
-  - name: "qwen2.5-1.5b-instruct"
-    type: hf_local
-    model_path: "Qwen/Qwen2.5-1.5B-Instruct"
-    model_class: AutoModelForCausalLM
-    tokenizer_class: AutoTokenizer
-    prompt_format: chat_template
-    trust_remote_code: false
-    torch_dtype: bfloat16
-    max_tokens: 2048
-    temperature: 0.2
-    top_p: 0.95
-    do_sample: true
-    seed: 42
-
-  - name: "llama-3.2-3b-instruct"
-    type: hf_local
-    model_path: "meta-llama/Llama-3.2-3B-Instruct"
-    model_class: AutoModelForCausalLM
-    tokenizer_class: AutoTokenizer
-    prompt_format: chat_template
-    trust_remote_code: false
-    torch_dtype: bfloat16
-    max_tokens: 2048
-    temperature: 0.2
-    top_p: 0.95
-    do_sample: true
-    seed: 42
-
-    # NOTE: Requires HF_TOKEN environment variable for gated access.

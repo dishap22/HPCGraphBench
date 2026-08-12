@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """
 Execution script — runs compiled binaries on test graphs and evaluates correctness.
 

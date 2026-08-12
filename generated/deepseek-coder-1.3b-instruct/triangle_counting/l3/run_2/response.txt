@@ -1,40 +1,38 @@
-Here is a parallel OpenMP implementation of the triangle counting algorithm:
+Here is the C++ function that implements the parallel triangle counting algorithm using OpenMP:
 
 ```cpp
 #include <omp.h>
-#include <vector>
-#include <algorithm>
 
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
-    std::vector<int> neighbors(2 * n);
-    for (int i = 0; i < n; i++) {
-        for (int j = row_offsets[i]; j < row_offsets[i + 1]; j++) {
-            neighbors[i] = col_indices[j];
-        }
-    }
-
     long long count = 0;
+
     #pragma omp parallel for reduction(+:count)
     for (int u = 0; u < n; u++) {
-        for (int v = u + 1; v < n; v++) {
-            int i = std::upper_bound(neighbors.begin() + row_offsets[u], neighbors.begin() + row_offsets[u + 1], col_indices[v]) - neighbors.begin();
-            int j = std::upper_bound(neighbors.begin() + row_offsets[v], neighbors.begin() + row_offsets[v + 1], col_indices[u]) - neighbors.begin();
-            while (i < row_offsets[u + 1] && j < row_offsets[v + 1]) {
-                if (neighbors[i] == neighbors[j]) {
-                    count++;
-                    i++;
-                    j++;
-                } else if (neighbors[i] < neighbors[j]) {
-                    i++;
-                } else {
-                    j++;
-                }
+        int local_count = 0;
+        int i = row_offsets[u];
+        int j = row_offsets[u + 1];
+
+        while (i < j) {
+            int a = col_indices[i];
+            int b = col_indices[j];
+
+            if (a == b) {
+                local_count++;
+                i++;
+                j++;
+            } else if (a < b) {
+                i++;
+            } else {
+                j++;
             }
         }
+
+        #pragma omp atomic
+        count += local_count;
     }
 
     return count;
 }
 ```
 
-This code first creates a vector `neighbors` to store the neighbor indices of each vertex. Then, it uses OpenMP's parallel for loop to iterate over all pairs of vertices (u, v) where u < v. For each pair, it uses the `std::upper_bound` function to find the indices of the first element in the intersection of the u's and v's neighbor lists. It then enters a while loop that continues as long as the indices i and j are within the u's and v's neighbor lists. If the neighbors at indices i and j are equal, it increments the count and moves both i and j to the next neighbors. If the neighbor at index i is less than the neighbor at index j, it moves i to the next neighbor. Otherwise, it moves j to the next neighbor. Finally, it returns the count.
+This function uses OpenMP to parallelize the loop over the vertices. The `#pragma omp parallel for` directive tells OpenMP to parallelize the loop over the vertices. The `reduction(+:count)` directive tells OpenMP to perform a reduction operation on the `count` variable, which is updated by each thread. The `#pragma omp atomic` directive ensures that the increment operation is atomic, which means that it is performed in a single operation by all threads.

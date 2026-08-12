@@ -1,23 +1,31 @@
 #include <omp.h>
 #include <vector>
-#include <queue>
+#include <algorithm>
 
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    std::vector<int> queue;
-    queue.push_back(source);
+    std::vector<int> frontier(1, source);
+    std::vector<int> next_frontier;
+    std::vector<bool> visited(n, false);
+    dist[source] = 0;
+    visited[source] = true;
+    int level = 0;
 
-    #pragma omp parallel for schedule(dynamic)
-    for (int i = 0; i < queue.size(); i++) {
-        int u = queue[i];
-        dist[u] = 0;
-
-        for (int j = row_offsets[u]; j < row_offsets[u + 1]; j++) {
-            int v = col_indices[j];
-
-            if (dist[v] == -1) {
-                dist[v] = dist[u] + 1;
-                queue.push_back(v);
+    while (!frontier.empty()) {
+        next_frontier.clear();
+        #pragma omp parallel for schedule(static)
+        for (int u : frontier) {
+            int local_dist = dist[u] + 1;
+            for (int i = row_offsets[u]; i < row_offsets[u + 1]; ++i) {
+                int v = col_indices[i];
+                if (!visited[v]) {
+                    #pragma omp atomic
+                    dist[v] = local_dist;
+                    visited[v] = true;
+                    next_frontier.push_back(v);
+                }
             }
         }
+        std::swap(frontier, next_frontier);
+        ++level;
     }
 }

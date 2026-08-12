@@ -1,0 +1,3 @@
+2026-08-12 11:59:31 | INFO     | benchmark.summarize | Collected 180 results from generated
+2026-08-12 11:59:31 | INFO     | benchmark.summarize | Wrote CSV: results\benchmark_results.csv (180 rows)
+2026-08-12 11:59:31 | INFO     | benchmark.summarize | Wrote JSON: results\benchmark_results.json (180 entries)
