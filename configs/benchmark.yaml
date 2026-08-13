@@ -11,6 +11,8 @@ problems:
   - triangle_counting
 
 prompt_levels:
+  - l1   # short:  algorithm name + signature
+  - l2   # medium: algorithm explanation + concurrency guidance
   - l3   # long:   full pseudocode
 
 # ------------------------------------
