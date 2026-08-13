@@ -1,0 +1,92 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/sssp/l2/run_1/binary generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled.cpp
+Return code: 1
+Compile time: 0.605s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled.cpp:10:31: error: ‘INFINITY’ was not declared in this scope
+   10 |     std::fill(dist, dist + n, INFINITY);
+      |                               ^~~~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled.cpp:10:31: note: the macro ‘INFINITY’ had not yet been defined
+In file included from /usr/include/c++/11/cmath:45,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled.cpp:111:
+/usr/include/math.h:91: note: it was later defined here
+   91 | #  define INFINITY (__builtin_inff ())
+      | 
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled.cpp: In lambda function:
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled.cpp:22:18: error: ‘atomic_update’ is not a member of ‘std’; did you mean ‘atomic_uint’?
+   22 |             std::atomic_update(dist[v], dist[u] + w);
+      |                  ^~~~~~~~~~~~~
+      |                  atomic_uint
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled.cpp:45:26: error: ‘begin’ was not declared in this scope; did you mean ‘std::begin’?
+   45 |     for (const auto& d : dist) {
+      |                          ^~~~
+      |                          std::begin
+In file included from /usr/include/c++/11/string:54,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled.cpp:1:
+/usr/include/c++/11/bits/range_access.h:108:37: note: ‘std::begin’ declared here
+  108 |   template<typename _Tp> const _Tp* begin(const valarray<_Tp>&) noexcept;
+      |                                     ^~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled.cpp:45:26: error: ‘end’ was not declared in this scope; did you mean ‘std::end’?
+   45 |     for (const auto& d : dist) {
+      |                          ^~~~
+      |                          std::end
+In file included from /usr/include/c++/11/string:54,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled.cpp:1:
+/usr/include/c++/11/bits/range_access.h:110:37: note: ‘std::end’ declared here
+  110 |   template<typename _Tp> const _Tp* end(const valarray<_Tp>&) noexcept;
+      |                                     ^~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled.cpp:76:30: error: ‘begin’ was not declared in this scope; did you mean ‘std::begin’?
+   76 |         for (const auto& d : dist) {
+      |                              ^~~~
+      |                              std::begin
+In file included from /usr/include/c++/11/string:54,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled.cpp:1:
+/usr/include/c++/11/bits/range_access.h:108:37: note: ‘std::begin’ declared here
+  108 |   template<typename _Tp> const _Tp* begin(const valarray<_Tp>&) noexcept;
+      |                                     ^~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled.cpp:76:30: error: ‘end’ was not declared in this scope; did you mean ‘std::end’?
+   76 |         for (const auto& d : dist) {
+      |                              ^~~~
+      |                              std::end
+In file included from /usr/include/c++/11/string:54,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled.cpp:1:
+/usr/include/c++/11/bits/range_access.h:110:37: note: ‘std::end’ declared here
+  110 |   template<typename _Tp> const _Tp* end(const valarray<_Tp>&) noexcept;
+      |                                     ^~~
+In file included from /usr/include/c++/11/vector:66,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled.cpp:2:
+/usr/include/c++/11/bits/stl_uninitialized.h: In instantiation of ‘_ForwardIterator std::uninitialized_fill_n(_ForwardIterator, _Size, const _Tp&) [with _ForwardIterator = std::atomic<bool>*; _Size = long unsigned int; _Tp = std::atomic<bool>]’:
+/usr/include/c++/11/bits/stl_uninitialized.h:410:39:   required from ‘_ForwardIterator std::__uninitialized_fill_n_a(_ForwardIterator, _Size, const _Tp&, std::allocator<_Tp2>&) [with _ForwardIterator = std::atomic<bool>*; _Size = long unsigned int; _Tp = std::atomic<bool>; _Tp2 = std::atomic<bool>]’
+/usr/include/c++/11/bits/stl_vector.h:1596:33:   required from ‘void std::vector<_Tp, _Alloc>::_M_fill_initialize(std::vector<_Tp, _Alloc>::size_type, const value_type&) [with _Tp = std::atomic<bool>; _Alloc = std::allocator<std::atomic<bool> >; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::value_type = std::atomic<bool>]’
+/usr/include/c++/11/bits/stl_vector.h:525:9:   required from ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>::size_type, const value_type&, const allocator_type&) [with _Tp = std::atomic<bool>; _Alloc = std::allocator<std::atomic<bool> >; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::value_type = std::atomic<bool>; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<bool> >]’
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled.cpp:33:49:   required from here
+/usr/include/c++/11/bits/stl_uninitialized.h:288:63: error: static assertion failed: result type must be constructible from input type
+  288 |       static_assert(is_constructible<_ValueType, const _Tp&>::value,
+      |                                                               ^~~~~
+/usr/include/c++/11/bits/stl_uninitialized.h:288:63: note: ‘std::integral_constant<bool, false>::value’ evaluates to false
+

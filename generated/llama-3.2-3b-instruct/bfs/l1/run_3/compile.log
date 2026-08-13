@@ -1,0 +1,9 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/bfs/l1/run_3/binary generated/llama-3.2-3b-instruct/bfs/l1/run_3/assembled.cpp
+Return code: 0
+Compile time: 0.566s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+

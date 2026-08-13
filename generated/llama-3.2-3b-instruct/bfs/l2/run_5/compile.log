@@ -1,0 +1,49 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/bfs/l2/run_5/binary generated/llama-3.2-3b-instruct/bfs/l2/run_5/assembled.cpp
+Return code: 1
+Compile time: 0.393s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/bfs/l2/run_5/assembled.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/llama-3.2-3b-instruct/bfs/l2/run_5/assembled.cpp:17:42: error: ‘mutex’ was not declared in this scope; did you mean ‘std::mutex’?
+   17 |         std::lock_guard<std::mutex> lock(mutex);
+      |                                          ^~~~~
+      |                                          std::mutex
+In file included from /usr/include/c++/11/mutex:43,
+                 from generated/llama-3.2-3b-instruct/bfs/l2/run_5/assembled.cpp:4:
+/usr/include/c++/11/bits/std_mutex.h:83:9: note: ‘std::mutex’ declared here
+   83 |   class mutex : private __mutex_base
+      |         ^~~~~
+generated/llama-3.2-3b-instruct/bfs/l2/run_5/assembled.cpp:20:45: error: conversion from ‘vector<std::vector<int>>’ to non-scalar type ‘vector<int>’ requested
+   20 |         std::vector<int> current_frontier = frontier;
+      |                                             ^~~~~~~~
+generated/llama-3.2-3b-instruct/bfs/l2/run_5/assembled.cpp:35:39: error: no matching function for call to ‘std::vector<std::vector<int> >::push_back(int&)’
+   35 |                     frontier.push_back(neighbour);
+      |                     ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+In file included from /usr/include/c++/11/vector:67,
+                 from generated/llama-3.2-3b-instruct/bfs/l2/run_5/assembled.cpp:2:
+/usr/include/c++/11/bits/stl_vector.h:1187:7: note: candidate: ‘void std::vector<_Tp, _Alloc>::push_back(const value_type&) [with _Tp = std::vector<int>; _Alloc = std::allocator<std::vector<int> >; std::vector<_Tp, _Alloc>::value_type = std::vector<int>]’
+ 1187 |       push_back(const value_type& __x)
+      |       ^~~~~~~~~
+/usr/include/c++/11/bits/stl_vector.h:1187:35: note:   no known conversion for argument 1 from ‘int’ to ‘const value_type&’ {aka ‘const std::vector<int>&’}
+ 1187 |       push_back(const value_type& __x)
+      |                 ~~~~~~~~~~~~~~~~~~^~~
+/usr/include/c++/11/bits/stl_vector.h:1203:7: note: candidate: ‘void std::vector<_Tp, _Alloc>::push_back(std::vector<_Tp, _Alloc>::value_type&&) [with _Tp = std::vector<int>; _Alloc = std::allocator<std::vector<int> >; std::vector<_Tp, _Alloc>::value_type = std::vector<int>]’
+ 1203 |       push_back(value_type&& __x)
+      |       ^~~~~~~~~
+/usr/include/c++/11/bits/stl_vector.h:1203:30: note:   no known conversion for argument 1 from ‘int’ to ‘std::vector<std::vector<int> >::value_type&&’ {aka ‘std::vector<int>&&’}
+ 1203 |       push_back(value_type&& __x)
+      |                 ~~~~~~~~~~~~~^~~
+generated/llama-3.2-3b-instruct/bfs/l2/run_5/assembled.cpp:43:28: error: cannot convert ‘std::vector<std::vector<int> >’ to ‘std::vector<int>&’
+   43 |         next_frontier.swap(frontier);
+      |                            ^~~~~~~~
+      |                            |
+      |                            std::vector<std::vector<int> >
+In file included from /usr/include/c++/11/vector:67,
+                 from generated/llama-3.2-3b-instruct/bfs/l2/run_5/assembled.cpp:2:
+/usr/include/c++/11/bits/stl_vector.h:1480:20: note:   initializing argument 1 of ‘void std::vector<_Tp, _Alloc>::swap(std::vector<_Tp, _Alloc>&) [with _Tp = int; _Alloc = std::allocator<int>]’
+ 1480 |       swap(vector& __x) _GLIBCXX_NOEXCEPT
+      |            ~~~~~~~~^~~
+

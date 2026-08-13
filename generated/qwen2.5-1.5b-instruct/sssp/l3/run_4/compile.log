@@ -1,0 +1,75 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/sssp/l3/run_4/binary generated/qwen2.5-1.5b-instruct/sssp/l3/run_4/assembled.cpp
+Return code: 1
+Compile time: 0.184s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/sssp/l3/run_4/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/qwen2.5-1.5b-instruct/sssp/l3/run_4/assembled.cpp:5:21: error: ‘INT_MAX’ was not declared in this scope
+    5 |     const int INF = INT_MAX;
+      |                     ^~~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l3/run_4/assembled.cpp:3:1: note: ‘INT_MAX’ is defined in header ‘<climits>’; did you forget to ‘#include <climits>’?
+    2 | #include <vector>
+  +++ |+#include <climits>
+    3 | 
+generated/qwen2.5-1.5b-instruct/sssp/l3/run_4/assembled.cpp:8:27: error: no matching function for call to ‘begin(double*&)’
+    8 |     std::fill_n(std::begin(dist), n, INF);
+      |                 ~~~~~~~~~~^~~~~~
+In file included from /usr/include/c++/11/bits/stl_vector.h:63,
+                 from /usr/include/c++/11/vector:67,
+                 from generated/qwen2.5-1.5b-instruct/sssp/l3/run_4/assembled.cpp:2:
+/usr/include/c++/11/initializer_list:90:5: note: candidate: ‘template<class _Tp> constexpr const _Tp* std::begin(std::initializer_list<_Tp>)’
+   90 |     begin(initializer_list<_Tp> __ils) noexcept
+      |     ^~~~~
+/usr/include/c++/11/initializer_list:90:5: note:   template argument deduction/substitution failed:
+generated/qwen2.5-1.5b-instruct/sssp/l3/run_4/assembled.cpp:8:27: note:   mismatched types ‘std::initializer_list<_Tp>’ and ‘double*’
+    8 |     std::fill_n(std::begin(dist), n, INF);
+      |                 ~~~~~~~~~~^~~~~~
+In file included from /usr/include/c++/11/vector:69,
+                 from generated/qwen2.5-1.5b-instruct/sssp/l3/run_4/assembled.cpp:2:
+/usr/include/c++/11/bits/range_access.h:51:5: note: candidate: ‘template<class _Container> constexpr decltype (__cont.begin()) std::begin(_Container&)’
+   51 |     begin(_Container& __cont) -> decltype(__cont.begin())
+      |     ^~~~~
+/usr/include/c++/11/bits/range_access.h:51:5: note:   template argument deduction/substitution failed:
+/usr/include/c++/11/bits/range_access.h: In substitution of ‘template<class _Container> constexpr decltype (__cont.begin()) std::begin(_Container&) [with _Container = double*]’:
+generated/qwen2.5-1.5b-instruct/sssp/l3/run_4/assembled.cpp:8:27:   required from here
+/usr/include/c++/11/bits/range_access.h:51:50: error: request for member ‘begin’ in ‘__cont’, which is of non-class type ‘double*’
+   51 |     begin(_Container& __cont) -> decltype(__cont.begin())
+      |                                           ~~~~~~~^~~~~
+/usr/include/c++/11/bits/range_access.h:61:5: note: candidate: ‘template<class _Container> constexpr decltype (__cont.begin()) std::begin(const _Container&)’
+   61 |     begin(const _Container& __cont) -> decltype(__cont.begin())
+      |     ^~~~~
+/usr/include/c++/11/bits/range_access.h:61:5: note:   template argument deduction/substitution failed:
+/usr/include/c++/11/bits/range_access.h: In substitution of ‘template<class _Container> constexpr decltype (__cont.begin()) std::begin(const _Container&) [with _Container = double*]’:
+generated/qwen2.5-1.5b-instruct/sssp/l3/run_4/assembled.cpp:8:27:   required from here
+/usr/include/c++/11/bits/range_access.h:61:56: error: request for member ‘begin’ in ‘__cont’, which is of non-class type ‘double* const’
+   61 |     begin(const _Container& __cont) -> decltype(__cont.begin())
+      |                                                 ~~~~~~~^~~~~
+/usr/include/c++/11/bits/range_access.h:90:5: note: candidate: ‘template<class _Tp, long unsigned int _Nm> constexpr _Tp* std::begin(_Tp (&)[_Nm])’
+   90 |     begin(_Tp (&__arr)[_Nm]) noexcept
+      |     ^~~~~
+/usr/include/c++/11/bits/range_access.h:90:5: note:   template argument deduction/substitution failed:
+generated/qwen2.5-1.5b-instruct/sssp/l3/run_4/assembled.cpp:8:27: note:   mismatched types ‘_Tp [_Nm]’ and ‘double*’
+    8 |     std::fill_n(std::begin(dist), n, INF);
+      |                 ~~~~~~~~~~^~~~~~
+In file included from /usr/include/c++/11/vector:69,
+                 from generated/qwen2.5-1.5b-instruct/sssp/l3/run_4/assembled.cpp:2:
+/usr/include/c++/11/bits/range_access.h:107:31: note: candidate: ‘template<class _Tp> _Tp* std::begin(std::valarray<_Tp>&)’
+  107 |   template<typename _Tp> _Tp* begin(valarray<_Tp>&) noexcept;
+      |                               ^~~~~
+/usr/include/c++/11/bits/range_access.h:107:31: note:   template argument deduction/substitution failed:
+generated/qwen2.5-1.5b-instruct/sssp/l3/run_4/assembled.cpp:8:27: note:   mismatched types ‘std::valarray<_Tp>’ and ‘double*’
+    8 |     std::fill_n(std::begin(dist), n, INF);
+      |                 ~~~~~~~~~~^~~~~~
+In file included from /usr/include/c++/11/vector:69,
+                 from generated/qwen2.5-1.5b-instruct/sssp/l3/run_4/assembled.cpp:2:
+/usr/include/c++/11/bits/range_access.h:108:37: note: candidate: ‘template<class _Tp> const _Tp* std::begin(const std::valarray<_Tp>&)’
+  108 |   template<typename _Tp> const _Tp* begin(const valarray<_Tp>&) noexcept;
+      |                                     ^~~~~
+/usr/include/c++/11/bits/range_access.h:108:37: note:   template argument deduction/substitution failed:
+generated/qwen2.5-1.5b-instruct/sssp/l3/run_4/assembled.cpp:8:27: note:   mismatched types ‘const std::valarray<_Tp>’ and ‘double*’
+    8 |     std::fill_n(std::begin(dist), n, INF);
+      |                 ~~~~~~~~~~^~~~~~
+

@@ -1,0 +1,16 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/bfs/l3/run_1/binary generated/llama-3.2-3b-instruct/bfs/l3/run_1/assembled.cpp
+Return code: 1
+Compile time: 0.286s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/bfs/l3/run_1/assembled.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/llama-3.2-3b-instruct/bfs/l3/run_1/assembled.cpp:18:5: error: for statement expected before ‘{’ token
+   18 |     {
+      |     ^
+generated/llama-3.2-3b-instruct/bfs/l3/run_1/assembled.cpp:20:9: error: for statement expected before ‘{’ token
+   20 |         {
+      |         ^
+

@@ -1,0 +1,14 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/triangle_counting/l2/run_5/binary generated/qwen2.5-1.5b-instruct/triangle_counting/l2/run_5/assembled.cpp
+Return code: 1
+Compile time: 0.217s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/triangle_counting/l2/run_5/assembled.cpp: In function ‘long long int count_triangles(int, int*, int*)’:
+generated/qwen2.5-1.5b-instruct/triangle_counting/l2/run_5/assembled.cpp:33:80: error: ‘common_neighbors’ was not declared in this scope; did you mean ‘common_neighbors_it’?
+   33 |                                                                  std::inserter(common_neighbors, common_neighbors.begin()));
+      |                                                                                ^~~~~~~~~~~~~~~~
+      |                                                                                common_neighbors_it
+

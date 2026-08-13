@@ -1,0 +1,28 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/sssp/l3/run_1/binary generated/llama-3.2-3b-instruct/sssp/l3/run_1/assembled.cpp
+Return code: 1
+Compile time: 0.525s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/sssp/l3/run_1/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/llama-3.2-3b-instruct/sssp/l3/run_1/assembled.cpp:9:19: error: ‘INFINITY’ was not declared in this scope
+    9 |         dist[i] = INFINITY;
+      |                   ^~~~~~~~
+generated/llama-3.2-3b-instruct/sssp/l3/run_1/assembled.cpp:9:19: note: the macro ‘INFINITY’ had not yet been defined
+In file included from /usr/include/c++/11/cmath:45,
+                 from generated/llama-3.2-3b-instruct/sssp/l3/run_1/assembled.cpp:64:
+/usr/include/math.h:91: note: it was later defined here
+   91 | #  define INFINITY (__builtin_inff ())
+      | 
+generated/llama-3.2-3b-instruct/sssp/l3/run_1/assembled.cpp:25:53: error: invalid form of ‘#pragma omp atomic’ before ‘;’ token
+   25 |             temp[v] = std::min(temp[v], temp[u] + w);
+      |                                                     ^
+generated/llama-3.2-3b-instruct/sssp/l3/run_1/assembled.cpp:28:34: error: invalid form of ‘#pragma omp atomic’ before ‘;’ token
+   28 |                 temp[i] = temp[v];
+      |                                  ^
+generated/llama-3.2-3b-instruct/sssp/l3/run_1/assembled.cpp:31:21: error: ‘changed’ was not declared in this scope
+   31 |                     changed = true;
+      |                     ^~~~~~~
+

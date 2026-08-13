@@ -1,0 +1,19 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l3/run_1/binary generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l3/run_1/assembled.cpp
+Return code: 1
+Compile time: 0.109s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l3/run_1/assembled.cpp: In function ‘long long int count_triangles(int, int*, int*)’:
+generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l3/run_1/assembled.cpp:9:14: error: ‘sort’ is not a member of ‘std’
+    9 |         std::sort(u_neighbors.begin(), u_neighbors.end());
+      |              ^~~~
+generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l3/run_1/assembled.cpp:11:64: error: ‘v’ was not declared in this scope
+   11 |         std::vector<int> v_neighbors(col_indices + row_offsets[v], col_indices + row_offsets[v + 1]);
+      |                                                                ^
+generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l3/run_1/assembled.cpp:12:14: error: ‘sort’ is not a member of ‘std’
+   12 |         std::sort(v_neighbors.begin(), v_neighbors.end());
+      |              ^~~~
+

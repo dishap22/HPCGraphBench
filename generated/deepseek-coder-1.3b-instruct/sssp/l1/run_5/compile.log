@@ -1,0 +1,13 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/deepseek-coder-1.3b-instruct/sssp/l1/run_5/binary generated/deepseek-coder-1.3b-instruct/sssp/l1/run_5/assembled.cpp
+Return code: 1
+Compile time: 0.190s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/deepseek-coder-1.3b-instruct/sssp/l1/run_5/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/deepseek-coder-1.3b-instruct/sssp/l1/run_5/assembled.cpp:32:24: error: ‘runtime_error’ is not a member of ‘std’
+   32 |             throw std::runtime_error("Graph contains a negative-weight cycle");
+      |                        ^~~~~~~~~~~~~
+

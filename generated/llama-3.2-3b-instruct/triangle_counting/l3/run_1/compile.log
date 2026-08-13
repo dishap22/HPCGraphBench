@@ -1,0 +1,14 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/triangle_counting/l3/run_1/binary generated/llama-3.2-3b-instruct/triangle_counting/l3/run_1/assembled.cpp
+Return code: 1
+Compile time: 0.102s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/triangle_counting/l3/run_1/assembled.cpp: In function ‘long long int count_triangles(int, int*, int*)’:
+generated/llama-3.2-3b-instruct/triangle_counting/l3/run_1/assembled.cpp:23:28: error: expected ‘read’, ‘write’, ‘update’, ‘capture’, ‘seq_cst’, ‘acq_rel’, ‘release’, ‘relaxed’ or ‘hint’ clause
+   23 |         #pragma omp atomic inc
+      |                            ^~~
+generated/llama-3.2-3b-instruct/triangle_counting/l3/run_1/assembled.cpp:23:28: error: expected end of line before ‘inc’
+

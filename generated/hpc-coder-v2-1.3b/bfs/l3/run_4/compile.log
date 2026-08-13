@@ -1,0 +1,16 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/hpc-coder-v2-1.3b/bfs/l3/run_4/binary generated/hpc-coder-v2-1.3b/bfs/l3/run_4/assembled.cpp
+Return code: 1
+Compile time: 0.295s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/hpc-coder-v2-1.3b/bfs/l3/run_4/assembled.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/hpc-coder-v2-1.3b/bfs/l3/run_4/assembled.cpp:24:35: error: invalid form of ‘#pragma omp atomic’ before ‘dist’
+   24 |                         dist[v] = dist[u] + 1;
+      |                                   ^~~~
+generated/hpc-coder-v2-1.3b/bfs/l3/run_4/assembled.cpp:19:25: error: work-sharing region may not be closely nested inside of work-sharing, ‘loop’, ‘critical’, ‘ordered’, ‘master’, explicit ‘task’ or ‘taskloop’ region
+   19 |                 #pragma omp for
+      |                         ^~~
+

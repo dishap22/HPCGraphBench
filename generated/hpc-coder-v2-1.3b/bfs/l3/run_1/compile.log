@@ -1,0 +1,13 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/hpc-coder-v2-1.3b/bfs/l3/run_1/binary generated/hpc-coder-v2-1.3b/bfs/l3/run_1/assembled.cpp
+Return code: 1
+Compile time: 0.297s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/hpc-coder-v2-1.3b/bfs/l3/run_1/assembled.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/hpc-coder-v2-1.3b/bfs/l3/run_1/assembled.cpp:22:27: error: invalid form of ‘#pragma omp atomic’ before ‘level’
+   22 |                 dist[v] = level + 1;
+      |                           ^~~~~
+

@@ -1,0 +1,48 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/sssp/l2/run_3/binary generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp
+Return code: 1
+Compile time: 0.560s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:10:19: error: ‘INFINITY’ was not declared in this scope
+   10 |         dist[i] = INFINITY;
+      |                   ^~~~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:10:19: note: the macro ‘INFINITY’ had not yet been defined
+In file included from /usr/include/c++/11/cmath:45,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:81:
+/usr/include/math.h:91: note: it was later defined here
+   91 | #  define INFINITY (__builtin_inff ())
+      | 
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:35:46: error: ‘class std::vector<std::pair<int, int> >’ has no member named ‘first’
+   35 |         threads.emplace_back(relaxEdge, edge.first, edge.second, weight);
+      |                                              ^~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:35:58: error: ‘class std::vector<std::pair<int, int> >’ has no member named ‘second’
+   35 |         threads.emplace_back(relaxEdge, edge.first, edge.second, weight);
+      |                                                          ^~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:46:28: error: ‘class std::vector<std::pair<int, int> >’ has no member named ‘first’
+   46 |             relaxEdge(edge.first, edge.second, weight[edge.size() - 1]);
+      |                            ^~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:46:40: error: ‘class std::vector<std::pair<int, int> >’ has no member named ‘second’
+   46 |             relaxEdge(edge.first, edge.second, weight[edge.size() - 1]);
+      |                                        ^~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:47:33: error: ‘class std::vector<std::pair<int, int> >’ has no member named ‘first’
+   47 |             if (atomicDist[edge.first].load() != dist[edge.first]) {
+      |                                 ^~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:47:60: error: ‘class std::vector<std::pair<int, int> >’ has no member named ‘first’
+   47 |             if (atomicDist[edge.first].load() != dist[edge.first]) {
+      |                                                            ^~~~~
+In file included from /usr/include/c++/11/vector:66,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:2:
+/usr/include/c++/11/bits/stl_uninitialized.h: In instantiation of ‘_ForwardIterator std::uninitialized_fill_n(_ForwardIterator, _Size, const _Tp&) [with _ForwardIterator = std::atomic<double>*; _Size = long unsigned int; _Tp = std::atomic<double>]’:
+/usr/include/c++/11/bits/stl_uninitialized.h:410:39:   required from ‘_ForwardIterator std::__uninitialized_fill_n_a(_ForwardIterator, _Size, const _Tp&, std::allocator<_Tp2>&) [with _ForwardIterator = std::atomic<double>*; _Size = long unsigned int; _Tp = std::atomic<double>; _Tp2 = std::atomic<double>]’
+/usr/include/c++/11/bits/stl_vector.h:1596:33:   required from ‘void std::vector<_Tp, _Alloc>::_M_fill_initialize(std::vector<_Tp, _Alloc>::size_type, const value_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::value_type = std::atomic<double>]’
+/usr/include/c++/11/bits/stl_vector.h:525:9:   required from ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>::size_type, const value_type&, const allocator_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::value_type = std::atomic<double>; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >]’
+generated/llama-3.2-3b-instruct/sssp/l2/run_3/assembled.cpp:15:55:   required from here
+/usr/include/c++/11/bits/stl_uninitialized.h:288:63: error: static assertion failed: result type must be constructible from input type
+  288 |       static_assert(is_constructible<_ValueType, const _Tp&>::value,
+      |                                                               ^~~~~
+/usr/include/c++/11/bits/stl_uninitialized.h:288:63: note: ‘std::integral_constant<bool, false>::value’ evaluates to false
+

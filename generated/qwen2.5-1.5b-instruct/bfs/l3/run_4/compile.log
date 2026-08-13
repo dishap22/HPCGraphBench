@@ -1,0 +1,40 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/bfs/l3/run_4/binary generated/qwen2.5-1.5b-instruct/bfs/l3/run_4/assembled.cpp
+Return code: 1
+Compile time: 0.111s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/bfs/l3/run_4/assembled.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/qwen2.5-1.5b-instruct/bfs/l3/run_4/assembled.cpp:42:30: error: ‘__gnu_cxx::__alloc_traits<std::allocator<std::vector<int> >, std::vector<int> >::value_type’ {aka ‘class std::vector<int>’} has no member named ‘pop_front’
+   42 |             next_frontier[i].pop_front();
+      |                              ^~~~~~~~~
+generated/qwen2.5-1.5b-instruct/bfs/l3/run_4/assembled.cpp:47:52: error: expected ‘]’ before ‘:’ token
+   47 |             for (int v : col_indices[row_offsets[u]:row_offsets[u + 1]]) {
+      |                                                    ^
+      |                                                    ]
+generated/qwen2.5-1.5b-instruct/bfs/l3/run_4/assembled.cpp:47:52: error: ‘begin’ was not declared in this scope; did you mean ‘std::begin’?
+   47 |             for (int v : col_indices[row_offsets[u]:row_offsets[u + 1]]) {
+      |                                                    ^
+      |                                                    std::begin
+In file included from /usr/include/c++/11/vector:69,
+                 from generated/qwen2.5-1.5b-instruct/bfs/l3/run_4/assembled.cpp:2:
+/usr/include/c++/11/bits/range_access.h:108:37: note: ‘std::begin’ declared here
+  108 |   template<typename _Tp> const _Tp* begin(const valarray<_Tp>&) noexcept;
+      |                                     ^~~~~
+generated/qwen2.5-1.5b-instruct/bfs/l3/run_4/assembled.cpp:47:52: error: ‘end’ was not declared in this scope; did you mean ‘std::end’?
+   47 |             for (int v : col_indices[row_offsets[u]:row_offsets[u + 1]]) {
+      |                                                    ^
+      |                                                    std::end
+In file included from /usr/include/c++/11/vector:69,
+                 from generated/qwen2.5-1.5b-instruct/bfs/l3/run_4/assembled.cpp:2:
+/usr/include/c++/11/bits/range_access.h:110:37: note: ‘std::end’ declared here
+  110 |   template<typename _Tp> const _Tp* end(const valarray<_Tp>&) noexcept;
+      |                                     ^~~
+generated/qwen2.5-1.5b-instruct/bfs/l3/run_4/assembled.cpp:47:52: error: expected ‘)’ before ‘:’ token
+   47 |             for (int v : col_indices[row_offsets[u]:row_offsets[u + 1]]) {
+      |                 ~                                  ^
+      |                                                    )
+generated/qwen2.5-1.5b-instruct/bfs/l3/run_4/assembled.cpp:47:52: error: expected primary-expression before ‘:’ token
+

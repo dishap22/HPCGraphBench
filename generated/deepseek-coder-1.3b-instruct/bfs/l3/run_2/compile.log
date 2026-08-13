@@ -1,0 +1,13 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/deepseek-coder-1.3b-instruct/bfs/l3/run_2/binary generated/deepseek-coder-1.3b-instruct/bfs/l3/run_2/assembled.cpp
+Return code: 1
+Compile time: 0.224s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/deepseek-coder-1.3b-instruct/bfs/l3/run_2/assembled.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/deepseek-coder-1.3b-instruct/bfs/l3/run_2/assembled.cpp:24:31: error: invalid form of ‘#pragma omp atomic’ before ‘level’
+   24 |                     dist[v] = level + 1;
+      |                               ^~~~~
+

@@ -1,0 +1,19 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/bfs/l1/run_4/binary generated/qwen2.5-1.5b-instruct/bfs/l1/run_4/assembled.cpp
+Return code: 1
+Compile time: 0.134s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/bfs/l1/run_4/assembled.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/qwen2.5-1.5b-instruct/bfs/l1/run_4/assembled.cpp:9:9: error: not enough for loops to collapse
+    9 |         dist[i] = -1;
+      |         ^~~~
+generated/qwen2.5-1.5b-instruct/bfs/l1/run_4/assembled.cpp:9:14: error: ‘i’ was not declared in this scope
+    9 |         dist[i] = -1;
+      |              ^
+generated/qwen2.5-1.5b-instruct/bfs/l1/run_4/assembled.cpp:14:46: error: ‘max_dist’ has not been declared
+   14 |     #pragma omp parallel for reduction(max : max_dist)
+      |                                              ^~~~~~~~
+

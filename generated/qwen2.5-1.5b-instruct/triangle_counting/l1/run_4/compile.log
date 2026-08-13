@@ -1,0 +1,21 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/triangle_counting/l1/run_4/binary generated/qwen2.5-1.5b-instruct/triangle_counting/l1/run_4/assembled.cpp
+Return code: 1
+Compile time: 0.266s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/triangle_counting/l1/run_4/assembled.cpp: In function ‘long long int count_triangles(int, int*, int*)’:
+generated/qwen2.5-1.5b-instruct/triangle_counting/l1/run_4/assembled.cpp:22:9: error: ‘memcpy’ was not declared in this scope
+   22 |         memcpy(temp_col_indices + i * 3, &col_indices[2 * i], sizeof(int));
+      |         ^~~~~~
+generated/qwen2.5-1.5b-instruct/triangle_counting/l1/run_4/assembled.cpp:3:1: note: ‘memcpy’ is defined in header ‘<cstring>’; did you forget to ‘#include <cstring>’?
+    2 | #include <iostream>
+  +++ |+#include <cstring>
+    3 | 
+generated/qwen2.5-1.5b-instruct/triangle_counting/l1/run_4/assembled.cpp:28:14: error: ‘sort’ is not a member of ‘std’; did you mean ‘qsort’?
+   28 |         std::sort(temp_col_indices + i * 3, temp_col_indices + i * 3 + 3);
+      |              ^~~~
+      |              qsort
+

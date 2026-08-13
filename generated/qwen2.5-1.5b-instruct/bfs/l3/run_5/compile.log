@@ -1,0 +1,20 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/bfs/l3/run_5/binary generated/qwen2.5-1.5b-instruct/bfs/l3/run_5/assembled.cpp
+Return code: 1
+Compile time: 0.127s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/bfs/l3/run_5/assembled.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/qwen2.5-1.5b-instruct/bfs/l3/run_5/assembled.cpp:23:56: error: expected ‘)’ before ‘[’ token
+   23 |         #pragma omp parallel for private(local_frontier[i]) reduction(+:local_frontier)
+      |                                                        ^
+      |                                                        )
+generated/qwen2.5-1.5b-instruct/bfs/l3/run_5/assembled.cpp:23:73: error: ‘local_frontier’ appears more than once in data clauses
+   23 |         #pragma omp parallel for private(local_frontier[i]) reduction(+:local_frontier)
+      |                                                                         ^~~~~~~~~~~~~~
+generated/qwen2.5-1.5b-instruct/bfs/l3/run_5/assembled.cpp:43:9: error: expected primary-expression before ‘for’
+   43 |         for (auto& x : local_frontier) {
+      |         ^~~
+

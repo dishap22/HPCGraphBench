@@ -1,0 +1,9 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/deepseek-coder-1.3b-instruct/bfs/l2/run_3/binary generated/deepseek-coder-1.3b-instruct/bfs/l2/run_3/assembled.cpp
+Return code: 0
+Compile time: 0.291s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+

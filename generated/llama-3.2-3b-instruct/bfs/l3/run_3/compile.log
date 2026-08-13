@@ -1,0 +1,96 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/bfs/l3/run_3/binary generated/llama-3.2-3b-instruct/bfs/l3/run_3/assembled.cpp
+Return code: 1
+Compile time: 0.414s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/bfs/l3/run_3/assembled.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/llama-3.2-3b-instruct/bfs/l3/run_3/assembled.cpp:22:34: error: no matching function for call to ‘atomic_store(int*, int)’
+   22 |                 std::atomic_store(&dist[v], level + 1);
+      |                 ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+In file included from generated/llama-3.2-3b-instruct/bfs/l3/run_3/assembled.cpp:3:
+/usr/include/c++/11/atomic:1384:5: note: candidate: ‘template<class _ITp> void std::atomic_store(std::atomic<_ITp>*, std::__atomic_val_t<_ITp>)’
+ 1384 |     atomic_store(atomic<_ITp>* __a, __atomic_val_t<_ITp> __i) noexcept
+      |     ^~~~~~~~~~~~
+/usr/include/c++/11/atomic:1384:5: note:   template argument deduction/substitution failed:
+generated/llama-3.2-3b-instruct/bfs/l3/run_3/assembled.cpp:22:34: note:   mismatched types ‘std::atomic<_ITp>’ and ‘int’
+   22 |                 std::atomic_store(&dist[v], level + 1);
+      |                 ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+In file included from generated/llama-3.2-3b-instruct/bfs/l3/run_3/assembled.cpp:3:
+/usr/include/c++/11/atomic:1389:5: note: candidate: ‘template<class _ITp> void std::atomic_store(volatile std::atomic<_ITp>*, std::__atomic_val_t<_ITp>)’
+ 1389 |     atomic_store(volatile atomic<_ITp>* __a, __atomic_val_t<_ITp> __i) noexcept
+      |     ^~~~~~~~~~~~
+/usr/include/c++/11/atomic:1389:5: note:   template argument deduction/substitution failed:
+generated/llama-3.2-3b-instruct/bfs/l3/run_3/assembled.cpp:22:34: note:   mismatched types ‘volatile std::atomic<_ITp>’ and ‘int’
+   22 |                 std::atomic_store(&dist[v], level + 1);
+      |                 ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/vector:66,
+                 from generated/llama-3.2-3b-instruct/bfs/l3/run_3/assembled.cpp:2:
+/usr/include/c++/11/bits/stl_uninitialized.h: In instantiation of ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = std::atomic<int>*; _ForwardIterator = std::atomic<int>*]’:
+/usr/include/c++/11/bits/stl_uninitialized.h:333:37:   required from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = std::atomic<int>*; _ForwardIterator = std::atomic<int>*; _Tp = std::atomic<int>]’
+/usr/include/c++/11/bits/vector.tcc:245:35:   required from ‘std::vector<_Tp, _Alloc>& std::vector<_Tp, _Alloc>::operator=(const std::vector<_Tp, _Alloc>&) [with _Tp = std::atomic<int>; _Alloc = std::allocator<std::atomic<int> >]’
+generated/llama-3.2-3b-instruct/bfs/l3/run_3/assembled.cpp:26:20:   required from here
+/usr/include/c++/11/bits/stl_uninitialized.h:138:72: error: static assertion failed: result type must be constructible from value type of input range
+  138 |       static_assert(is_constructible<_ValueType2, decltype(*__first)>::value,
+      |                                                                        ^~~~~
+/usr/include/c++/11/bits/stl_uninitialized.h:138:72: note: ‘std::integral_constant<bool, false>::value’ evaluates to false
+In file included from /usr/include/x86_64-linux-gnu/c++/11/bits/c++allocator.h:33,
+                 from /usr/include/c++/11/bits/allocator.h:46,
+                 from /usr/include/c++/11/string:41,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/llama-3.2-3b-instruct/bfs/l3/run_3/assembled.cpp:1:
+/usr/include/c++/11/ext/new_allocator.h: In instantiation of ‘void __gnu_cxx::new_allocator<_Tp>::construct(_Up*, _Args&& ...) [with _Up = std::atomic<int>; _Args = {std::atomic<int>}; _Tp = std::atomic<int>]’:
+/usr/include/c++/11/bits/alloc_traits.h:516:17:   required from ‘static void std::allocator_traits<std::allocator<_CharT> >::construct(std::allocator_traits<std::allocator<_CharT> >::allocator_type&, _Up*, _Args&& ...) [with _Up = std::atomic<int>; _Args = {std::atomic<int>}; _Tp = std::atomic<int>; std::allocator_traits<std::allocator<_CharT> >::allocator_type = std::allocator<std::atomic<int> >]’
+/usr/include/c++/11/bits/vector.tcc:115:30:   required from ‘std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::emplace_back(_Args&& ...) [with _Args = {std::atomic<int>}; _Tp = std::atomic<int>; _Alloc = std::allocator<std::atomic<int> >; std::vector<_Tp, _Alloc>::reference = std::atomic<int>&]’
+/usr/include/c++/11/bits/stl_vector.h:1204:21:   required from ‘void std::vector<_Tp, _Alloc>::push_back(std::vector<_Tp, _Alloc>::value_type&&) [with _Tp = std::atomic<int>; _Alloc = std::allocator<std::atomic<int> >; std::vector<_Tp, _Alloc>::value_type = std::atomic<int>]’
+generated/llama-3.2-3b-instruct/bfs/l3/run_3/assembled.cpp:23:46:   required from here
+/usr/include/c++/11/ext/new_allocator.h:162:11: error: use of deleted function ‘std::atomic<int>::atomic(const std::atomic<int>&)’
+  162 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from generated/llama-3.2-3b-instruct/bfs/l3/run_3/assembled.cpp:3:
+/usr/include/c++/11/atomic:829:7: note: declared here
+  829 |       atomic(const atomic&) = delete;
+      |       ^~~~~~
+In file included from /usr/include/c++/11/vector:66,
+                 from generated/llama-3.2-3b-instruct/bfs/l3/run_3/assembled.cpp:2:
+/usr/include/c++/11/bits/stl_uninitialized.h: In instantiation of ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = __gnu_cxx::__normal_iterator<const std::atomic<int>*, std::vector<std::atomic<int> > >; _ForwardIterator = std::atomic<int>*]’:
+/usr/include/c++/11/bits/stl_uninitialized.h:333:37:   required from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = __gnu_cxx::__normal_iterator<const std::atomic<int>*, std::vector<std::atomic<int> > >; _ForwardIterator = std::atomic<int>*; _Tp = std::atomic<int>]’
+/usr/include/c++/11/bits/stl_vector.h:1514:35:   required from ‘std::vector<_Tp, _Alloc>::pointer std::vector<_Tp, _Alloc>::_M_allocate_and_copy(std::vector<_Tp, _Alloc>::size_type, _ForwardIterator, _ForwardIterator) [with _ForwardIterator = __gnu_cxx::__normal_iterator<const std::atomic<int>*, std::vector<std::atomic<int> > >; _Tp = std::atomic<int>; _Alloc = std::allocator<std::atomic<int> >; std::vector<_Tp, _Alloc>::pointer = std::atomic<int>*; std::vector<_Tp, _Alloc>::size_type = long unsigned int]’
+/usr/include/c++/11/bits/vector.tcc:226:44:   required from ‘std::vector<_Tp, _Alloc>& std::vector<_Tp, _Alloc>::operator=(const std::vector<_Tp, _Alloc>&) [with _Tp = std::atomic<int>; _Alloc = std::allocator<std::atomic<int> >]’
+generated/llama-3.2-3b-instruct/bfs/l3/run_3/assembled.cpp:26:20:   required from here
+/usr/include/c++/11/bits/stl_uninitialized.h:138:72: error: static assertion failed: result type must be constructible from value type of input range
+  138 |       static_assert(is_constructible<_ValueType2, decltype(*__first)>::value,
+      |                                                                        ^~~~~
+/usr/include/c++/11/bits/stl_uninitialized.h:138:72: note: ‘std::integral_constant<bool, false>::value’ evaluates to false
+/usr/include/c++/11/bits/stl_uninitialized.h: In instantiation of ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = std::move_iterator<std::atomic<int>*>; _ForwardIterator = std::atomic<int>*]’:
+/usr/include/c++/11/bits/stl_uninitialized.h:333:37:   required from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = std::move_iterator<std::atomic<int>*>; _ForwardIterator = std::atomic<int>*; _Tp = std::atomic<int>]’
+/usr/include/c++/11/bits/stl_uninitialized.h:355:2:   required from ‘_ForwardIterator std::__uninitialized_move_if_noexcept_a(_InputIterator, _InputIterator, _ForwardIterator, _Allocator&) [with _InputIterator = std::atomic<int>*; _ForwardIterator = std::atomic<int>*; _Allocator = std::allocator<std::atomic<int> >]’
+/usr/include/c++/11/bits/vector.tcc:474:3:   required from ‘void std::vector<_Tp, _Alloc>::_M_realloc_insert(std::vector<_Tp, _Alloc>::iterator, _Args&& ...) [with _Args = {std::atomic<int>}; _Tp = std::atomic<int>; _Alloc = std::allocator<std::atomic<int> >; std::vector<_Tp, _Alloc>::iterator = std::vector<std::atomic<int> >::iterator]’
+/usr/include/c++/11/bits/vector.tcc:121:21:   required from ‘std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::emplace_back(_Args&& ...) [with _Args = {std::atomic<int>}; _Tp = std::atomic<int>; _Alloc = std::allocator<std::atomic<int> >; std::vector<_Tp, _Alloc>::reference = std::atomic<int>&]’
+/usr/include/c++/11/bits/stl_vector.h:1204:21:   required from ‘void std::vector<_Tp, _Alloc>::push_back(std::vector<_Tp, _Alloc>::value_type&&) [with _Tp = std::atomic<int>; _Alloc = std::allocator<std::atomic<int> >; std::vector<_Tp, _Alloc>::value_type = std::atomic<int>]’
+generated/llama-3.2-3b-instruct/bfs/l3/run_3/assembled.cpp:23:46:   required from here
+/usr/include/c++/11/bits/stl_uninitialized.h:138:72: error: static assertion failed: result type must be constructible from value type of input range
+/usr/include/c++/11/bits/stl_uninitialized.h:138:72: note: ‘std::integral_constant<bool, false>::value’ evaluates to false
+In file included from /usr/include/c++/11/bits/char_traits.h:39,
+                 from /usr/include/c++/11/ios:40,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/llama-3.2-3b-instruct/bfs/l3/run_3/assembled.cpp:1:
+/usr/include/c++/11/bits/stl_algobase.h: In instantiation of ‘static _Tp* std::__copy_move<_IsMove, true, std::random_access_iterator_tag>::__copy_m(const _Tp*, const _Tp*, _Tp*) [with _Tp = std::atomic<int>; bool _IsMove = false]’:
+/usr/include/c++/11/bits/stl_algobase.h:495:30:   required from ‘_OI std::__copy_move_a2(_II, _II, _OI) [with bool _IsMove = false; _II = const std::atomic<int>*; _OI = std::atomic<int>*]’
+/usr/include/c++/11/bits/stl_algobase.h:522:42:   required from ‘_OI std::__copy_move_a1(_II, _II, _OI) [with bool _IsMove = false; _II = const std::atomic<int>*; _OI = std::atomic<int>*]’
+/usr/include/c++/11/bits/stl_algobase.h:530:31:   required from ‘_OI std::__copy_move_a(_II, _II, _OI) [with bool _IsMove = false; _II = __gnu_cxx::__normal_iterator<const std::atomic<int>*, std::vector<std::atomic<int> > >; _OI = __gnu_cxx::__normal_iterator<std::atomic<int>*, std::vector<std::atomic<int> > >]’
+/usr/include/c++/11/bits/stl_algobase.h:620:7:   required from ‘_OI std::copy(_II, _II, _OI) [with _II = __gnu_cxx::__normal_iterator<const std::atomic<int>*, std::vector<std::atomic<int> > >; _OI = __gnu_cxx::__normal_iterator<std::atomic<int>*, std::vector<std::atomic<int> > >]’
+/usr/include/c++/11/bits/vector.tcc:238:31:   required from ‘std::vector<_Tp, _Alloc>& std::vector<_Tp, _Alloc>::operator=(const std::vector<_Tp, _Alloc>&) [with _Tp = std::atomic<int>; _Alloc = std::allocator<std::atomic<int> >]’
+generated/llama-3.2-3b-instruct/bfs/l3/run_3/assembled.cpp:26:20:   required from here
+/usr/include/c++/11/bits/stl_algobase.h:427:46: error: static assertion failed: type is not assignable
+  427 |           static_assert( __assignable::type::value, "type is not assignable" );
+      |                                              ^~~~~
+/usr/include/c++/11/bits/stl_algobase.h:427:46: note: ‘std::integral_constant<bool, false>::value’ evaluates to false
+

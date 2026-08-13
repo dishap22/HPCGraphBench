@@ -1,0 +1,9 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l1/run_3/binary generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l1/run_3/assembled.cpp
+Return code: 0
+Compile time: 0.381s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+

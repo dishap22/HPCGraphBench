@@ -1,0 +1,17 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/bfs/l3/run_3/binary generated/qwen2.5-1.5b-instruct/bfs/l3/run_3/assembled.cpp
+Return code: 1
+Compile time: 0.119s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/bfs/l3/run_3/assembled.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/qwen2.5-1.5b-instruct/bfs/l3/run_3/assembled.cpp:18:18: error: ‘all_of’ is not a member of ‘std’
+   18 |     while (!std::all_of(frontier.begin(), frontier.end(), [](bool b){ return !b; })) {
+      |                  ^~~~~~
+generated/qwen2.5-1.5b-instruct/bfs/l3/run_3/assembled.cpp:57:29: error: ‘remove_if’ is not a member of ‘std’; did you mean ‘remove_cv’?
+   57 |         frontier.erase(std::remove_if(frontier.begin(), frontier.end(), [](bool b){ return !b; }), frontier.end());
+      |                             ^~~~~~~~~
+      |                             remove_cv
+

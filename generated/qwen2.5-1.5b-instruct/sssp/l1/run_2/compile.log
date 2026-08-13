@@ -1,0 +1,47 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/sssp/l1/run_2/binary generated/qwen2.5-1.5b-instruct/sssp/l1/run_2/assembled.cpp
+Return code: 1
+Compile time: 0.189s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/sssp/l1/run_2/assembled.cpp: In function ‘void initDistances(std::vector<double>&)’:
+generated/qwen2.5-1.5b-instruct/sssp/l1/run_2/assembled.cpp:10:18: error: ‘source’ was not declared in this scope
+   10 |         if (i != source)
+      |                  ^~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l1/run_2/assembled.cpp:11:23: error: ‘numeric_limits’ was not declared in this scope
+   11 |             dist[i] = numeric_limits<double>::infinity();
+      |                       ^~~~~~~~~~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l1/run_2/assembled.cpp:11:38: error: expected primary-expression before ‘double’
+   11 |             dist[i] = numeric_limits<double>::infinity();
+      |                                      ^~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l1/run_2/assembled.cpp: In function ‘void bellmanFordParallel(int, int, const std::vector<int>&, const std::vector<int>&, const std::vector<double>&, int, std::vector<double>&)’:
+generated/qwen2.5-1.5b-instruct/sssp/l1/run_2/assembled.cpp:24:46: error: user defined reduction not found for ‘dist’
+   24 |         #pragma omp parallel for reduction(+:dist)
+      |                                              ^~~~
+generated/qwen2.5-1.5b-instruct/sssp/l1/run_2/assembled.cpp:45:17: error: break statement used with OpenMP for loop
+   45 |                 break;
+      |                 ^~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l1/run_2/assembled.cpp:50:13: error: ‘cout’ was not declared in this scope
+   50 |             cout << "Graph contains a negative-weight cycle." << endl;
+      |             ^~~~
+generated/qwen2.5-1.5b-instruct/sssp/l1/run_2/assembled.cpp:3:1: note: ‘std::cout’ is defined in header ‘<iostream>’; did you forget to ‘#include <iostream>’?
+    2 | #include <vector>
+  +++ |+#include <iostream>
+    3 | 
+generated/qwen2.5-1.5b-instruct/sssp/l1/run_2/assembled.cpp:50:66: error: ‘endl’ was not declared in this scope
+   50 |             cout << "Graph contains a negative-weight cycle." << endl;
+      |                                                                  ^~~~
+generated/qwen2.5-1.5b-instruct/sssp/l1/run_2/assembled.cpp:3:1: note: ‘std::endl’ is defined in header ‘<ostream>’; did you forget to ‘#include <ostream>’?
+    2 | #include <vector>
+  +++ |+#include <ostream>
+    3 | 
+generated/qwen2.5-1.5b-instruct/sssp/l1/run_2/assembled.cpp:56:42: error: user defined reduction not found for ‘dist’
+   56 |     #pragma omp parallel for reduction(+:dist)
+      |                                          ^~~~
+generated/qwen2.5-1.5b-instruct/sssp/l1/run_2/assembled.cpp: In function ‘int main()’:
+generated/qwen2.5-1.5b-instruct/sssp/l1/run_2/assembled.cpp:115:5: error: ‘sssp’ was not declared in this scope
+  115 |     sssp(n, m, src_arr.data(), dst_arr.data(), weight_arr.data(), source, dist.data());
+      |     ^~~~
+

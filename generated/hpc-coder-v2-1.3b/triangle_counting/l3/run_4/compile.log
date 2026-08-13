@@ -1,0 +1,13 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/hpc-coder-v2-1.3b/triangle_counting/l3/run_4/binary generated/hpc-coder-v2-1.3b/triangle_counting/l3/run_4/assembled.cpp
+Return code: 1
+Compile time: 0.102s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/hpc-coder-v2-1.3b/triangle_counting/l3/run_4/assembled.cpp: In function ‘long long int count_triangles(int, int*, int*)’:
+generated/hpc-coder-v2-1.3b/triangle_counting/l3/run_4/assembled.cpp:12:34: error: ‘binary_search’ is not a member of ‘std’
+   12 |                         if (std::binary_search(col_indices + row_offsets[u], col_indices + row_offsets[u + 1], w)) {
+      |                                  ^~~~~~~~~~~~~
+

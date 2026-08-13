@@ -1,0 +1,14 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/triangle_counting/l2/run_4/binary generated/qwen2.5-1.5b-instruct/triangle_counting/l2/run_4/assembled.cpp
+Return code: 1
+Compile time: 0.219s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/triangle_counting/l2/run_4/assembled.cpp: In function ‘long long int count_triangles(int, int*, int*)’:
+generated/qwen2.5-1.5b-instruct/triangle_counting/l2/run_4/assembled.cpp:20:59: error: ‘neighbors_j’ was not declared in this scope; did you mean ‘neighbors_i’?
+   20 |                                        std::back_inserter(neighbors_j));
+      |                                                           ^~~~~~~~~~~
+      |                                                           neighbors_i
+

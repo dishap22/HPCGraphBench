@@ -1,0 +1,17 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/bfs/l1/run_5/binary generated/qwen2.5-1.5b-instruct/bfs/l1/run_5/assembled.cpp
+Return code: 1
+Compile time: 0.277s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/bfs/l1/run_5/assembled.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/qwen2.5-1.5b-instruct/bfs/l1/run_5/assembled.cpp:19:9: error: ‘memset’ was not declared in this scope
+   19 |         memset(visited, false, sizeof(visited));
+      |         ^~~~~~
+generated/qwen2.5-1.5b-instruct/bfs/l1/run_5/assembled.cpp:3:1: note: ‘memset’ is defined in header ‘<cstring>’; did you forget to ‘#include <cstring>’?
+    2 | #include <iostream>
+  +++ |+#include <cstring>
+    3 | 
+

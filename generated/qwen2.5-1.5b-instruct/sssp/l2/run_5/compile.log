@@ -1,0 +1,29 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/sssp/l2/run_5/binary generated/qwen2.5-1.5b-instruct/sssp/l2/run_5/assembled.cpp
+Return code: 1
+Compile time: 0.186s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_5/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_5/assembled.cpp:10:19: error: ‘numeric_limits’ was not declared in this scope
+   10 |         dist[i] = numeric_limits<double>::infinity();
+      |                   ^~~~~~~~~~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_5/assembled.cpp:10:34: error: expected primary-expression before ‘double’
+   10 |         dist[i] = numeric_limits<double>::infinity();
+      |                                  ^~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_5/assembled.cpp:16:50: error: low bound ‘dst’ of array section does not have integral type
+   16 |         #pragma omp parallel for reduction(min : dist[dst])
+      |                                                  ^~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_5/assembled.cpp:22:28: error: ‘numeric_limits’ was not declared in this scope
+   22 |             if (dist[u] != numeric_limits<double>::infinity() && dist[u] + w < dist[v]) {
+      |                            ^~~~~~~~~~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_5/assembled.cpp:22:43: error: expected primary-expression before ‘double’
+   22 |             if (dist[u] != numeric_limits<double>::infinity() && dist[u] + w < dist[v]) {
+      |                                           ^~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_5/assembled.cpp:22:43: error: expected ‘)’ before ‘double’
+   22 |             if (dist[u] != numeric_limits<double>::infinity() && dist[u] + w < dist[v]) {
+      |                ~                          ^~~~~~
+      |                                           )
+

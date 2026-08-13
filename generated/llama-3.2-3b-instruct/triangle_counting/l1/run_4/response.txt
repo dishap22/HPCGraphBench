@@ -1,0 +1,22 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+__attribute__((noinline)) long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    long long count = 0;
+    for (int i = 0; i < n; i++) {
+        for (int j = row_offsets[i]; row_offsets[i + 1] - row_offsets[i] != 0; j++) {
+            int k = col_indices[j];
+            for (int l = row_offsets[k]; row_offsets[k + 1] - row_offsets[k] != 0; l++) {
+                int m = col_indices[l];
+                if (m < k) {
+                    count += row_offsets[i + 1] - row_offsets[i];
+                }
+            }
+        }
+    }
+    return count;
+}
+```
+
+This function iterates over each vertex in the graph, and for each vertex, it iterates over its neighbors. For each neighbor, it then iterates over its neighbors, and for each neighbor of the neighbor, it checks if the neighbor is less than the current vertex. If it is, it increments the count of triangles by the number of remaining vertices in the current vertex's adjacency list. This is because a triangle can be formed by the current vertex, the neighbor, and the neighbor of the neighbor.

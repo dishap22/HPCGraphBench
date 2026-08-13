@@ -1,0 +1,16 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/sssp/l3/run_1/binary generated/qwen2.5-1.5b-instruct/sssp/l3/run_1/assembled.cpp
+Return code: 1
+Compile time: 0.184s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/sssp/l3/run_1/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/qwen2.5-1.5b-instruct/sssp/l3/run_1/assembled.cpp:5:31: error: ‘numeric_limits’ is not a member of ‘std’
+    5 |     const int infinity = std::numeric_limits<double>::infinity();
+      |                               ^~~~~~~~~~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l3/run_1/assembled.cpp:5:46: error: expected primary-expression before ‘double’
+    5 |     const int infinity = std::numeric_limits<double>::infinity();
+      |                                              ^~~~~~
+

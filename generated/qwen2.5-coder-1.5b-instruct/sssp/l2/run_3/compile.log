@@ -1,0 +1,13 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-coder-1.5b-instruct/sssp/l2/run_3/binary generated/qwen2.5-coder-1.5b-instruct/sssp/l2/run_3/assembled.cpp
+Return code: 1
+Compile time: 0.511s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-coder-1.5b-instruct/sssp/l2/run_3/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/qwen2.5-coder-1.5b-instruct/sssp/l2/run_3/assembled.cpp:31:23: error: break statement used with OpenMP for loop
+   31 |         if (!changed) break;
+      |                       ^~~~~
+

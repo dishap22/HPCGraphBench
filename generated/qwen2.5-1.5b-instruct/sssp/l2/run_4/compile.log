@@ -1,0 +1,39 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/sssp/l2/run_4/binary generated/qwen2.5-1.5b-instruct/sssp/l2/run_4/assembled.cpp
+Return code: 1
+Compile time: 0.187s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_4/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_4/assembled.cpp:10:19: error: ‘numeric_limits’ was not declared in this scope
+   10 |         dist[i] = numeric_limits<double>::infinity();
+      |                   ^~~~~~~~~~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_4/assembled.cpp:10:34: error: expected primary-expression before ‘double’
+   10 |         dist[i] = numeric_limits<double>::infinity();
+      |                                  ^~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_4/assembled.cpp:15:59: error: ‘numeric_limits’ was not declared in this scope
+   15 |     for (int pass = 0; pass < n - 1 || dist[dst[pass]] != numeric_limits<double>::infinity(); ++pass) {
+      |                                                           ^~~~~~~~~~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_4/assembled.cpp:15:74: error: expected primary-expression before ‘double’
+   15 |     for (int pass = 0; pass < n - 1 || dist[dst[pass]] != numeric_limits<double>::infinity(); ++pass) {
+      |                                                                          ^~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_4/assembled.cpp:15:74: error: expected ‘;’ before ‘double’
+   15 |     for (int pass = 0; pass < n - 1 || dist[dst[pass]] != numeric_limits<double>::infinity(); ++pass) {
+      |                                                                          ^~~~~~
+      |                                                                          ;
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_4/assembled.cpp:15:74: error: expected primary-expression before ‘double’
+   15 |     for (int pass = 0; pass < n - 1 || dist[dst[pass]] != numeric_limits<double>::infinity(); ++pass) {
+      |                                                                          ^~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_4/assembled.cpp:15:74: error: expected ‘)’ before ‘double’
+   15 |     for (int pass = 0; pass < n - 1 || dist[dst[pass]] != numeric_limits<double>::infinity(); ++pass) {
+      |         ~                                                                ^~~~~~
+      |                                                                          )
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_4/assembled.cpp:15:80: error: expected unqualified-id before ‘>’ token
+   15 |     for (int pass = 0; pass < n - 1 || dist[dst[pass]] != numeric_limits<double>::infinity(); ++pass) {
+      |                                                                                ^
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_4/assembled.cpp:15:97: error: ‘pass’ was not declared in this scope
+   15 |     for (int pass = 0; pass < n - 1 || dist[dst[pass]] != numeric_limits<double>::infinity(); ++pass) {
+      |                                                                                                 ^~~~
+

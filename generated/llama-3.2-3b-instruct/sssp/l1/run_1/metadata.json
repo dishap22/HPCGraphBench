@@ -1,0 +1,19 @@
+{
+  "model": "llama-3.2-3b-instruct",
+  "problem": "sssp",
+  "prompt_level": "l1",
+  "run": 1,
+  "timestamp": "2026-08-13T14:23:53.445932+00:00",
+  "generation_time": 123.08941259598942,
+  "code_extracted": true,
+  "prompt_tokens": 168,
+  "output_tokens": 318,
+  "compile_success": true,
+  "compile_time": 0.625841622997541,
+  "execution_success": null,
+  "execution_time": null,
+  "timed_out": null,
+  "output_correct": null,
+  "correctness_details": null,
+  "compile_return_code": 0
+}

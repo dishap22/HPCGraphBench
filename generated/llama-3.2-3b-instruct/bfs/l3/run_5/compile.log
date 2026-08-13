@@ -1,0 +1,34 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/bfs/l3/run_5/binary generated/llama-3.2-3b-instruct/bfs/l3/run_5/assembled.cpp
+Return code: 1
+Compile time: 0.361s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+In file included from generated/llama-3.2-3b-instruct/bfs/l3/run_5/assembled.cpp:3:
+/usr/include/c++/11/atomic: In instantiation of ‘struct std::atomic<std::vector<int> >’:
+generated/llama-3.2-3b-instruct/bfs/l3/run_5/assembled.cpp:14:39:   required from here
+/usr/include/c++/11/atomic:211:21: error: static assertion failed: std::atomic requires a trivially copyable type
+  211 |       static_assert(__is_trivially_copyable(_Tp),
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/atomic:211:21: note: ‘false’ evaluates to false
+generated/llama-3.2-3b-instruct/bfs/l3/run_5/assembled.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/llama-3.2-3b-instruct/bfs/l3/run_5/assembled.cpp:21:26: error: ‘atomic_action’ is not a member of ‘std’
+   21 |                     std::atomic_action {
+      |                          ^~~~~~~~~~~~~
+generated/llama-3.2-3b-instruct/bfs/l3/run_5/assembled.cpp:27:29: error: use of deleted function ‘std::atomic<_Tp>& std::atomic<_Tp>::operator=(const std::atomic<_Tp>&) [with _Tp = std::vector<int>]’
+   27 |             next_frontier = next_frontier;
+      |                             ^~~~~~~~~~~~~
+In file included from generated/llama-3.2-3b-instruct/bfs/l3/run_5/assembled.cpp:3:
+/usr/include/c++/11/atomic:228:15: note: declared here
+  228 |       atomic& operator=(const atomic&) = delete;
+      |               ^~~~~~~~
+generated/llama-3.2-3b-instruct/bfs/l3/run_5/assembled.cpp:28:29: error: use of deleted function ‘std::atomic<_Tp>& std::atomic<_Tp>::operator=(const std::atomic<_Tp>&) [with _Tp = std::vector<int>]’
+   28 |             next_frontier = local_next_frontier;
+      |                             ^~~~~~~~~~~~~~~~~~~
+In file included from generated/llama-3.2-3b-instruct/bfs/l3/run_5/assembled.cpp:3:
+/usr/include/c++/11/atomic:228:15: note: declared here
+  228 |       atomic& operator=(const atomic&) = delete;
+      |               ^~~~~~~~
+

@@ -1,0 +1,13 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/sssp/l1/run_4/binary generated/qwen2.5-1.5b-instruct/sssp/l1/run_4/assembled.cpp
+Return code: 1
+Compile time: 0.185s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/sssp/l1/run_4/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/qwen2.5-1.5b-instruct/sssp/l1/run_4/assembled.cpp:18:46: error: user defined reduction not found for ‘dist’
+   18 |         #pragma omp parallel for reduction(+:dist)
+      |                                              ^~~~
+

@@ -1,0 +1,52 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/bfs/l2/run_2/binary generated/qwen2.5-1.5b-instruct/bfs/l2/run_2/assembled.cpp
+Return code: 1
+Compile time: 0.099s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_2/assembled.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_2/assembled.cpp:15:18: error: ‘all_of’ is not a member of ‘std’
+   15 |     while (!std::all_of(level.begin(), level.end(), [](int x){ return x == -1; })) { // While there are still unvisited nodes
+      |                  ^~~~~~
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_2/assembled.cpp:16:64: error: ‘find’ is not a member of ‘std’
+   16 |         int cur_level_size = std::distance(level.begin(), std::find(level.begin(), level.end(), -1)); // Number of nodes at current level
+      |                                                                ^~~~
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_2/assembled.cpp:33:36: error: no match for ‘operator+’ (operand types are ‘std::vector<int>’ and ‘int’)
+   33 |             std::swap(level, level + next_level_size); // Move all nodes up one level
+      |                              ~~~~~ ^ ~~~~~~~~~~~~~~~
+      |                              |       |
+      |                              |       int
+      |                              std::vector<int>
+In file included from /usr/include/c++/11/bits/stl_algobase.h:67,
+                 from /usr/include/c++/11/vector:60,
+                 from generated/qwen2.5-1.5b-instruct/bfs/l2/run_2/assembled.cpp:2:
+/usr/include/c++/11/bits/stl_iterator.h:1276:5: note: candidate: ‘template<class _Iterator, class _Container> __gnu_cxx::__normal_iterator<_Iterator, _Container> __gnu_cxx::operator+(typename __gnu_cxx::__normal_iterator<_Iterator, _Container>::difference_type, const __gnu_cxx::__normal_iterator<_Iterator, _Container>&)’
+ 1276 |     operator+(typename __normal_iterator<_Iterator, _Container>::difference_type
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/stl_iterator.h:1276:5: note:   template argument deduction/substitution failed:
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_2/assembled.cpp:33:38: note:   mismatched types ‘const __gnu_cxx::__normal_iterator<_Iterator, _Container>’ and ‘int’
+   33 |             std::swap(level, level + next_level_size); // Move all nodes up one level
+      |                                      ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/bits/stl_algobase.h:67,
+                 from /usr/include/c++/11/vector:60,
+                 from generated/qwen2.5-1.5b-instruct/bfs/l2/run_2/assembled.cpp:2:
+/usr/include/c++/11/bits/stl_iterator.h:585:5: note: candidate: ‘template<class _Iterator> constexpr std::reverse_iterator<_Iterator> std::operator+(typename std::reverse_iterator<_Iterator>::difference_type, const std::reverse_iterator<_Iterator>&)’
+  585 |     operator+(typename reverse_iterator<_Iterator>::difference_type __n,
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/stl_iterator.h:585:5: note:   template argument deduction/substitution failed:
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_2/assembled.cpp:33:38: note:   mismatched types ‘const std::reverse_iterator<_Iterator>’ and ‘int’
+   33 |             std::swap(level, level + next_level_size); // Move all nodes up one level
+      |                                      ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/bits/stl_algobase.h:67,
+                 from /usr/include/c++/11/vector:60,
+                 from generated/qwen2.5-1.5b-instruct/bfs/l2/run_2/assembled.cpp:2:
+/usr/include/c++/11/bits/stl_iterator.h:1700:5: note: candidate: ‘template<class _Iterator> constexpr std::move_iterator<_IteratorL> std::operator+(typename std::move_iterator<_IteratorL>::difference_type, const std::move_iterator<_IteratorL>&)’
+ 1700 |     operator+(typename move_iterator<_Iterator>::difference_type __n,
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/stl_iterator.h:1700:5: note:   template argument deduction/substitution failed:
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_2/assembled.cpp:33:38: note:   mismatched types ‘const std::move_iterator<_IteratorL>’ and ‘int’
+   33 |             std::swap(level, level + next_level_size); // Move all nodes up one level
+      |                                      ^~~~~~~~~~~~~~~
+

@@ -8,11 +8,13 @@
   "code_extracted": true,
   "prompt_tokens": 195,
   "output_tokens": 442,
-  "compile_success": null,
-  "compile_time": null,
-  "execution_success": null,
-  "execution_time": null,
-  "timed_out": null,
+  "compile_success": true,
+  "compile_time": 0.30233243899419904,
+  "execution_success": false,
+  "execution_time": 0.10165243301889859,
+  "timed_out": false,
   "output_correct": null,
-  "correctness_details": null
+  "correctness_details": "Execution failed",
+  "compile_return_code": 0,
+  "graph_file": "datasets/bfs/graph_1000.txt"
 }

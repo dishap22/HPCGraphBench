@@ -1,0 +1,33 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_1/binary generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_1/assembled.cpp
+Return code: 1
+Compile time: 0.219s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_1/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_1/assembled.cpp:5:42: error: ‘changed’ has not been declared
+    5 |     #pragma omp parallel for reduction(+:changed)
+      |                                          ^~~~~~~
+generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_1/assembled.cpp:11:54: error: invalid initialization of reference of type ‘std::atomic<double>&’ from expression of type ‘double’
+   11 |             std::atomic<double>& atomicDistV = dist[v];
+      |                                                ~~~~~~^
+generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_1/assembled.cpp:12:28: error: ‘atomic_distV’ was not declared in this scope; did you mean ‘atomicDistV’?
+   12 |             bool success = atomic_distV.compare_exchange_strong(dist[v], dist[u] + w);
+      |                            ^~~~~~~~~~~~
+      |                            atomicDistV
+generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_1/assembled.cpp:14:17: error: ‘changed’ was not declared in this scope
+   14 |                 changed = true;
+      |                 ^~~~~~~
+generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_1/assembled.cpp:20:12: error: ‘changed’ was not declared in this scope
+   20 |     while (changed && pass < n - 1) {
+      |            ^~~~~~~
+generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_1/assembled.cpp:28:58: error: invalid initialization of reference of type ‘std::atomic<double>&’ from expression of type ‘double’
+   28 |                 std::atomic<double>& atomicDistV = dist[v];
+      |                                                    ~~~~~~^
+generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_1/assembled.cpp:29:32: error: ‘atomic_distV’ was not declared in this scope; did you mean ‘atomicDistV’?
+   29 |                 bool success = atomic_distV.compare_exchange_strong(dist[v], dist[u] + w);
+      |                                ^~~~~~~~~~~~
+      |                                atomicDistV
+

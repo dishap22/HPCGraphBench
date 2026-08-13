@@ -1,0 +1,19 @@
+{
+  "model": "llama-3.2-3b-instruct",
+  "problem": "bfs",
+  "prompt_level": "l2",
+  "run": 4,
+  "timestamp": "2026-08-13T14:09:40.012831+00:00",
+  "generation_time": 179.87159466798767,
+  "code_extracted": true,
+  "prompt_tokens": 278,
+  "output_tokens": 455,
+  "compile_success": true,
+  "compile_time": 0.46857314501539804,
+  "execution_success": null,
+  "execution_time": null,
+  "timed_out": null,
+  "output_correct": null,
+  "correctness_details": null,
+  "compile_return_code": 0
+}

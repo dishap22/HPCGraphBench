@@ -8,11 +8,12 @@
   "code_extracted": true,
   "prompt_tokens": 146,
   "output_tokens": 286,
-  "compile_success": null,
-  "compile_time": null,
+  "compile_success": true,
+  "compile_time": 0.38052170199807733,
   "execution_success": null,
   "execution_time": null,
   "timed_out": null,
   "output_correct": null,
-  "correctness_details": null
+  "correctness_details": null,
+  "compile_return_code": 0
 }

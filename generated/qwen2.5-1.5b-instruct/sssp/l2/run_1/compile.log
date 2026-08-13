@@ -1,0 +1,25 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/binary generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled.cpp
+Return code: 1
+Compile time: 0.185s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled.cpp:10:19: error: ‘INT_MAX’ was not declared in this scope
+   10 |         dist[i] = INT_MAX;
+      |                   ^~~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled.cpp:3:1: note: ‘INT_MAX’ is defined in header ‘<climits>’; did you forget to ‘#include <climits>’?
+    2 | #include <vector>
+  +++ |+#include <climits>
+    3 | 
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled.cpp:25:28: error: ‘INT_MAX’ was not declared in this scope
+   25 |             if (dist[u] != INT_MAX && dist[u] + w < dist[v]) {
+      |                            ^~~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled.cpp:25:28: note: ‘INT_MAX’ is defined in header ‘<climits>’; did you forget to ‘#include <climits>’?
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled.cpp:34:28: error: ‘INT_MAX’ was not declared in this scope
+   34 |             if (dist[i] == INT_MAX || dist[i] > dist[0]) {
+      |                            ^~~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled.cpp:34:28: note: ‘INT_MAX’ is defined in header ‘<climits>’; did you forget to ‘#include <climits>’?
+

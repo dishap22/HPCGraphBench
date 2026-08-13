@@ -1,0 +1,16 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l2/run_4/binary generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l2/run_4/assembled.cpp
+Return code: 1
+Compile time: 0.394s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l2/run_4/assembled.cpp: In function ‘long long int count_triangles(int, int*, int*)’:
+generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l2/run_4/assembled.cpp:48:97: error: invalid initialization of reference of type ‘const std::vector<int>&’ from expression of type ‘int*’
+   48 |             std::vector<int> common_neighbors = intersect_sorted_vectors(neighbors, col_indices + row_offsets[v]);
+      |                                                                                     ~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l2/run_4/assembled.cpp:7:97: note: in passing argument 2 of ‘std::vector<int> intersect_sorted_vectors(const std::vector<int>&, const std::vector<int>&)’
+    7 | std::vector<int> intersect_sorted_vectors(const std::vector<int>& vec1, const std::vector<int>& vec2) {
+      |                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+

@@ -1,0 +1,89 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/sssp/l2/run_4/binary generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp
+Return code: 1
+Compile time: 0.586s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp:9:31: error: ‘INFINITY’ was not declared in this scope
+    9 |     std::fill(dist, dist + n, INFINITY);
+      |                               ^~~~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp:9:31: note: the macro ‘INFINITY’ had not yet been defined
+In file included from /usr/include/c++/11/cmath:45,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp:114:
+/usr/include/math.h:91: note: it was later defined here
+   91 | #  define INFINITY (__builtin_inff ())
+      | 
+generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp:58:49: error: no matching function for call to ‘min(__gnu_cxx::__alloc_traits<std::allocator<std::atomic<double> >, std::atomic<double> >::value_type&, double)’
+   58 |                     temp_dist_copy[v] = std::min(temp_dist_copy[v], dist_copy[u] + w);
+      |                                         ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/bits/char_traits.h:39,
+                 from /usr/include/c++/11/ios:40,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp:1:
+/usr/include/c++/11/bits/stl_algobase.h:230:5: note: candidate: ‘template<class _Tp> constexpr const _Tp& std::min(const _Tp&, const _Tp&)’
+  230 |     min(const _Tp& __a, const _Tp& __b)
+      |     ^~~
+/usr/include/c++/11/bits/stl_algobase.h:230:5: note:   template argument deduction/substitution failed:
+generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp:58:49: note:   deduced conflicting types for parameter ‘const _Tp’ (‘std::atomic<double>’ and ‘double’)
+   58 |                     temp_dist_copy[v] = std::min(temp_dist_copy[v], dist_copy[u] + w);
+      |                                         ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/bits/char_traits.h:39,
+                 from /usr/include/c++/11/ios:40,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp:1:
+/usr/include/c++/11/bits/stl_algobase.h:278:5: note: candidate: ‘template<class _Tp, class _Compare> constexpr const _Tp& std::min(const _Tp&, const _Tp&, _Compare)’
+  278 |     min(const _Tp& __a, const _Tp& __b, _Compare __comp)
+      |     ^~~
+/usr/include/c++/11/bits/stl_algobase.h:278:5: note:   template argument deduction/substitution failed:
+generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp:58:49: note:   deduced conflicting types for parameter ‘const _Tp’ (‘std::atomic<double>’ and ‘double’)
+   58 |                     temp_dist_copy[v] = std::min(temp_dist_copy[v], dist_copy[u] + w);
+      |                                         ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/algorithm:62,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp:3:
+/usr/include/c++/11/bits/stl_algo.h:3449:5: note: candidate: ‘template<class _Tp> constexpr _Tp std::min(std::initializer_list<_Tp>)’
+ 3449 |     min(initializer_list<_Tp> __l)
+      |     ^~~
+/usr/include/c++/11/bits/stl_algo.h:3449:5: note:   template argument deduction/substitution failed:
+generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp:58:49: note:   ‘std::atomic<double>’ is not derived from ‘std::initializer_list<_Tp>’
+   58 |                     temp_dist_copy[v] = std::min(temp_dist_copy[v], dist_copy[u] + w);
+      |                                         ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/algorithm:62,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp:3:
+/usr/include/c++/11/bits/stl_algo.h:3455:5: note: candidate: ‘template<class _Tp, class _Compare> constexpr _Tp std::min(std::initializer_list<_Tp>, _Compare)’
+ 3455 |     min(initializer_list<_Tp> __l, _Compare __comp)
+      |     ^~~
+/usr/include/c++/11/bits/stl_algo.h:3455:5: note:   template argument deduction/substitution failed:
+generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp:58:49: note:   ‘std::atomic<double>’ is not derived from ‘std::initializer_list<_Tp>’
+   58 |                     temp_dist_copy[v] = std::min(temp_dist_copy[v], dist_copy[u] + w);
+      |                                         ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp:67:48: error: use of deleted function ‘std::atomic<_Tp>& std::atomic<_Tp>::operator=(const std::atomic<_Tp>&) [with _Tp = double]’
+   67 |                 dist_copy[j] = temp_dist_copy[j];
+      |                                                ^
+In file included from generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp:4:
+/usr/include/c++/11/atomic:228:15: note: declared here
+  228 |       atomic& operator=(const atomic&) = delete;
+      |               ^~~~~~~~
+In file included from /usr/include/c++/11/vector:66,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp:2:
+/usr/include/c++/11/bits/stl_uninitialized.h: In instantiation of ‘_ForwardIterator std::uninitialized_fill_n(_ForwardIterator, _Size, const _Tp&) [with _ForwardIterator = std::atomic<double>*; _Size = long unsigned int; _Tp = std::atomic<double>]’:
+/usr/include/c++/11/bits/stl_uninitialized.h:410:39:   required from ‘_ForwardIterator std::__uninitialized_fill_n_a(_ForwardIterator, _Size, const _Tp&, std::allocator<_Tp2>&) [with _ForwardIterator = std::atomic<double>*; _Size = long unsigned int; _Tp = std::atomic<double>; _Tp2 = std::atomic<double>]’
+/usr/include/c++/11/bits/stl_vector.h:1596:33:   required from ‘void std::vector<_Tp, _Alloc>::_M_fill_initialize(std::vector<_Tp, _Alloc>::size_type, const value_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::value_type = std::atomic<double>]’
+/usr/include/c++/11/bits/stl_vector.h:525:9:   required from ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>::size_type, const value_type&, const allocator_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::value_type = std::atomic<double>; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >]’
+generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp:34:54:   required from here
+/usr/include/c++/11/bits/stl_uninitialized.h:288:63: error: static assertion failed: result type must be constructible from input type
+  288 |       static_assert(is_constructible<_ValueType, const _Tp&>::value,
+      |                                                               ^~~~~
+/usr/include/c++/11/bits/stl_uninitialized.h:288:63: note: ‘std::integral_constant<bool, false>::value’ evaluates to false
+/usr/include/c++/11/bits/stl_uninitialized.h: In instantiation of ‘_ForwardIterator std::uninitialized_fill_n(_ForwardIterator, _Size, const _Tp&) [with _ForwardIterator = std::atomic<bool>*; _Size = long unsigned int; _Tp = std::atomic<bool>]’:
+/usr/include/c++/11/bits/stl_uninitialized.h:410:39:   required from ‘_ForwardIterator std::__uninitialized_fill_n_a(_ForwardIterator, _Size, const _Tp&, std::allocator<_Tp2>&) [with _ForwardIterator = std::atomic<bool>*; _Size = long unsigned int; _Tp = std::atomic<bool>; _Tp2 = std::atomic<bool>]’
+/usr/include/c++/11/bits/stl_vector.h:1596:33:   required from ‘void std::vector<_Tp, _Alloc>::_M_fill_initialize(std::vector<_Tp, _Alloc>::size_type, const value_type&) [with _Tp = std::atomic<bool>; _Alloc = std::allocator<std::atomic<bool> >; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::value_type = std::atomic<bool>]’
+/usr/include/c++/11/bits/stl_vector.h:525:9:   required from ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>::size_type, const value_type&, const allocator_type&) [with _Tp = std::atomic<bool>; _Alloc = std::allocator<std::atomic<bool> >; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::value_type = std::atomic<bool>; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<bool> >]’
+generated/llama-3.2-3b-instruct/sssp/l2/run_4/assembled.cpp:51:56:   required from here
+/usr/include/c++/11/bits/stl_uninitialized.h:288:63: error: static assertion failed: result type must be constructible from input type
+/usr/include/c++/11/bits/stl_uninitialized.h:288:63: note: ‘std::integral_constant<bool, false>::value’ evaluates to false
+

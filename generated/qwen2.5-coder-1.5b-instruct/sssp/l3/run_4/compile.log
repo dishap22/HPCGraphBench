@@ -1,0 +1,16 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_4/binary generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_4/assembled.cpp
+Return code: 1
+Compile time: 0.308s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_4/assembled.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_4/assembled.cpp:5:44: error: ‘changed’ has not been declared
+    5 |     #pragma omp parallel for reduction(max:changed)
+      |                                            ^~~~~~~
+generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_4/assembled.cpp:12:13: error: ‘changed’ was not declared in this scope
+   12 |             changed = true;
+      |             ^~~~~~~
+

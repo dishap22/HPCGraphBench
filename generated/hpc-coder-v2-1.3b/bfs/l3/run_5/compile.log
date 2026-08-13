@@ -1,0 +1,44 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/hpc-coder-v2-1.3b/bfs/l3/run_5/binary generated/hpc-coder-v2-1.3b/bfs/l3/run_5/assembled.cpp
+Return code: 1
+Compile time: 0.278s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/hpc-coder-v2-1.3b/bfs/l3/run_5/assembled.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/hpc-coder-v2-1.3b/bfs/l3/run_5/assembled.cpp:20:47: error: ‘begin’ was not declared in this scope; did you mean ‘std::begin’?
+   20 |                     for (int v : row_offsets[u]) {
+      |                                               ^
+      |                                               std::begin
+In file included from /usr/include/c++/11/string:54,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/bfs/l3/run_5/assembled.cpp:1:
+/usr/include/c++/11/bits/range_access.h:108:37: note: ‘std::begin’ declared here
+  108 |   template<typename _Tp> const _Tp* begin(const valarray<_Tp>&) noexcept;
+      |                                     ^~~~~
+generated/hpc-coder-v2-1.3b/bfs/l3/run_5/assembled.cpp:20:47: error: ‘end’ was not declared in this scope; did you mean ‘std::end’?
+   20 |                     for (int v : row_offsets[u]) {
+      |                                               ^
+      |                                               std::end
+In file included from /usr/include/c++/11/string:54,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/bfs/l3/run_5/assembled.cpp:1:
+/usr/include/c++/11/bits/range_access.h:110:37: note: ‘std::end’ declared here
+  110 |   template<typename _Tp> const _Tp* end(const valarray<_Tp>&) noexcept;
+      |                                     ^~~
+generated/hpc-coder-v2-1.3b/bfs/l3/run_5/assembled.cpp:23:39: error: invalid form of ‘#pragma omp atomic’ before ‘level’
+   23 |                             dist[v] = level + 1;
+      |                                       ^~~~~
+generated/hpc-coder-v2-1.3b/bfs/l3/run_5/assembled.cpp:18:25: error: work-sharing region may not be closely nested inside of work-sharing, ‘loop’, ‘critical’, ‘ordered’, ‘master’, explicit ‘task’ or ‘taskloop’ region
+   18 |                 #pragma omp for
+      |                         ^~~
+

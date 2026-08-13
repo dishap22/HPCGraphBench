@@ -1,0 +1,23 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/bfs/l1/run_1/binary generated/qwen2.5-1.5b-instruct/bfs/l1/run_1/assembled.cpp
+Return code: 1
+Compile time: 0.098s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/bfs/l1/run_1/assembled.cpp: In function ‘int main()’:
+generated/qwen2.5-1.5b-instruct/bfs/l1/run_1/assembled.cpp:76:28: error: invalid initialization of non-const reference of type ‘std::vector<int>&’ from an rvalue of type ‘int*’
+   76 |     bfs(n, row_offsets.data(), col_indices.data(), source, dist.data());
+      |            ~~~~~~~~~~~~~~~~^~
+generated/qwen2.5-1.5b-instruct/bfs/l1/run_1/assembled.cpp:4:35: note: in passing argument 2 of ‘void bfs(int, std::vector<int>&, std::vector<int>&, int, std::vector<int>&)’
+    4 | void bfs(int n, std::vector<int>& row_offsets, std::vector<int>& col_indices, int source, std::vector<int>& dist) {
+      |                 ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+generated/qwen2.5-1.5b-instruct/bfs/l1/run_1/assembled.cpp: In function ‘void bfs(int, std::vector<int>&, std::vector<int>&, int, std::vector<int>&)’:
+generated/qwen2.5-1.5b-instruct/bfs/l1/run_1/assembled.cpp:14:27: error: ‘n’ not specified in enclosing ‘parallel’
+   14 |     for (int i = 0; i < n + 1; ++i) {
+      |                         ~~^~~
+generated/qwen2.5-1.5b-instruct/bfs/l1/run_1/assembled.cpp:13:9: note: enclosing ‘parallel’
+   13 | #pragma omp parallel for default(none) shared(row_offsets, col_indices, dist, source)
+      |         ^~~
+

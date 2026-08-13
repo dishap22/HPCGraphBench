@@ -1,0 +1,31 @@
+Implement the following parallel frontier-based BFS algorithm in C++ using OpenMP. Translate the pseudocode directly; do not substitute a different algorithm.
+
+Graph: CSR format, row_offsets[] (size n+1), col_indices[] (size = num edges).
+
+Pseudocode:
+  dist[v] = -1 for all v; dist[source] = 0
+  frontier = [source]
+  level = 0
+  while frontier is not empty:
+      next_frontier = empty (global, shared collection)
+      parallel for each u in frontier:
+          local_next_frontier = empty (private to this thread)
+          for each neighbor v of u (via row_offsets/col_indices):
+              if dist[v] == -1:
+                  atomically set dist[v] = level + 1
+                    (only if the update wins the race — do not double-add v)
+                  add v to local_next_frontier
+          # each thread accumulates its own discoveries privately, then
+          # merges them into the shared next_frontier once, at the end of
+          # its share of the parallel loop, rather than contending on a
+          # single shared frontier for every discovered vertex
+          append local_next_frontier to next_frontier (synchronized append,
+            e.g. under a critical section or lock — this happens once per
+            thread per level, not once per vertex)
+      frontier = next_frontier
+      level = level + 1
+
+Function signature:
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist);
+
+Return only the C++ function. Do not include a driver/main function or explanation.
