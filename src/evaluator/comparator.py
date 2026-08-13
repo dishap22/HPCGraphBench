@@ -57,7 +57,20 @@ def compare_output(
             details=f"Expected output file not found: {expected_file}",
         )
 
-    expected_text = expected_file.read_text(encoding="utf-8").strip()
+    try:
+        raw_bytes = expected_file.read_bytes()
+        if raw_bytes.startswith(b"\xff\xfe") or raw_bytes.startswith(b"\xfe\xff"):
+            expected_text = raw_bytes.decode("utf-16", errors="replace").strip()
+        else:
+            try:
+                expected_text = raw_bytes.decode("utf-8").strip()
+            except UnicodeDecodeError:
+                expected_text = raw_bytes.decode("latin1", errors="replace").strip()
+    except Exception as e:
+        return EvalResult(
+            correct=False,
+            details=f"Failed to read expected file {expected_file}: {e}",
+        )
     actual_text = actual_stdout.strip()
 
     if not actual_text:
