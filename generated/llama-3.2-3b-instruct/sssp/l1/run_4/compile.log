@@ -1,9 +1,0 @@
-Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/sssp/l1/run_4/binary generated/llama-3.2-3b-instruct/sssp/l1/run_4/assembled.cpp
-Return code: 0
-Compile time: 0.613s
-
---- STDOUT ---
-
-
---- STDERR ---
-

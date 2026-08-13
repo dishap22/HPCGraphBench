@@ -1,6 +1,6 @@
-The problem is to count the number of triangles in a graph represented in CSR format. A triangle is a set of three vertices that are connected by an edge. The graph is represented in CSR format, where row_offsets[] contains the starting index of each row in the adjacency list, and col_indices[] contains the indices of the vertices in each row. The function should return the total number of triangles in the graph.
+The task is to count the number of triangles in an undirected graph represented in CSR format. The graph is represented as an array of row offsets, a second array of column indices, and a third array of row offsets for the neighbour list of each vertex. The function should return the total number of triangles in the graph.
 
-Here is the C++ code that solves the problem using OpenMP:
+Here is the C++ code that implements the task using OpenMP:
 
 ```cpp
 #include <iostream>
@@ -12,39 +12,35 @@ using namespace std;
 
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
     long long count = 0;
-
     #pragma omp parallel for reduction(+:count)
     for (int i = 0; i < n; i++) {
         int start = row_offsets[i];
         int end = row_offsets[i + 1];
-
         for (int j = start; j < end; j++) {
-            int vertex1 = col_indices[j];
-            for (int k = j + 1; k < end; k++) {
-                int vertex2 = col_indices[k];
-                for (int l = k + 1; l < end; l++) {
-                    int vertex3 = col_indices[l];
-                    if (vertex1 < vertex2 && vertex2 < vertex3) {
-                        count++;
+            int v = col_indices[j];
+            for (int k = start; k < end; k++) {
+                if (k != j && col_indices[k] > v) {
+                    int u = col_indices[k];
+                    for (int l = start; l < end; l++) {
+                        if (l != j && l != k && col_indices[l] > u) {
+                            count++;
+                        }
                     }
                 }
             }
         }
     }
-
     return count;
 }
 
 int main() {
     int n = 5;
-    int row_offsets[] = {0, 3, 6, 9, 12};
-    int col_indices[] = {0, 1, 2, 0, 1, 2, 0, 1, 2, 3, 4, 5};
-
-    long long count = count_triangles(n, row_offsets, col_indices);
-    cout << "Total number of triangles: " << count << endl;
-
+    int row_offsets[] = {0, 2, 3, 5, 6};
+    int col_indices[] = {0, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4};
+    long long result = count_triangles(n, row_offsets, col_indices);
+    cout << "Number of triangles: " << result << endl;
     return 0;
 }
 ```
 
-In this code, we use OpenMP to parallelize the outer loop that iterates over the rows of the graph. The `reduction(+:count)` clause is used to ensure that the `count` variable is correctly updated by each thread. The inner loops iterate over the edges of each row, and for each edge, we check if the vertices are in ascending order. If they are, we increment the `count` variable. The main function initializes the graph and calls the `count_triangles` function, and then prints the total number of triangles.
+In this code, we use OpenMP to parallelize the outer loop, which iterates over each vertex. For each vertex, we iterate over its neighbour list, and for each neighbour, we check if it is a triangle. We use a reduction operation to accumulate the count of triangles. The `count_triangles` function takes the number of vertices `n`, the row offsets, and the column indices as input and returns the total number of triangles in the graph. The `main` function demonstrates how to use the `count_triangles` function with a sample input.

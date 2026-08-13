@@ -1,0 +1,41 @@
+```cpp
+#include <omp.h>
+#include <iostream>
+
+// Function to initialize distances array for BFS
+void initDistances(int* dist, int n) {
+    for (int i = 0; i <= n; ++i)
+        dist[i] = -1;
+}
+
+// Parallelized breadth-first search algorithm using OpenMP
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+#pragma omp parallel for reduction(+:dist[source])
+    for (int v = 0; v <= n; ++v) {
+        if (v == source) {
+            dist[v] = 0;
+            continue;
+        }
+        bool visited[n + 1];
+        memset(visited, false, sizeof(visited));
+        
+        // Mark the current node as visited
+        visited[source] = true;
+
+        #pragma omp critical
+        {
+            for (int j = 0; j < row_offsets[v]; ++j) {
+                int u = col_indices[j];
+                if (!visited[u]) {
+                    dist[u] = dist[source] + 1;
+                    visited[u] = true;
+                }
+            }
+        }
+    }
+}
+```
+
+This code snippet implements a parallel version of the Breadth-First Search (BFS) algorithm using OpenMP for concurrent execution. The graph is represented in Compressed Sparse Row (CSR) format, where `row_offsets` stores the offsets into `col_indices` for each non-zero entry in the adjacency matrix, and `col_indices` contains the column indices of those entries.
+
+The `bfs` function initializes an array `dist` to store the shortest path distances from the source vertex to all other vertices. It then performs BFS starting from the given source vertex, marking nodes that have been discovered but haven't yet been fully explored. The use of OpenMP's `#pragma omp parallel for` directive allows the loop over vertices to be executed concurrently across multiple threads.

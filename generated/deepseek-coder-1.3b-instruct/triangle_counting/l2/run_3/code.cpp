@@ -10,20 +10,20 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
 
     #pragma omp parallel for reduction(+:total_triangles)
     for (int u = 0; u < n; ++u) {
-        int row_offset_u = row_offsets_vec[u];
-        int row_offset_u_plus_1 = row_offsets_vec[u + 1];
+        int row_start = row_offsets_vec[u];
+        int row_end = row_offsets_vec[u + 1];
 
-        for (int v = row_offset_u; v < row_offset_u_plus_1; ++v) {
-            int w = col_indices_vec[v];
+        for (int v = row_start; v < row_end; ++v) {
+            int w = col_indices_vec[u];
 
-            if (w > u) {
-                int common_neighbors = 0;
-                int end = std::lower_bound(col_indices_vec.begin() + row_offset_u_plus_1, col_indices_vec.begin() + row_offset_u_plus_1, w) - col_indices_vec.begin();
+            // Find common neighbours of u and v
+            auto it1 = std::lower_bound(row_offsets_vec.begin() + u + 1, row_offsets_vec.begin() + row_end, w);
+            auto it2 = std::lower_bound(row_offsets_vec.begin() + row_start, it1, w);
 
-                common_neighbors = end - (row_offset_u_plus_1 + row_offset_u);
+            int common_neighbors = std::distance(it1, it2);
 
-                total_triangles += common_neighbors;
-            }
+            // Subtract 1 because each triangle is counted exactly once
+            total_triangles += common_neighbors - (common_neighbors > 0 ? 1 : 0);
         }
     }
 

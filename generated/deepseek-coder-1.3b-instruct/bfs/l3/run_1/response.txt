@@ -3,40 +3,31 @@ Here is the C++ implementation of the parallel frontier-based BFS algorithm usin
 ```cpp
 #include <omp.h>
 #include <vector>
-#include <queue>
 #include <algorithm>
 
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    std::vector<int> frontier;
-    frontier.push_back(source);
+    std::vector<int> frontier(1, source);
+    std::vector<int> next_frontier;
     dist[source] = 0;
     int level = 0;
 
-    #pragma omp parallel for schedule(dynamic)
-    for (int i = 0; i < frontier.size(); ++i) {
-        int u = frontier[i];
-        for (int j = row_offsets[u]; j < row_offsets[u + 1]; ++j) {
-            int v = col_indices[j];
-            if (dist[v] == -1) {
-                #pragma omp atomic
-                dist[v] = level + 1;
-                frontier.push_back(v);
+    while (!frontier.empty()) {
+        next_frontier.clear();
+        #pragma omp parallel for private(next_frontier) shared(frontier)
+        for (int u : frontier) {
+            for (int i = row_offsets[u]; i < row_offsets[u + 1]; ++i) {
+                int v = col_indices[i];
+                if (dist[v] == -1) {
+                    #pragma omp atomic
+                        dist[v] = level + 1;
+                    next_frontier.push_back(v);
+                }
             }
         }
+        std::swap(frontier, next_frontier);
+        ++level;
     }
 }
 ```
 
-This code uses OpenMP to parallelize the BFS algorithm. The `#pragma omp parallel for` directive is used to parallelize the loop over the frontier. The `schedule(dynamic)` option means that the threads will be scheduled dynamically at runtime.
-
-The `#pragma omp atomic` directive is used to ensure that the atomic operation is performed atomically. This is necessary because the BFS algorithm updates the distance array in a way that is not possible to perform atomically.
-
-The `frontier.push_back(v)` line is used to add a new vertex to the frontier. This is done atomically to ensure that the operation is performed in a thread-safe way.
-
-The `#pragma omp barrier` directive is used to synchronize all threads before they continue to the next level. This is necessary because the BFS algorithm updates the distance array in a way that is not possible to perform atomically.
-
-The `frontier.size()` line is used to get the size of the frontier. This is done atomically to ensure that the operation is performed in a thread-safe way.
-
-The `level = level + 1` line is used to increment the level. This is done atomically to ensure that the operation is performed in a thread-safe way.
-
-The `dist` array is passed as a pointer to the function, so it is modified in-place.
+This code uses OpenMP to parallelize the BFS algorithm. The `#pragma omp parallel for` directive is used to parallelize the loop over the frontier. The `private(next_frontier)` clause ensures that the local variable `next_frontier` is private to each thread. The `shared(frontier)` clause ensures that the shared variable `frontier` is shared among all threads. The `#pragma omp atomic` directive is used to ensure atomicity of the distance update. The `next_frontier.push_back(v)` statement is used to add the discovered vertices to the next frontier. The `std::swap(frontier, next_frontier)` statement is used to update the frontier and the level.

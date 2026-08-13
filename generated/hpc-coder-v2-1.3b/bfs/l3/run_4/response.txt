@@ -1,4 +1,4 @@
-Here is the C++ code for the BFS algorithm in parallel OpenMP:
+Here's the C++ code for the BFS algorithm using OpenMP:
 
 ```cpp
 #include <iostream>
@@ -6,29 +6,48 @@ Here is the C++ code for the BFS algorithm in parallel OpenMP:
 #include <queue>
 #include <omp.h>
 
-void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    std::queue<int> queue;
-    queue.push(source);
-    dist[source] = 0;
+using namespace std;
 
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
     #pragma omp parallel
     {
         #pragma omp single
         {
-            while (!queue.empty()) {
-                int u = queue.front();
-                queue.pop();
+            queue<int> frontier;
+            frontier.push(source);
+            dist[source] = 0;
+            while (!frontier.empty()) {
+                int u = frontier.front();
+                frontier.pop();
                 #pragma omp for
-                for (int v = row_offsets[u]; v < row_offsets[u + 1]; v++) {
-                    if (dist[col_indices[v]] == -1) {
-                        dist[col_indices[v]] = dist[u] + 1;
-                        queue.push(col_indices[v]);
+                for (int i = row_offsets[u]; i < row_offsets[u + 1]; i++) {
+                    int v = col_indices[i];
+                    if (dist[v] == -1) {
+                        #pragma omp atomic
+                        dist[v] = dist[u] + 1;
+                        frontier.push(v);
                     }
                 }
             }
         }
     }
 }
+
+int main() {
+    int n = 5;
+    int row_offsets[] = {0, 2, 3, 5, 6, 8};
+    int col_indices[] = {0, 1, 2, 0, 1, 3, 1, 2, 3, 4};
+    int source = 0;
+    int dist[n];
+    for (int i = 0; i < n; i++) {
+        dist[i] = -1;
+    }
+    bfs(n, row_offsets, col_indices, source, dist);
+    for (int i = 0; i < n; i++) {
+        cout << "Dist[" << i << "] = " << dist[i] << endl;
+    }
+    return 0;
+}
 ```
 
-This code uses OpenMP to parallelize the BFS algorithm. The `#pragma omp parallel` directive creates a team of threads, and the `#pragma omp single` directive ensures that only one thread executes the loop that initializes the queue and dist array. The `#pragma omp for` directive is used to parallelize the loop that performs the BFS. The `queue.push(col_indices[v]);` statement is used to enqueue the neighbor of the current vertex `u`. The `dist[col_indices[v]] = dist[u] + 1;` statement is used to update the distance of the neighbor `v`. The `while (!queue.empty())` loop continues until the queue is empty, indicating that all vertices have been visited.
+This code uses OpenMP to parallelize the BFS algorithm. The `#pragma omp parallel` directive creates a team of threads, and the `#pragma omp single` directive ensures that only one thread executes the code within the block. The `#pragma omp for` directive parallelizes the loop that iterates over the neighbors of a vertex. The `#pragma omp atomic` directive ensures that the update of the distance is atomic, i.e., it is not possible for two threads to update the same distance simultaneously. The `frontier` queue is used to keep track of the vertices that need to be visited.

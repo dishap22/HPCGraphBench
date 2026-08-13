@@ -1,41 +1,47 @@
-Here is the C++ implementation of BFS using OpenMP:
-
-```cpp
+Here's a C++ implementation of BFS using OpenMP:
+<jupyter_code>
 #include <iostream>
 #include <vector>
 #include <queue>
 #include <omp.h>
 
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    std::vector<int> visited(n, -1);
+    std::vector<bool> visited(n, false);
     std::queue<int> q;
     q.push(source);
-    visited[source] = 0;
+    visited[source] = true;
+    dist[source] = 0;
 
-    #pragma omp parallel
-    {
-        #pragma omp single
-        {
-            while (!q.empty()) {
-                int current = q.front();
-                q.pop();
+    while (!q.empty()) {
+        int current = q.front();
+        q.pop();
 
-                #pragma omp for
-                for (int i = row_offsets[current]; i < row_offsets[current + 1]; i++) {
-                    int neighbour = col_indices[i];
-                    if (visited[neighbour] == -1) {
-                        q.push(neighbour);
-                        visited[neighbour] = visited[current] + 1;
-                    }
-                }
+        #pragma omp parallel for
+        for (int i = row_offsets[current]; i < row_offsets[current + 1]; i++) {
+            int neighbour = col_indices[i];
+            if (!visited[neighbour]) {
+                q.push(neighbour);
+                visited[neighbour] = true;
+                dist[neighbour] = dist[current] + 1;
             }
         }
     }
+}
+
+int main() {
+    int n = 5;
+    int row_offsets[] = {0, 2, 3, 5, 6};
+    int col_indices[] = {0, 1, 2, 1, 3, 4, 2, 3, 1};
+    int source = 0;
+    int dist[n];
+
+    bfs(n, row_offsets, col_indices, source, dist);
 
     for (int i = 0; i < n; i++) {
-        dist[i] = visited[i];
+        std::cout << "Distance from source to vertex " << i << ": " << dist[i] << std::endl;
     }
-}
-```
 
-This function uses OpenMP to parallelize the BFS algorithm. The `#pragma omp parallel` directive creates a team of threads, and the `#pragma omp single` directive ensures that only one thread executes the loop that pushes the current vertex into the queue. The `#pragma omp for` directive parallelizes the loop that iterates over the neighbours of the current vertex. The `visited` array is used to keep track of the distance from the source to each vertex. The `dist` array is updated with the BFS distances.
+    return 0;
+}
+<jupyter_output>
+<empty_output>

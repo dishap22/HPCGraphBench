@@ -4,25 +4,22 @@
 #include <omp.h>
 
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    std::queue<int> q;
     std::vector<bool> visited(n, false);
-    std::vector<int> parent(n, -1);
-
+    std::queue<int> q;
     q.push(source);
     visited[source] = true;
     dist[source] = 0;
 
-    while (!q.empty()) {
-        int u = q.front();
-        q.pop();
-
-        for (int i = row_offsets[u]; i < row_offsets[u + 1]; i++) {
-            int v = col_indices[i];
-            if (!visited[v]) {
-                q.push(v);
-                visited[v] = true;
-                dist[v] = dist[u] + 1;
-                parent[v] = u;
+    #pragma omp parallel for
+    for (int i = 0; i < n; i++) {
+        if (visited[i]) {
+            for (int j = row_offsets[i]; j < row_offsets[i + 1]; j++) {
+                int neighbor = col_indices[j];
+                if (!visited[neighbor]) {
+                    q.push(neighbor);
+                    visited[neighbor] = true;
+                    dist[neighbor] = dist[i] + 1;
+                }
             }
         }
     }

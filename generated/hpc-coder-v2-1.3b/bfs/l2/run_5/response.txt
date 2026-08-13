@@ -6,13 +6,9 @@ Here is the C++ implementation of BFS using OpenMP:
 #include <queue>
 #include <omp.h>
 
-using namespace std;
-
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    queue<int> q;
-    vector<bool> visited(n, false);
-    vector<int> parent(n, -1);
-
+    std::vector<bool> visited(n, false);
+    std::queue<int> q;
     q.push(source);
     visited[source] = true;
     dist[source] = 0;
@@ -28,7 +24,6 @@ void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
                 q.push(neighbour);
                 visited[neighbour] = true;
                 dist[neighbour] = dist[current] + 1;
-                parent[neighbour] = current;
             }
         }
     }
@@ -36,25 +31,19 @@ void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
 
 int main() {
     int n = 5;
-    int row_offsets[] = {0, 2, 3, 5, 7, 8};
-    int col_indices[] = {0, 1, 2, 3, 4, 1, 2, 3, 4, 0, 1, 2, 3, 4};
+    int row_offsets[] = {0, 2, 3, 5, 6, 8};
+    int col_indices[] = {0, 1, 2, 3, 4, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4};
     int source = 0;
     int dist[n];
 
     bfs(n, row_offsets, col_indices, source, dist);
 
     for (int i = 0; i < n; i++) {
-        cout << "Distance from " << source << " to " << i << ": " << dist[i] << endl;
+        std::cout << "Distance from " << source << " to " << i << ": " << dist[i] << std::endl;
     }
 
     return 0;
 }
 ```
 
-In this implementation, we use OpenMP to parallelize the BFS algorithm by using a parallel for loop to explore the neighbours of each vertex. The `#pragma omp parallel for` directive tells the compiler to create a team of threads and distribute the iterations of the loop among them. Each thread will execute a portion of the loop, and the results will be combined at the end.
-
-The `bfs` function takes the number of vertices `n`, the row offsets array, the column indices array, the source vertex, and the distance array as input. It initializes a queue `q` to store the vertices to be processed, a visited array to keep track of which vertices have been visited, and a parent array to keep track of the parent of each vertex.
-
-The function then enters a loop where it repeatedly processes the vertices in the queue. For each vertex, it iterates over its neighbours and adds them to the queue if they have not been visited. It also updates the distance and parent arrays accordingly.
-
-The `main` function initializes the input data and calls the `bfs` function to perform the BFS. It then prints the distances from the source vertex to each other vertex.
+In this implementation, we use OpenMP to parallelize the BFS algorithm by dividing the work among multiple threads. The `#pragma omp parallel for` directive is used to parallelize the loop that iterates over the neighbours of the current vertex. The `visited` array is used to keep track of which vertices have been visited, and the `dist` array is used to store the BFS distances from the source vertex. The `bfs` function takes the number of vertices, the row offsets, the column indices, the source vertex, and the `dist` array as input. The `main` function initializes the `dist` array with -1, and then calls the `bfs` function with the given input. Finally, the `main` function prints the BFS distances from the source vertex to all other vertices.

@@ -1,4 +1,4 @@
-Here is a parallel implementation of Breadth-First Search (BFS) using OpenMP in C++. This function assumes that the graph is represented in CSR format with arrays `row_offsets[]` and `col_indices[]`.
+Here is a parallel implementation of BFS using OpenMP in C++. This implementation assumes that the graph is represented in CSR format.
 
 ```cpp
 #include <vector>
@@ -6,26 +6,34 @@ Here is a parallel implementation of Breadth-First Search (BFS) using OpenMP in 
 #include <omp.h>
 
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    std::vector<int> queue;
-    queue.push_back(source);
-    dist[source] = 0;
+    std::vector<int> distVector(n, -1);
+    distVector[source] = 0;
 
-    while (!queue.empty()) {
-        int current = queue.front();
-        queue.erase(queue.begin());
+    std::queue<int> q;
+    q.push(source);
 
-        #pragma omp parallel for schedule(dynamic)
-        for (int i = row_offsets[current]; i < row_offsets[current + 1]; ++i) {
-            int neighbor = col_indices[i];
-            if (dist[neighbor] == -1) {
-                queue.push_back(neighbor);
-                dist[neighbor] = dist[current] + 1;
+    #pragma omp parallel for schedule(dynamic)
+    for(int i = 0; i < n; i++) {
+        int current = q.front();
+        q.pop();
+
+        for(int j = row_offsets[current]; j < row_offsets[current + 1]; j++) {
+            int neighbor = col_indices[j];
+            if(distVector[neighbor] == -1) {
+                distVector[neighbor] = distVector[current] + 1;
+                q.push(neighbor);
             }
         }
+    }
+
+    for(int i = 0; i < n; i++) {
+        dist[i] = distVector[i];
     }
 }
 ```
 
-In this code, we use a queue to perform BFS. The `#pragma omp parallel for` directive is used to parallelize the loop over the neighbors of the current node. The `schedule(dynamic)` directive is used to ensure that the threads are scheduled dynamically, which means that they are not pre-emptively scheduled and can be scheduled as needed.
+This code uses OpenMP to parallelize the BFS process. The `#pragma omp parallel for` directive is used to parallelize the loop over the vertices. The `schedule(dynamic)` clause tells OpenMP to schedule the iterations dynamically, which means it will run each iteration in a separate thread.
 
-Please note that this code assumes that the graph is connected and that the source node is reachable from the source node. If the graph is not connected or the source node is not reachable, the BFS may not terminate.
+The `distVector` is used to store the BFS distances from the source to each vertex. The `dist` parameter is used to pass the distances back to the caller.
+
+Please note that this code assumes that the graph is connected and that the source vertex is reachable from the source. If the graph is not connected or the source vertex is not reachable, the code may not work correctly.

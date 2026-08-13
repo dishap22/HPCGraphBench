@@ -1,6 +1,4 @@
-The pseudocode given is a sequential algorithm that counts the number of triangles in a graph. It iterates through each pair of vertices and checks if there are any common neighbors. If so, it increments the count.
-
-Here is the C++ code that implements this algorithm using OpenMP:
+Here is the C++ function that implements the parallel triangle counting algorithm using OpenMP:
 
 ```cpp
 #include <iostream>
@@ -12,27 +10,32 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
     long long count = 0;
     #pragma omp parallel for reduction(+:count)
     for (int u = 0; u < n; u++) {
-        for (int v = row_offsets[u]; v < row_offsets[u + 1]; v++) {
-            int i = col_indices[v];
-            int j = col_indices[v + 1];
-            while (i < j) {
-                if (col_indices[i] > u && col_indices[i] < v) {
+        int* neighbours = col_indices + row_offsets[u];
+        int size = row_offsets[u + 1] - row_offsets[u];
+        for (int v = u + 1; v < n; v++) {
+            int* neighbours_v = col_indices + row_offsets[v];
+            int size_v = row_offsets[v + 1] - row_offsets[v];
+            int i = 0, j = 0;
+            while (i < size && j < size_v) {
+                int a = neighbours[i];
+                int b = neighbours_v[j];
+                if (a == b) {
+                    #pragma omp atomic
                     count++;
+                    i++;
+                    j++;
+                } else if (a < b) {
+                    i++;
+                } else {
+                    j++;
                 }
-                i++;
             }
         }
     }
     return count;
 }
-
-int main() {
-    int n = 5;
-    int row_offsets[] = {0, 2, 3, 5, 7};
-    int col_indices[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
-    std::cout << count_triangles(n, row_offsets, col_indices) << std::endl;
-    return 0;
-}
 ```
 
-In this code, the `count_triangles` function uses OpenMP to parallelize the outer loop, which iterates through each pair of vertices. The `reduction(+:count)` clause is used to ensure that the `count` variable is correctly updated across all threads. The inner loop iterates through the neighbors of each vertex, and the `while` loop checks if there are any common neighbors. If so, it increments the `count` variable. The `main` function demonstrates how to use the `count_triangles` function with a sample graph.
+This function uses OpenMP to parallelize the outer loop over `u`. The `reduction(+:count)` clause is used to ensure that the `count` variable is correctly updated by all threads. The inner loop over `v` is also parallelized using the same principle. The `atomic` directive is used to ensure that the increment of `count` is thread-safe.
+
+Note that this implementation assumes that the `row_offsets` array is sorted in ascending order. If this is not the case, the implementation would need to be modified accordingly.

@@ -13,8 +13,10 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
     dist[source] = 0;
 
     // Perform n-1 iterations of Bellman-Ford
+    #pragma omp parallel for schedule(dynamic)
     for (int k = 0; k < n - 1; ++k) {
-#pragma omp parallel for reduction(min:dist[])
+        bool changed = false;
+        #pragma omp parallel for schedule(static)
         for (int i = 0; i < m; ++i) {
             int u = src[i];
             int v = dst[i];
@@ -22,33 +24,26 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
 
             if (dist[u] + w < dist[v]) {
                 dist[v] = dist[u] + w;
+                changed = true;
             }
         }
+        // If no changes were made in this iteration, the graph is acyclic and we can stop early
+        if (!changed) break;
     }
 
     // Check for negative cycles
-    bool hasNegativeCycle = false;
-#pragma omp parallel for reduction(max:hasNegativeCycle)
+    #pragma omp parallel for schedule(static)
     for (int i = 0; i < m; ++i) {
         int u = src[i];
         int v = dst[i];
         double w = weight[i];
 
         if (dist[u] + w < dist[v]) {
-            hasNegativeCycle = true;
-            break;
-        }
-    }
-
-    if (hasNegativeCycle) {
-        std::cout << "Graph contains a negative cycle." << std::endl;
-    } else {
-        std::cout << "Shortest paths:" << std::endl;
-        for (int i = 0; i < n; ++i) {
-            std::cout << "Vertex " << i << ": " << dist[i] << std::endl;
+            std::cerr << "Graph contains a negative cycle." << std::endl;
+            return;
         }
     }
 }
 ```
 
-This code snippet implements a parallel version of the Bellman-Ford algorithm using OpenMP for concurrent edge relaxation. It initializes distances to infinity except for the source vertex and then iterates through the graph multiple times, updating distances in parallel. After the final iteration, it checks for negative cycles to ensure the solution is valid. If a negative cycle is detected, it prints a message indicating that the graph contains a negative cycle. Otherwise, it prints the shortest distances from the source vertex to all other vertices.
+This solution implements the parallel single-source shortest paths algorithm using OpenMP. It initializes the distances to infinity except for the source vertex and then iterates through the graph multiple times, relaxing each edge. The use of `#pragma omp parallel for` ensures that the relaxation process is performed in parallel across multiple threads. The algorithm stops when no further changes are made in a single iteration, indicating that the graph is acyclic. If any negative cycles are detected during the iteration, it prints an error message.

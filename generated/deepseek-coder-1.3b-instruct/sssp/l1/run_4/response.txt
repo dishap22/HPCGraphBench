@@ -1,6 +1,7 @@
 Here is a parallel implementation of the Bellman-Ford single-source shortest paths algorithm in C++ using OpenMP.
 
 ```cpp
+#include <iostream>
 #include <vector>
 #include <limits>
 #include <omp.h>
@@ -32,14 +33,13 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
         int v = dst[i];
         double w = weight[i];
         if (dist[u] != INFINITY && dist[u] + w < dist[v]) {
-            throw std::runtime_error("Graph contains a negative-weight cycle");
+            std::cout << "Graph contains negative-weight cycle" << std::endl;
+            exit(0);
         }
     }
 }
 ```
 
-This code first initializes the distance from the source to all other vertices to infinity. Then it performs the Bellman-Ford algorithm, which iteratively relaxes all edges. If it detects a negative-weight cycle, it throws an exception.
+This code first initializes the distance from the source to all other vertices to infinity. Then it performs the Bellman-Ford algorithm, which relaxes all edges in the graph once. If it detects a negative-weight cycle, it prints an error message and terminates the program.
 
-Please note that the `#pragma omp parallel for schedule(static)` directives are used to parallelize the loop over the edges and to ensure that each thread operates on a single edge at a time. The `schedule(static)` directive means that the iterations of the loop are executed in a static schedule, which means that the iterations are executed one by one, one thread at a time.
-
-Also, please note that the code assumes that the graph is represented as an edge list, where the source vertex, destination vertex, and weight of each edge are stored in separate arrays. The number of edges is given by the `m` parameter.
+Please note that the `#pragma omp parallel for schedule(static)` directives are used to parallelize the loop over the edges, and to ensure that each iteration of the loop is executed in a single thread. The `schedule(static)` directive means that the iterations of the loop will be executed in a static schedule, which means that they will be executed one by one, in the order they appear in the code.

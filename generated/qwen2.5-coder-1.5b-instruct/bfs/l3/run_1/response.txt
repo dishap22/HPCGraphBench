@@ -1,35 +1,34 @@
 ```cpp
-#include <iostream>
-#include <vector>
-#include <queue>
 #include <omp.h>
+#include <vector>
 
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    std::vector<int> visited(n, false);
-    std::queue<int> q;
-    
-    // Initialize distances and mark source node as visited
+    std::vector<int> frontier(n);
+    std::vector<int> next_frontier(n);
+    int level = 0;
+
+    // Initialize distances and frontier
+    for (int i = 0; i <= n; ++i) {
+        dist[i] = -1;
+    }
+    frontier[0] = source;
     dist[source] = 0;
-    visited[source] = true;
-    q.push(source);
-    
-    while (!q.empty()) {
-        int u = q.front();
-        q.pop();
-        
-        // Process neighbors of u
-        for (int i = row_offsets[u]; i < row_offsets[u + 1]; ++i) {
-            int v = col_indices[i];
-            
-            // If v has not been visited, update its distance and enqueue it
-            if (!visited[v]) {
-                dist[v] = dist[u] + 1;
-                visited[v] = true;
-                q.push(v);
+
+    while (!frontier.empty()) {
+        next_frontier.clear();
+        #pragma omp parallel for reduction(+:next_frontier)
+        for (int u : frontier) {
+            for (int v = row_offsets[u]; v < row_offsets[u + 1]; ++v) {
+                if (dist[col_indices[v]] == -1) {
+                    dist[col_indices[v]] = level + 1;
+                    next_frontier.push_back(col_indices[v]);
+                }
             }
         }
+        frontier = next_frontier;
+        level++;
     }
 }
 ```
 
-This code implements the BFS algorithm using OpenMP for parallel processing. The `bfs` function takes the graph's size `n`, row offsets array `row_offsets`, column indices array `col_indices`, the source vertex `source`, and an integer array `dist` to store the BFS distances. It initializes the distances and marks the source node as visited. Then, it uses a queue to process vertices level by level, updating their distances and marking them as visited when they are processed. This approach leverages parallelism to efficiently explore the graph.
+This implementation uses OpenMP to parallelize the BFS traversal. The `#pragma omp parallel for` directive allows multiple threads to execute the inner loop concurrently. The `reduction(+:next_frontier)` clause ensures that the `next_frontier` vector is updated atomically across all threads, preventing race conditions. The `append` operation is performed synchronously within each thread's private copy of the `next_frontier`, ensuring that the final merged result is correctly distributed across all threads.

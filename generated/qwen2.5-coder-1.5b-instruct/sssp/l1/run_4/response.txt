@@ -3,7 +3,7 @@
 #include <vector>
 #include <omp.h>
 
-#define INFINITY 1e9
+const double INFINITY = 1e9;
 
 void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
     // Initialize distances to infinity except the source vertex
@@ -15,7 +15,7 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
         }
     }
 
-    // Use OpenMP to perform the Bellman-Ford algorithm in parallel
+    // Use OpenMP to parallelize the Bellman-Ford algorithm
 #pragma omp parallel for reduction(min:dist[])
     for (int k = 0; k < n - 1; ++k) {
         for (int i = 0; i < m; ++i) {
@@ -30,17 +30,18 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
     }
 
     // Check for negative cycles
+    #pragma omp parallel for reduction(max:dist[])
     for (int i = 0; i < m; ++i) {
         int u = src[i];
         int v = dst[i];
         double w = weight[i];
 
         if (dist[u] + w < dist[v]) {
-            std::cout << "Graph contains a negative cycle." << std::endl;
+            std::cerr << "Negative cycle detected!" << std::endl;
             return;
         }
     }
 }
 ```
 
-This code snippet defines a parallel implementation of the Bellman-Ford single-source shortest paths algorithm in C++. It uses OpenMP to distribute the workload across multiple threads, which can significantly speed up the computation on multi-core processors. The `ssp` function initializes the distances to infinity except for the source vertex and then iteratively relaxes the edges to find the shortest paths. After the main loop, it checks for any negative cycles in the graph to ensure that the algorithm terminates correctly.
+This code snippet defines a parallel implementation of the Bellman-Ford single-source shortest paths algorithm in C++. It uses OpenMP to distribute the workload across multiple threads, which can significantly speed up the computation for large graphs. The `sssp` function takes the number of vertices `n`, the number of edges `m`, and pointers to the source and destination vertices, as well as their corresponding weights, along with the source vertex index and an array to store the shortest distances. The function initializes distances to infinity except for the source vertex, then iterates through all edges to update the distances based on the shortest path algorithm. After processing all edges, it checks for any negative cycles, which would indicate that the graph contains a negative-weighted cycle, and prints an error message if found.

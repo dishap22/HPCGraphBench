@@ -3,13 +3,9 @@
 #include <queue>
 #include <omp.h>
 
-using namespace std;
-
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    queue<int> q;
-    vector<bool> visited(n, false);
-    vector<int> parent(n, -1);
-
+    std::vector<bool> visited(n, false);
+    std::queue<int> q;
     q.push(source);
     visited[source] = true;
     dist[source] = 0;
@@ -25,7 +21,6 @@ void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
                 q.push(neighbour);
                 visited[neighbour] = true;
                 dist[neighbour] = dist[current] + 1;
-                parent[neighbour] = current;
             }
         }
     }

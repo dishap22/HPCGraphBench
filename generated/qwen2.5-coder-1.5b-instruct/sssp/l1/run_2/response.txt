@@ -6,7 +6,7 @@
 #define INFINITY 1e9
 
 void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
-    // Initialize distances to infinity except the source vertex
+    // Initialize distances to infinity except for the source vertex
     for (int i = 0; i < n; ++i) {
         if (i == source) {
             dist[i] = 0;
@@ -15,7 +15,7 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
         }
     }
 
-    // Use OpenMP to parallelize the Bellman-Ford algorithm
+    // Use OpenMP to perform the Bellman-Ford algorithm in parallel
 #pragma omp parallel for reduction(min:dist[])
     for (int k = 0; k < n - 1; ++k) {
         for (int i = 0; i < m; ++i) {
@@ -30,17 +30,18 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
     }
 
     // Check for negative cycles
+    #pragma omp parallel for reduction(max:dist[])
     for (int i = 0; i < m; ++i) {
         int u = src[i];
         int v = dst[i];
         double w = weight[i];
 
         if (dist[u] + w < dist[v]) {
-            std::cerr << "Graph contains a negative cycle." << std::endl;
+            std::cout << "Negative cycle detected!" << std::endl;
             return;
         }
     }
 }
 ```
 
-This code snippet defines a parallel version of the Bellman-Ford algorithm using OpenMP. It initializes the distances to infinity except for the source vertex and then iterates through all edges multiple times, updating the distances based on the shortest path found so far. After the main loop, it checks for any negative cycles that might have been introduced during the iterations. If a negative cycle is detected, it prints an error message and returns. Otherwise, it updates the `dist` array with the shortest distances from the source to each vertex.
+This solution uses OpenMP to parallelize the Bellman-Ford algorithm. The outer loop runs `n-1` times, and the inner loop processes each edge once. The `reduction` clause ensures that all threads update the `dist` array correctly. After the main loop, an additional check is performed to detect any negative cycles in the graph. If a negative cycle is found, it prints a message and returns early. Otherwise, it sets the final distances in the `dist` array.

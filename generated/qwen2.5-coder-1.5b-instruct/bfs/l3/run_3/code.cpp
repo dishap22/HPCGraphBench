@@ -1,33 +1,30 @@
-#include <iostream>
-#include <vector>
-#include <queue>
 #include <omp.h>
+#include <vector>
 
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    std::vector<int> visited(n, 0); // Track visited vertices
-    std::queue<int> q; // Queue for BFS
+    std::vector<int> frontier(n);
+    std::vector<int> next_frontier(n);
+    int level = 0;
 
-    // Initialize distances and enqueue source
+    // Initialize distances and frontier
     for (int i = 0; i <= n; ++i) {
         dist[i] = -1;
     }
+    frontier[0] = source;
     dist[source] = 0;
-    q.push(source);
 
-    while (!q.empty()) {
-        int u = q.front();
-        q.pop();
-
-        // Mark u as visited
-        visited[u] = 1;
-
-        // Process neighbors
-        for (int i = row_offsets[u]; i < row_offsets[u + 1]; ++i) {
-            int v = col_indices[i];
-            if (visited[v] == 0 && dist[v] == -1) {
-                dist[v] = dist[u] + 1;
-                q.push(v);
+    while (!frontier.empty()) {
+        next_frontier.clear();
+        #pragma omp parallel for schedule(static)
+        for (int u : frontier) {
+            for (int v = row_offsets[u]; v < row_offsets[u + 1]; ++v) {
+                if (dist[col_indices[v]] == -1) {
+                    dist[col_indices[v]] = level + 1;
+                    next_frontier.push_back(col_indices[v]);
+                }
             }
         }
+        frontier = next_frontier;
+        level++;
     }
 }

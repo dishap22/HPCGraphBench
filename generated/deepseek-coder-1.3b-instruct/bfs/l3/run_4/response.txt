@@ -3,39 +3,40 @@ Here is the C++ implementation of the parallel frontier-based BFS algorithm usin
 ```cpp
 #include <omp.h>
 #include <vector>
-#include <queue>
+#include <algorithm>
 
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    std::vector<int> frontier;
-    frontier.push_back(source);
+    std::vector<int> frontier(1, source);
+    std::vector<int> next_frontier;
+    std::vector<bool> discovered(n, false);
     dist[source] = 0;
+    discovered[source] = true;
     int level = 0;
 
-    while (!frontier.empty()) {
-        std::vector<int> next_frontier;
-        omp_lock_t lock;
-        omp_init_lock(&lock);
-
-        #pragma omp parallel for private(next_frontier) shared(lock)
-        for (int u : frontier) {
-            for (int i = row_offsets[u]; i < row_offsets[u + 1]; i++) {
-                int v = col_indices[i];
-                if (dist[v] == -1) {
-                    omp_set_lock(&lock);
-                    if (dist[v] == -1) {
-                        dist[v] = level + 1;
-                        next_frontier.push_back(v);
+    #pragma omp parallel
+    {
+        #pragma omp single
+        {
+            while (!frontier.empty()) {
+                next_frontier.clear();
+                #pragma omp parallel for private(next_frontier)
+                for (int u : frontier) {
+                    for (int i = row_offsets[u]; i < row_offsets[u + 1]; ++i) {
+                        int v = col_indices[i];
+                        if (!discovered[v]) {
+                            #pragma omp atomic
+                            dist[v] = level + 1;
+                            discovered[v] = true;
+                            next_frontier.push_back(v);
+                        }
                     }
-                    omp_unset_lock(&lock);
                 }
+                frontier = next_frontier;
+                ++level;
             }
         }
-
-        omp_destroy_lock(&lock);
-        frontier = next_frontier;
-        level++;
     }
 }
 ```
 
-This code uses OpenMP to parallelize the BFS algorithm. The `omp_lock_t` and `omp_init_lock` functions are used to create and initialize a lock, and `omp_set_lock` and `omp_unset_lock` are used to acquire and release the lock. The `#pragma omp parallel for` directive is used to parallelize the loop over `frontier`, and the `shared(lock)` clause is used to share the lock across all threads. The `private(next_frontier)` clause is used to declare a private copy of `next_frontier` for each thread. The `append` operation is replaced with `push_back` to add elements to the `next_frontier` vector. The `synchronized append` operation is replaced with `push_back` to add elements to the `next_frontier` vector. The `frontier` and `level` variables are updated in a critical section to ensure thread safety.
+This code uses OpenMP to parallelize the BFS algorithm. The `#pragma omp parallel` directive is used to create a new parallel region. Inside this region, the `#pragma omp single` directive ensures that only one thread enters the region at a time. The `#pragma omp parallel for` directive is used to parallelize the loop over the frontier. The `#pragma omp atomic` directive is used to ensure that the atomic operation is performed atomically, avoiding race conditions. The `next_frontier` vector is used to store the vertices that are discovered in the next level of the BFS. The `discovered` vector is used to keep track of the vertices that have been discovered. The `dist` array is used to store the distances from the source to each vertex.

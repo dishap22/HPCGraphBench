@@ -1,5 +1,3 @@
-The given problem is about parallel Bellman-Ford algorithm implementation in C++ using OpenMP. The problem is to find the shortest distance from a source vertex to every other vertex in a graph.
-
 Here is the C++ code for the parallel Bellman-Ford algorithm using OpenMP:
 
 ```cpp
@@ -21,33 +19,13 @@ void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* d
             int u = src[j];
             int v = dst[j];
             double w = weight[j];
-            if (dist[u] + w < dist[v]) {
+            if (dist[u] != std::numeric_limits<double>::infinity() && dist[u] + w < dist[v]) {
                 #pragma omp atomic
                 dist[v] = dist[u] + w;
             }
         }
     }
 }
-
-int main() {
-    int n = 5;
-    int m = 6;
-    int src[m] = {0, 0, 1, 1, 2, 2};
-    int dst[m] = {1, 2, 3, 4, 1, 4};
-    double weight[m] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
-    int source = 0;
-    double dist[n];
-
-    ssp(n, m, src, dst, weight, source, dist);
-
-    for (int i = 0; i < n; i++) {
-        std::cout << "Shortest distance from " << source << " to " << i << " is " << dist[i] << std::endl;
-    }
-
-    return 0;
-}
 ```
 
-This code uses OpenMP to parallelize the Bellman-Ford algorithm. The outer loop is parallelized using `#pragma omp parallel for`, and the inner loop is also parallelized using `#pragma omp parallel for`. The `#pragma omp atomic` directive is used to ensure that the updates to `dist[v]` are done safely.
-
-The `ssp` function takes the number of vertices, number of edges, source vertex, source edges, weight of edges, and destination edges as input and updates the shortest distance from the source vertex to every other vertex in the graph. The `main` function initializes the graph, calls the `ssp` function, and prints the shortest distances from the source vertex to all other vertices.
+This code uses OpenMP to parallelize the Bellman-Ford algorithm. The outer loop iterates over the number of passes, and the inner loop iterates over the number of edges. The `#pragma omp atomic` directive is used to ensure that the update to `dist[v]` is done safely, even if multiple threads try to update it at the same time.

@@ -1,4 +1,4 @@
-The Bellman-Ford single source shortest paths algorithm is a graph traversal algorithm that finds the shortest path from a single source vertex to all other vertices in a given graph. It is a dynamic programming algorithm that works by repeatedly updating the value of all the vertices.
+The Bellman-Ford single source shortest paths algorithm is a graph traversal algorithm that can be used to find the shortest path from a single source to all other vertices in a given graph. It is a dynamic programming algorithm that works by repeatedly updating the values of all the vertices.
 
 Here is the C++ implementation of the Bellman-Ford single source shortest paths algorithm using OpenMP:
 
@@ -13,13 +13,13 @@ void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* d
     for (int i = 0; i < n; i++) {
         dist[i] = std::numeric_limits<double>::infinity();
     }
-    dist[source] = 0;
+    dist[source] = 0.0;
 
     for (int i = 0; i < n - 1; i++) {
         #pragma omp parallel for
         for (int j = 0; j < m; j++) {
-            int u = dst[j];
-            int v = src[j];
+            int u = src[j];
+            int v = dst[j];
             double w = weight[j];
             if (dist[u] != std::numeric_limits<double>::infinity() && dist[u] + w < dist[v]) {
                 dist[v] = dist[u] + w;
@@ -30,8 +30,8 @@ void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* d
     // Check for negative-weight cycles
     #pragma omp parallel for
     for (int j = 0; j < m; j++) {
-        int u = dst[j];
-        int v = src[j];
+        int u = src[j];
+        int v = dst[j];
         double w = weight[j];
         if (dist[u] != std::numeric_limits<double>::infinity() && dist[u] + w < dist[v]) {
             std::cout << "Negative-weight cycle detected!" << std::endl;
@@ -41,36 +41,22 @@ void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* d
 }
 
 int main() {
-    int n = 5; // number of vertices
-    int m = 6; // number of edges
-    int* src = new int[m];
-    int* dst = new int[m];
-    double* weight = new double[m];
+    int n = 5; // Number of vertices
+    int m = 7; // Number of edges
+    int src[7] = {0, 1, 2, 2, 3, 4, 4};
+    int dst[7] = {1, 2, 3, 4, 2, 4, 3};
+    double weight[7] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0};
     int source = 0;
-    double* dist = new double[n];
-
-    // Initialize edge list and weights
-    src[0] = 0; dst[0] = 1; weight[0] = 6;
-    src[1] = 0; dst[1] = 2; weight[1] = 7;
-    src[2] = 1; dst[2] = 2; weight[2] = 8;
-    src[3] = 1; dst[3] = 3; weight[3] = 5;
-    src[4] = 2; dst[4] = 3; weight[4] = 9;
-    src[5] = 2; dst[5] = 4; weight[5] = 10;
+    double dist[5];
 
     ssp(n, m, src, dst, weight, source, dist);
 
-    // Print shortest distances
     for (int i = 0; i < n; i++) {
         std::cout << "Shortest distance from source to vertex " << i << ": " << dist[i] << std::endl;
     }
-
-    delete[] src;
-    delete[] dst;
-    delete[] weight;
-    delete[] dist;
 
     return 0;
 }
 ```
 
-This code uses OpenMP to parallelize the outer loop of the Bellman-Ford algorithm, allowing it to run in parallel on multiple cores. The inner loop is also parallelized using OpenMP, as it is the most computationally intensive part of the algorithm. The code also checks for negative-weight cycles by checking if the shortest distance from a vertex to itself is negative, and if so, it prints a message and terminates the program.
+This code uses OpenMP to parallelize the outer loop of the Bellman-Ford algorithm, allowing it to run faster on multi-core systems. The code also checks for negative-weight cycles by iterating over all edges and updating the distance if a shorter path is found.

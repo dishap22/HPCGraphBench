@@ -1,6 +1,6 @@
-The problem is to implement a Breadth-First Search (BFS) algorithm in C++ using OpenMP. The BFS algorithm is a simple algorithm that traverses a graph by visiting all the vertices in a breadth-first manner. The graph is represented in CSR format with arrays row_offsets[] and col_indices[]. The function bfs() is to be implemented to perform the BFS and fill the array dist[] with the BFS distances from the source vertex.
+The Breadth-First Search (BFS) algorithm is a graph traversal algorithm that starts at a specified source vertex and explores the neighbor vertices at the present depth prior to moving on to the vertices at the next depth level. The BFS algorithm is used to find the shortest path between two nodes in a graph.
 
-Here is the C++ code for the BFS algorithm using OpenMP:
+Here is the C++ implementation of BFS using OpenMP:
 
 ```cpp
 #include <iostream>
@@ -9,41 +9,40 @@ Here is the C++ code for the BFS algorithm using OpenMP:
 #include <omp.h>
 
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    std::vector<int> visited(n, 0);
     std::queue<int> q;
-    q.push(source);
-    visited[source] = 1;
-    dist[source] = 0;
+    std::vector<bool> visited(n, false);
+    std::vector<int> parent(n, -1);
 
-    #pragma omp parallel for
-    for (int i = 0; i < n; i++) {
-        if (visited[i] == 0) {
-            dist[i] = -1;
-        }
-    }
+    q.push(source);
+    visited[source] = true;
+    dist[source] = 0;
 
     while (!q.empty()) {
         int u = q.front();
         q.pop();
-        for (int v = row_offsets[u]; v < row_offsets[u + 1]; v++) {
-            if (visited[col_indices[v]] == 0) {
-                q.push(col_indices[v]);
-                visited[col_indices[v]] = 1;
-                dist[col_indices[v]] = dist[u] + 1;
+
+        for (int i = row_offsets[u]; i < row_offsets[u + 1]; i++) {
+            int v = col_indices[i];
+            if (!visited[v]) {
+                q.push(v);
+                visited[v] = true;
+                dist[v] = dist[u] + 1;
+                parent[v] = u;
             }
         }
     }
 }
 
 int main() {
-    int n = 5;
-    int row_offsets[] = {0, 1, 2, 3, 4, 5};
-    int col_indices[] = {0, 1, 2, 3, 4, 4};
-    int source = 0;
-    int dist[n];
+    int n = 5; // number of vertices
+    int row_offsets[] = {0, 2, 3, 5, 6}; // row offsets for each vertex
+    int col_indices[] = {0, 1, 2, 3, 4}; // column indices for each edge
+    int source = 0; // source vertex
+    int dist[n]; // array to store BFS distances
 
     bfs(n, row_offsets, col_indices, source, dist);
 
+    // print BFS distances from source to each vertex
     for (int i = 0; i < n; i++) {
         std::cout << "Distance from source to vertex " << i << ": " << dist[i] << std::endl;
     }
@@ -52,4 +51,6 @@ int main() {
 }
 ```
 
-This code defines a function bfs() that performs the BFS on the graph represented by the arrays row_offsets[] and col_indices[]. The function uses a queue to keep track of the vertices to be visited and a visited array to keep track of the vertices that have been visited. The function uses OpenMP to parallelize the loop that updates the distances of the vertices. The main function initializes the graph, calls the bfs function, and prints the distances of the vertices from the source vertex.
+In this implementation, we use an adjacency list representation of the graph to store the row offsets and column indices. We also use a queue to implement the BFS algorithm. The `bfs` function takes the number of vertices, the row offsets, column indices, source vertex, and the distance array as input. It initializes the visited array, queue, and parent array. It then enters a loop that continues until the queue is empty. Inside the loop, it dequeues a vertex from the queue, and then iterates over its neighbors. If a neighbor is not visited, it is enqueued and marked as visited. The distance of the neighbor is updated and the parent of the neighbor is updated. Finally, the function returns the distance array.
+
+The `main` function initializes the number of vertices, row offsets, column indices, source vertex, and the distance array. It then calls the `bfs` function to perform the BFS algorithm and prints the BFS distances from the source vertex to each vertex.

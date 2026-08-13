@@ -1,9 +1,10 @@
-#include <omp.h>
+#include <iostream>
 #include <vector>
 #include <algorithm>
+#include <omp.h>
 
 // Function to find the intersection of two sorted vectors
-std::vector<int> intersect(const std::vector<int>& vec1, const std::vector<int>& vec2) {
+std::vector<int> intersect_sorted(const std::vector<int>& vec1, const std::vector<int>& vec2) {
     std::vector<int> result;
     auto it1 = vec1.begin();
     auto it2 = vec2.begin();
@@ -23,7 +24,7 @@ std::vector<int> intersect(const std::vector<int>& vec1, const std::vector<int>&
     return result;
 }
 
-// Parallelized triangle counting function
+// Parallel triangle counting function using OpenMP
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
     long long total_triangles = 0;
 
@@ -33,16 +34,18 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
         int start = row_offsets[i];
         int end = row_offsets[i + 1];
 
-        // Sort the neighbor indices for efficient intersection
+        // Sort the neighbor indices
         std::sort(col_indices + start, col_indices + end);
 
-        // Iterate over the neighbors of the current vertex
-        for (int j = start + 1; j < end; ++j) {
-            // Find the intersection of the current neighbor with the remaining neighbors
-            std::vector<int> common_neighbors = intersect(std::vector<int>(col_indices + start, col_indices + j), std::vector<int>(col_indices + j, col_indices + end));
+        // Iterate over the neighbors and count triangles with the current vertex
+        for (int j = start; j < end - 1; ++j) {
+            for (int k = j + 1; k < end; ++k) {
+                // Find the intersection of the current vertex's neighbors with the next neighbor
+                std::vector<int> common_neighbors = intersect_sorted(std::vector<int>({col_indices[j]}), std::vector<int>({col_indices[k]}));
 
-            // Add the number of common neighbors to the total triangle count
-            total_triangles += common_neighbors.size();
+                // Add the number of common neighbors to the total triangle count
+                total_triangles += common_neighbors.size();
+            }
         }
     }
 

@@ -32,14 +32,14 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
         int v = dst[i];
         double w = weight[i];
         if (dist[u] != INFINITY && dist[u] + w < dist[v]) {
-            throw std::runtime_error("Graph contains a negative-weight cycle");
+            throw std::runtime_error("Graph contains negative-weight cycle");
         }
     }
 }
 ```
 
-This code first initializes the distance from the source to all other vertices to infinity. Then it performs the Bellman-Ford algorithm, which iteratively relaxes all edges. If it detects a negative-weight cycle, it throws an exception.
+This code first initializes the distance from the source to all other vertices to infinity. Then it performs the relaxation of all edges one by one. The relaxation is performed in a serial manner, but the parallel part is done using OpenMP. The schedule(static) clause means that the threads will be scheduled to run in a static order, which is suitable for this case.
 
-Please note that the `#pragma omp parallel for schedule(static)` directives are used to parallelize the loop over the edges and to ensure that each thread operates on a single edge at a time. The `schedule(static)` directive means that the iterations of the loop are executed in a static schedule, which means that the iterations are executed one by one, one thread at a time.
+After all edges have been relaxed, it checks for negative-weight cycles. If a negative-weight cycle is detected, it throws a runtime error.
 
-Also, please note that the code assumes that the graph is represented as an edge list, where the source vertex, destination vertex, and weight of each edge are stored in separate arrays. The number of edges is given by the `m` parameter.
+Please note that this code assumes that the graph is represented as an edge list, where the source and destination vertices are represented by integers, and the weight of the edges is represented by a double. The graph is assumed to be connected, and there is no self-loop.

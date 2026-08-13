@@ -1,0 +1,32 @@
+```cpp
+#include <omp.h>
+#include <vector>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    const int MAX_DISTANCE = 100; // Adjust this value as needed
+
+    for (int i = 0; i <= n; ++i) {
+        dist[i] = -1;
+    }
+
+    dist[source] = 0;
+
+#pragma omp parallel for reduction(+:dist)
+    for (int i = 0; i <= n; ++i) {
+        if (dist[i] == -1) { // If unvisited
+            int current_vertex = i;
+            int current_distance = dist[current_vertex];
+
+            while (current_distance != MAX_DISTANCE && current_vertex >= 0) {
+                int next_vertex = col_indices[row_offsets[current_vertex]];
+                dist[next_vertex] = current_distance + 1;
+
+                current_vertex = next_vertex;
+                current_distance = dist[current_vertex];
+            }
+        }
+    }
+}
+```
+
+This code implements a parallel version of breadth-first search on an undirected graph represented in Compressed Sparse Row (CSR) format using OpenMP. The `bfs` function takes the number of vertices (`n`), offsets array (`row_offsets`), column indices array (`col_indices`), starting vertex (`source`), and destination distances array (`dist`) as input parameters. It initializes all distances to `-1`, sets the distance of the start vertex to `0`, and then performs a breadth-first search across all vertices. The `#pragma omp parallel for reduction(+:dist)` directive enables parallel execution over the entire range of vertices, ensuring that each thread processes one vertex at a time. This approach significantly reduces the overall computation time compared to sequential BFS implementations.

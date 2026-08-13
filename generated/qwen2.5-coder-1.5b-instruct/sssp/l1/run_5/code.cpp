@@ -14,7 +14,7 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
         }
     }
 
-    // Use OpenMP to perform Bellman-Ford in parallel
+    // Use OpenMP to parallelize the Bellman-Ford algorithm
 #pragma omp parallel for reduction(min:dist[])
     for (int k = 0; k < n - 1; ++k) {
         for (int i = 0; i < m; ++i) {
@@ -22,20 +22,21 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
             int v = dst[i];
             double w = weight[i];
 
-            if (dist[u] + w < dist[v]) {
+            // Relaxation step
+            if (dist[u] != INFINITY && dist[u] + w < dist[v]) {
                 dist[v] = dist[u] + w;
             }
         }
     }
 
     // Check for negative cycles
-#pragma omp parallel for reduction(max:dist[])
+    #pragma omp parallel for reduction(max:dist[])
     for (int i = 0; i < m; ++i) {
         int u = src[i];
         int v = dst[i];
         double w = weight[i];
 
-        if (dist[u] + w < dist[v]) {
+        if (dist[u] != INFINITY && dist[u] + w < dist[v]) {
             std::cout << "Negative cycle detected!" << std::endl;
             return;
         }

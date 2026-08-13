@@ -9,18 +9,19 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
         int i = row_offsets[u];
         int j = row_offsets[u + 1];
 
-        while (i < j) {
-            int a = col_indices[i];
-            int b = col_indices[j];
+        for (int v = i; v < j; v++) {
+            while (col_indices[v] > u && col_indices[v + 1] > u) {
+                int a = col_indices[v];
+                int b = col_indices[v + 1];
 
-            if (a == b) {
-                local_count++;
-                i++;
-                j++;
-            } else if (a < b) {
-                i++;
-            } else {
-                j++;
+                if (a == b) {
+                    local_count++;
+                    v++;
+                } else if (a < b) {
+                    v++;
+                } else {
+                    v++;
+                }
             }
         }
 

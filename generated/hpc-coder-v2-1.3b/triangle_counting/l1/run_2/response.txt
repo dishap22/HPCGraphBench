@@ -1,6 +1,6 @@
-The problem is to count the number of triangles in an undirected graph represented in CSR format. The graph is represented as an array of row offsets and column indices. Each vertex's neighbour list is sorted in ascending order.
+The problem is to count the number of triangles in a graph represented in CSR format. A triangle is a set of three vertices that form a triangle. The graph is represented in CSR format, with row_offsets[](sizen+1) and col_indices[](size=2*numberofedges,sinceeachedgeappearsinbothendpoints'adjacencylists). Each vertex's neighbourlist is sorted in ascending order.
 
-Here is the C++ code to solve this problem using OpenMP:
+Here is the C++ function to solve the problem:
 
 ```cpp
 #include <iostream>
@@ -8,38 +8,43 @@ Here is the C++ code to solve this problem using OpenMP:
 #include <algorithm>
 #include <omp.h>
 
-using namespace std;
-
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
     long long count = 0;
+    std::vector<int> degree(n, 0);
+
     #pragma omp parallel for reduction(+:count)
     for (int i = 0; i < n; i++) {
-        int start = row_offsets[i];
-        int end = row_offsets[i + 1];
-        for (int j = start; j < end; j++) {
-            int u = i;
+        for (int j = row_offsets[i]; j < row_offsets[i + 1]; j++) {
             int v = col_indices[j];
-            int k = lower_bound(col_indices + start, col_indices + end, v) - col_indices;
-            if (k < end && col_indices[k] == v) {
-                count++;
+            degree[i]++;
+        }
+    }
+
+    for (int i = 0; i < n; i++) {
+        for (int j = row_offsets[i]; j < row_offsets[i + 1]; j++) {
+            int v = col_indices[j];
+            for (int k = j + 1; k < row_offsets[i + 1]; k++) {
+                int u = col_indices[k];
+                if (std::binary_search(col_indices + row_offsets[i], col_indices + row_offsets[i + 1], u)) {
+                    count++;
+                }
             }
         }
     }
+
     return count;
 }
 
 int main() {
-    int n = 5; // number of vertices
-    int row_offsets[] = {0, 2, 3, 5, 6}; // row offsets
-    int col_indices[] = {0, 1, 1, 2, 3, 4, 4, 4}; // column indices
+    int n = 5;
+    int row_offsets[] = {0, 2, 3, 5, 7};
+    int col_indices[] = {0, 1, 2, 1, 3, 2, 4, 3, 4, 4};
 
     long long count = count_triangles(n, row_offsets, col_indices);
-    cout << "Number of triangles: " << count << endl;
+    std::cout << "Number of triangles: " << count << std::endl;
 
     return 0;
 }
 ```
 
-In this code, we use OpenMP to parallelize the outer loop, which iterates over each vertex. For each vertex, we find the number of edges that are smaller than the current vertex and add it to the count. The `reduction(+:count)` clause is used to ensure that the count is correctly updated in parallel.
-
-Note that this code assumes that the graph is connected and that the vertices are numbered from 0 to n-1. If the graph is not connected, the code may not work correctly.
+This code uses OpenMP to parallelize the computation of the degree of each vertex. It then uses a nested loop to count the number of triangles. The time complexity of this solution is O(n^2), which is optimal for this problem.

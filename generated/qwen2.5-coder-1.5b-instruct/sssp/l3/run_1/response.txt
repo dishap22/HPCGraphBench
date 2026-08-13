@@ -1,29 +1,41 @@
-Here's a possible implementation of the shortest-path algorithm using OpenMP:
-
 ```cpp
 #include <omp.h>
-#include <limits>
+#include <atomic>
 
 void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
-    // Initialize distances to infinity except for the source vertex
-    for (int i = 0; i < n; ++i) {
-        dist[i] = std::numeric_limits<double>::infinity();
-    }
-    dist[source] = 0;
-
-    // Iterate through the graph multiple times
-    #pragma omp parallel for reduction(min:dist[])
-    for (int k = 0; k < n; ++k) {
-        // Update distances for vertices adjacent to the current vertex
-        for (int i = 0; i < m; ++i) {
-            if (dist[src[i]] != std::numeric_limits<double>::infinity() && dist[src[i]] + weight[i] < dist[dst[i]]) {
-                dist[dst[i]] = dist[src[i]] + weight[i];
+    #pragma omp parallel for reduction(+:changed)
+    for (int i = 0; i < m; ++i) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+        if (dist[u] + w < dist[v]) {
+            std::atomic<double>& atomicDistV = dist[v];
+            bool success = atomic_distV.compare_exchange_strong(dist[v], dist[u] + w);
+            if (success) {
+                changed = true;
             }
         }
+    }
+
+    int pass = 0;
+    while (changed && pass < n - 1) {
+        changed = false;
+        #pragma omp parallel for reduction(+:changed)
+        for (int i = 0; i < m; ++i) {
+            int u = src[i];
+            int v = dst[i];
+            double w = weight[i];
+            if (dist[u] + w < dist[v]) {
+                std::atomic<double>& atomicDistV = dist[v];
+                bool success = atomic_distV.compare_exchange_strong(dist[v], dist[u] + w);
+                if (success) {
+                    changed = true;
+                }
+            }
+        }
+        pass++;
     }
 }
 ```
 
-This implementation uses OpenMP's `parallel for` directive to iterate over the graph multiple times, updating the distances for vertices adjacent to the current vertex. The `reduction` clause ensures that the minimum distance for each vertex is updated correctly across all threads.
-
-Note that this implementation assumes that the input graph is represented as an edge list with three integers per edge: the source vertex, the destination vertex, and the weight of the edge. The output distances are stored in the `dist` array.
+This implementation uses OpenMP to parallelize the Bellman-Ford algorithm. The `#pragma omp parallel for` directive is used to distribute the loop iterations across multiple threads. The `std::atomic<double>` type is used to ensure that the updates to the distance array are thread-safe. The `compare_exchange_strong` method is used to perform an atomic compare-and-exchange operation, which is necessary to safely update the distance values. The `while` loop continues until no more changes are made during a single pass through the graph.

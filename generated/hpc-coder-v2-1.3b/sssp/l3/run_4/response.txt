@@ -1,29 +1,29 @@
-The following is the shortest-paths algorithm implemented as a parallel OpenMP implementation in C++. The pseudocode below describes the algorithm sequentially. Your task is to implement it accurately, and not just wrap the sequential logic in a parallel region. The graph: edge list, parallel arrays src[i], dst[i], weight[i] for i in [0, m). The pseudocode is:
-
-```cpp
+The pseudocode you provided is a parallel Bellman-Ford algorithm. The C++ function signature is as follows:
 void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
-    #pragma omp parallel for
+    // Initialize the distance array
     for (int i = 0; i < n; i++) {
         dist[i] = INFINITY;
     }
     dist[source] = 0;
 
-    #pragma omp parallel for
-    for (int i = 0; i < m; i++) {
-        int u = src[i];
-        int v = dst[i];
-        double w = weight[i];
-        if (dist[u] + w < dist[v]) {
-            dist[v] = dist[u] + w;
+    // Perform the parallel Bellman-Ford algorithm
+    bool changed = true;
+    int pass = 0;
+    while (changed && pass < n - 1) {
+        changed = false;
+        #pragma omp parallel for
+        for (int i = 0; i < m; i++) {
+            int u = src[i];
+            int v = dst[i];
+            double w = weight[i];
+            if (dist[u] + w < dist[v]) {
+                #pragma omp atomic
+                dist[v] = min(dist[v], dist[u] + w);
+                changed = true;
+            }
         }
+        pass++;
     }
 }
-```
 
-The function signature is:
-
-```cpp
-void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist);
-```
-
-This function takes in the number of nodes, the number of edges, the source node, the edge list, the weight of each edge, and the destination of each edge. It then calculates the shortest path from the source node to all other nodes in the graph. The function uses OpenMP to parallelize the loops.
+The C++ function sssp performs the parallel Bellman-Ford algorithm on the graph represented by the input parameters. The function initializes the distance array, performs the algorithm, and returns the final distance array. The OpenMP directive #pragma omp parallel for is used to parallelize the outer loop, and the #pragma omp atomic directive is used to ensure thread safety when updating the distance array.

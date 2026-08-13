@@ -2,8 +2,7 @@ Here is the C++ implementation of the parallel Bellman-Ford SSSP algorithm using
 
 ```cpp
 #include <omp.h>
-#include <algorithm>
-#include <climits>
+#include <limits.h>
 
 void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
     #pragma omp parallel for schedule(static)
@@ -13,12 +12,12 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
         double w = weight[i];
         if (dist[u] + w < dist[v]) {
             #pragma omp atomic
-            dist[v] = std::min(dist[v], dist[u] + w);
+            dist[v] = dist[u] + w;
         }
     }
 }
 ```
 
-This code uses OpenMP to parallelize the loop over the edges of the graph. The `schedule(static)` clause specifies that the loop should be executed in a static schedule, which means that the iterations should be executed one by one, not in parallel. The `#pragma omp atomic` directive ensures that the update to `dist[v]` is performed atomically, which means that only one thread can execute the update at a time.
+This function uses OpenMP's parallel for loop to iterate over all edges in the graph. For each edge, it checks if the current distance to the destination is less than the new distance. If it is, it updates the distance and sets a flag to indicate that the distance has changed. The `#pragma omp atomic` directive ensures that the update to the distance is performed atomically, preventing race conditions.
 
-Please note that this code assumes that the graph is represented as an adjacency list and that the source vertex is 0. If your graph is represented differently, you may need to adjust the code accordingly.
+Please note that this code assumes that the graph is represented as an adjacency list, where `src[i]` is the source vertex of the `i-th` edge, `dst[i]` is the destination vertex of the `i-th` edge, and `weight[i]` is the weight of the `i-th` edge. The `source` parameter is the index of the source vertex, and `dist` is a pointer to an array that will store the shortest distances from the source vertex to all other vertices.

@@ -1,4 +1,4 @@
-Here is a parallel implementation of triangle counting in C++ using OpenMP. This implementation assumes that the graph is stored in CSR format.
+Here is a parallel implementation of triangle counting in C++ using OpenMP. This implementation assumes that the graph is represented as an adjacency list and the row_offsets[] array gives the start index of each vertex's adjacency list.
 
 ```cpp
 #include <vector>
@@ -6,34 +6,42 @@ Here is a parallel implementation of triangle counting in C++ using OpenMP. This
 #include <omp.h>
 
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
-    std::vector<int> row_offsets_vec(row_offsets, row_offsets + n + 1);
-    std::vector<int> col_indices_vec(col_indices, col_indices + n);
-
-    long long total_triangles = 0;
-
-    #pragma omp parallel for reduction(+:total_triangles)
-    for (int u = 0; u < n; ++u) {
-        int row_offset_u = row_offsets_vec[u];
-        int row_offset_u_plus_1 = row_offsets_vec[u + 1];
-
-        for (int v = row_offset_u; v < row_offset_u_plus_1; ++v) {
-            int w = col_indices_vec[v];
-
-            if (w > u) {
-                int common_neighbors = 0;
-                int end = std::lower_bound(col_indices_vec.begin() + row_offset_u_plus_1, col_indices_vec.begin() + row_offset_u_plus_1, w) - col_indices_vec.begin();
-
-                common_neighbors = end - (row_offset_u_plus_1 + row_offset_u);
-
-                total_triangles += common_neighbors;
-            }
+    std::vector<int> adj_list(n);
+    for (int i = 0; i < n; i++) {
+        for (int j = row_offsets[i]; j < row_offsets[i + 1]; j++) {
+            adj_list[i]++;
         }
     }
 
+    long long total_triangles = 0;
+    #pragma omp parallel for reduction(+:total_triangles)
+    for (int i = 0; i < n; i++) {
+        int u_neighbors = adj_list[i];
+        for (int j = row_offsets[i]; j < row_offsets[i + 1]; j++) {
+            int v = col_indices[j];
+            if (v > i) {
+                int common_neighbors = 0;
+                int left = row_offsets[i];
+                int right = row_offsets[v];
+                while (left < row_offsets[i + 1] && right < row_offsets[v + 1]) {
+                    if (col_indices[left] < col_indices[right]) {
+                        common_neighbors += std::upper_bound(col_indices + left, col_indices + row_offsets[i + 1], col_indices[left]) - col_indices;
+                        left++;
+                    } else if (col_indices[left] > col_indices[right]) {
+                        common_neighbors += std::upper_bound(col_indices + right, col_indices + row_offsets[v + 1], col_indices[left]) - col_indices;
+                        right++;
+                    } else {
+                        common_neighbors += std::upper_bound(col_indices + left, col_indices + right, col_indices[left]) - col_indices;
+                        left++;
+                        right++;
+                    }
+                }
+                total_triangles += common_neighbors * (u_neighbors - common_neighbors) / 2;
+            }
+        }
+    }
     return total_triangles;
 }
 ```
 
-This function uses OpenMP to parallelize the computation of the total number of triangles. The `#pragma omp parallel for` directive tells OpenMP to parallelize the loop over the vertices. The `reduction(+:total_triangles)` directive tells OpenMP to add the result of each thread to the `total_triangles` variable, which is then returned by the function.
-
-Please note that this code assumes that the graph is connected and that the indices are 0-based. If the graph is not connected or the indices are 1-based, the code may not work correctly.
+This code first creates an adjacency list of the graph. Then, it parallelizes the computation of the triangle count by dividing the work among the threads. For each vertex, it counts the number of its neighbors, and for each neighbor of a vertex, it counts the number of common neighbors with the other two vertices. The total triangle count is the sum of the product of the number of common neighbors and the number of neighbors of the vertex divided by 2. The reduction operation (+=) is used to accumulate the total triangle count in each thread.

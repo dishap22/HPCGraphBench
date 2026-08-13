@@ -1,0 +1,54 @@
+```cpp
+#include <omp.h>
+#include <iostream>
+
+// Function to count triangles in an undirected graph represented as CSR format
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    // Initialize variables for triangle counting
+    long long num_triangles = 0;
+    int i, j;
+
+    #pragma omp parallel for reduction(+:num_triangles)
+    for (i = 0; i < n; ++i) {
+        int start = row_offsets[i];
+        int end = row_offsets[i + 1];
+
+        // Check all pairs of vertices connected by an edge
+        for (j = start; j < end; ++j) {
+            if (col_indices[j] == i) { // Skip self-loops
+                continue;
+            }
+
+            // Find other vertices that form a triangle with the current pair
+            int k = col_indices[j];
+            while (k != -1 && k != i) {
+                if (col_indices[k] == i || col_indices[k] == j) {
+                    break;
+                }
+                num_triangles++;
+                k = col_indices[k];
+            }
+        }
+    }
+
+    return num_triangles;
+}
+
+int main() {
+    // Example usage
+    const int n = 5;
+    int row_offsets[n + 1], col_indices[2 * n];
+    
+    // Populate row_offsets and col_indices arrays
+    // ...
+
+    // Call the triangle counting function
+    long long result = count_triangles(n, row_offsets, col_indices);
+
+    std::cout << "Number of triangles: " << result << std::endl;
+
+    return 0;
+}
+```
+
+This code snippet provides a parallel implementation of triangle counting in an undirected graph using the CSR format. The `count_triangles` function iterates over each vertex and its adjacent vertices to find potential triangles. It uses OpenMP to parallelize the loop across different threads, which can significantly speed up the computation on multi-core processors.

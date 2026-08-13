@@ -11,7 +11,7 @@ void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* d
     for (int i = 0; i < n; i++) {
         dist[i] = std::numeric_limits<double>::infinity();
     }
-    dist[source] = 0;
+    dist[source] = 0.0;
 
     for (int i = 0; i < n - 1; i++) {
         #pragma omp parallel for
@@ -28,4 +28,4 @@ void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* d
 }
 ```
 
-This code uses OpenMP to parallelize the Bellman-Ford algorithm. The outer loop iterates over all the edges, and the inner loop relaxes each edge in parallel. The `#pragma omp atomic` directive is used to ensure that the update to `dist[v]` is done safely, even if multiple threads try to update it at the same time.
+This code uses OpenMP to parallelize the Bellman-Ford algorithm. The outer loop iterates over the number of passes, and the inner loop iterates over the number of edges. The `#pragma omp atomic` directive is used to ensure that the update to `dist[v]` is done safely, even if multiple threads try to update it at the same time. The `std::numeric_limits<double>::infinity()` is used to initialize the distance to infinity for unreachable vertices.

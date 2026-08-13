@@ -8,45 +8,41 @@
 void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
     // Initialize distances to infinity except for the source vertex
     for (int i = 0; i < n; ++i) {
-        if (i == source) {
-            dist[i] = 0;
-        } else {
+        if (i != source) {
             dist[i] = INFINITY;
         }
     }
 
-    // Use OpenMP to parallelize the Bellman-Ford algorithm
-#pragma omp parallel for reduction(min: dist[])
+    // Set the distance of the source vertex to 0
+    dist[source] = 0;
+
+    // Use OpenMP to perform the Bellman-Ford algorithm in parallel
+#pragma omp parallel for reduction(min:dist[])
     for (int k = 0; k < n - 1; ++k) {
         for (int i = 0; i < m; ++i) {
             int u = src[i];
             int v = dst[i];
             double w = weight[i];
 
-            // Relaxation step
-            if (dist[u] != INFINITY && dist[u] + w < dist[v]) {
+            if (dist[u] + w < dist[v]) {
                 dist[v] = dist[u] + w;
             }
         }
     }
 
     // Check for negative cycles
-    #pragma omp parallel for reduction(max: max_dist)
+    #pragma omp parallel for reduction(max:dist[])
     for (int i = 0; i < m; ++i) {
         int u = src[i];
         int v = dst[i];
         double w = weight[i];
 
-        if (dist[u] != INFINITY && dist[u] + w < dist[v]) {
-            max_dist = std::max(max_dist, dist[v]);
+        if (dist[u] + w < dist[v]) {
+            std::cout << "Graph contains a negative cycle." << std::endl;
+            return;
         }
-    }
-
-    // If max_dist is still INFINITY, there is a negative cycle
-    if (max_dist != INFINITY) {
-        std::cout << "Graph contains a negative cycle." << std::endl;
     }
 }
 ```
 
-This solution uses OpenMP to parallelize the Bellman-Ford algorithm, which can significantly speed up the computation on multi-core processors. The `min` clause ensures that the minimum distance is updated atomically across all threads, and the `max` clause checks for any negative cycles during the relaxation phase.
+This code snippet defines a parallel version of the Bellman-Ford algorithm for finding the shortest path from a given source vertex in an undirected graph represented by an edge list. The `sssp` function takes the number of vertices `n`, the number of edges `m`, and pointers to the source, destination, and weight arrays, along with the source vertex index and the output array `dist`. It initializes the distances to infinity except for the source vertex, sets the distance of the source vertex to 0, and then iterates through all vertices and edges multiple times to update the distances based on the shortest path properties. After the main loop, it checks for any negative cycles that might exist in the graph. If a negative cycle is detected, it prints an error message and returns. Otherwise, it prints the shortest distances from the source vertex to all other vertices.

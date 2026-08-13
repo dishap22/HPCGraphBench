@@ -7,55 +7,58 @@ void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
     // Initialize distance array with -1
     std::fill(dist, dist + n, -1);
 
-    // Create a queue to hold vertices to be processed
-    std::queue<int> queue;
-
-    // Initialize the current frontier
-    std::vector<bool> current_frontier(n, false);
-
-    // Add the source vertex to the queue and mark it as visited
-    queue.push(source);
-    current_frontier[source] = true;
-
-    // Initialize the distance of the source vertex to 0
+    // Initialize queue with source vertex
+    std::queue<int> q;
+    q.push(source);
     dist[source] = 0;
 
-    // Create a barrier to synchronize threads at the end of each level
+    // Create a flag to track if the current frontier is empty
+    bool frontier_empty = false;
+
     #pragma omp parallel for
-    for (int i = 0; i < n; i++) {
-        int start = row_offsets[i];
-        int end = row_offsets[i + 1];
+    for (int level = 0; level < n; level++) {
+        #pragma omp barrier
 
-        #pragma omp parallel for reduction(merge: current_frontier)
-        for (int j = start; j < end; j++) {
-            int v = col_indices[j];
+        if (frontier_empty) {
+            continue;
+        }
 
-            if (!current_frontier[v]) {
-                queue.push(v);
-                current_frontier[v] = true;
-                dist[v] = dist[source] + 1;
+        int num_vertices = row_offsets[level + 1] - row_offsets[level];
+        int num_threads = omp_get_max_threads();
+
+        #pragma omp parallel for num_threads(num_threads)
+        for (int i = row_offsets[level]; i < row_offsets[level + 1]; i++) {
+            int v = col_indices[i];
+            if (dist[v] == -1) {
+                q.push(v);
+                dist[v] = level;
             }
         }
-    }
 
-    // Advance the current frontier to the next level
-    #pragma omp barrier
-
-    while (!queue.empty()) {
-        int v = queue.front();
-        queue.pop();
-
-        #pragma omp parallel for reduction(merge: current_frontier)
-        for (int j = row_offsets[v]; j < row_offsets[v + 1]; j++) {
-            int u = col_indices[j];
-
-            if (!current_frontier[u]) {
-                queue.push(u);
-                current_frontier[u] = true;
-                dist[u] = dist[v] + 1;
-            }
-        }
+        frontier_empty = true;
 
         #pragma omp barrier
+
+        #pragma omp parallel for num_threads(num_threads)
+        for (int i = 0; i < num_threads; i++) {
+            int v;
+            #pragma omp task
+            {
+                while (!q.empty()) {
+                    v = q.front();
+                    q.pop();
+                    #pragma omp critical
+                    {
+                        for (int j = row_offsets[v]; j < row_offsets[v + 1]; j++) {
+                            int u = col_indices[j];
+                            if (dist[u] == -1) {
+                                dist[u] = dist[v] + 1;
+                                q.push(u);
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }

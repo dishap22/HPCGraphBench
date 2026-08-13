@@ -3,8 +3,6 @@
 #include <algorithm>
 #include <omp.h>
 
-using namespace std;
-
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
     long long count = 0;
     #pragma omp parallel for reduction(+:count)
@@ -12,14 +10,13 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
         int start = row_offsets[i];
         int end = row_offsets[i + 1];
         for (int j = start; j < end; j++) {
-            int v1 = i;
-            int v2 = col_indices[j];
-            for (int k = j + 1; k < end; k++) {
-                int v3 = col_indices[k];
-                if (v2 < v3) {
-                    count++;
-                } else {
-                    break;
+            int vertex = col_indices[j];
+            for (int k = start; k < end; k++) {
+                if (k != j && col_indices[k] > vertex) {
+                    int l = std::lower_bound(col_indices + start, col_indices + end, vertex) - col_indices;
+                    if (l < end && col_indices[l] == vertex) {
+                        count++;
+                    }
                 }
             }
         }

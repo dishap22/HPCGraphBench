@@ -1,4 +1,4 @@
-Here is the C++ function that implements the parallel Bellman-Ford SSSP algorithm using OpenMP:
+Here is the C++ implementation of the parallel Bellman-Ford SSSP algorithm using OpenMP:
 
 ```cpp
 #include <limits>
@@ -18,6 +18,6 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
 }
 ```
 
-This function uses OpenMP to parallelize the loop over all edges. The `schedule(static)` clause tells OpenMP to execute each iteration of the loop sequentially, which is more efficient than the default schedule (`dynamic`) where each thread executes a loop iteration in parallel. The `#pragma omp atomic` directive is used to ensure that the update to `dist[v]` is thread-safe.
+This code uses OpenMP to parallelize the loop over the edges of the graph. The `#pragma omp parallel for schedule(static)` directive tells OpenMP to parallelize the loop over the edges of the graph and to execute each iteration of the loop statically, meaning that the loop iterations do not overlap. The `#pragma omp atomic` directive is used to ensure that the update to `dist[v]` is thread-safe.
 
-Please note that you need to link the OpenMP library when compiling this code. You can do this by adding `-fopenmp` when compiling your code with g++, like this: `g++ -fopenmp your_file.cpp -o output_file`.
+Please note that the `double` data type is used to represent the weights of the edges in the graph. If you want to use `int`, you can replace `double` with `int`.

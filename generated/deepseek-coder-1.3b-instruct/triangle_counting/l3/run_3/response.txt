@@ -1,38 +1,51 @@
-Here is the C++ function that implements the parallel triangle counting algorithm using OpenMP:
+Here is the C++ function for the parallel triangle counting algorithm using OpenMP:
 
 ```cpp
+#include <vector>
+#include <algorithm>
 #include <omp.h>
 
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    std::vector<int> neighbours(2 * n);
+    for (int u = 0; u < n; ++u) {
+        int start = row_offsets[u];
+        int end = row_offsets[u + 1];
+        for (int i = start; i < end; ++i) {
+            neighbours[u] = col_indices[i];
+        }
+    }
+
     long long count = 0;
-
     #pragma omp parallel for reduction(+:count)
-    for (int u = 0; u < n; u++) {
-        int local_count = 0;
-        int i = row_offsets[u];
-        int j = row_offsets[u + 1];
-
-        while (i < j) {
-            int a = col_indices[i];
-            int b = col_indices[j];
-
-            if (a == b) {
-                local_count++;
-                i++;
-                j++;
-            } else if (a < b) {
-                i++;
-            } else {
-                j++;
+    for (int u = 0; u < n; ++u) {
+        int start = row_offsets[u];
+        int end = row_offsets[u + 1];
+        for (int i = start + 1; i < end; ++i) {
+            int v = col_indices[i];
+            if (v > u) {
+                int i = std::lower_bound(neighbours.begin() + row_offsets[u], neighbours.begin() + row_offsets[u + 1], col_indices[i]) - neighbours.begin();
+                int j = std::lower_bound(neighbours.begin() + row_offsets[v], neighbours.begin() + row_offsets[v + 1], col_indices[i]) - neighbours.begin();
+                int a = neighbours[i];
+                int b = neighbours[j];
+                while (i < row_offsets[u + 1] && j < row_offsets[v + 1]) {
+                    if (a == b) {
+                        ++count;
+                        ++i;
+                        ++j;
+                    } else if (a < b) {
+                        ++i;
+                    } else {
+                        ++j;
+                    }
+                    a = neighbours[i];
+                    b = neighbours[j];
+                }
             }
         }
-
-        #pragma omp atomic
-        count += local_count;
     }
 
     return count;
 }
 ```
 
-This function uses OpenMP's parallel for directive to iterate over each vertex, and the reduction clause to add the local count to the global count atomically. The index i and j are used to iterate over the neighbours of the current vertex, and the loop continues until i and j meet. The comparison of the neighbours is done in a way that ensures that the intersection of the lists is done in a merge-style way, which is a common technique for counting the number of common elements in two sorted arrays.
+This function first creates a vector of neighbours for each vertex. Then it uses OpenMP to parallelize the loop over the vertices. The `reduction(+:count)` clause in the `#pragma omp parallel for` directive ensures that the count is incremented atomically by each thread. The `std::lower_bound` function is used to find the indices of the first element in the sorted neighbour list that is greater than the current vertex.

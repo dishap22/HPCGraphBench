@@ -1,14 +1,12 @@
-The problem is to count the number of triangles in a graph represented in CSR format. A triangle is a set of three vertices that are connected by an edge. The graph is represented in CSR format, with row_offsets[](sizen+1) and col_indices[](size=2*numberofedges,sinceeachedgeappearsinbothendpoints'adjacencylists). Each vertex's neighbourlist is sorted in ascending order.
+The problem is to count the number of triangles in an undirected graph represented in CSR format. The graph is represented as an array of row offsets and column indices. Each vertex's neighbour list is sorted in ascending order.
 
-Here is the C++ code to solve the problem using OpenMP:
+Here is the C++ code to solve this problem using OpenMP:
 
 ```cpp
 #include <iostream>
 #include <vector>
 #include <algorithm>
 #include <omp.h>
-
-using namespace std;
 
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
     long long count = 0;
@@ -17,14 +15,13 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
         int start = row_offsets[i];
         int end = row_offsets[i + 1];
         for (int j = start; j < end; j++) {
-            int v1 = i;
-            int v2 = col_indices[j];
-            for (int k = j + 1; k < end; k++) {
-                int v3 = col_indices[k];
-                if (v2 < v3) {
-                    count++;
-                } else {
-                    break;
+            int vertex = col_indices[j];
+            for (int k = start; k < end; k++) {
+                if (k != j && col_indices[k] > vertex) {
+                    int l = std::lower_bound(col_indices + start, col_indices + end, vertex) - col_indices;
+                    if (l < end && col_indices[l] == vertex) {
+                        count++;
+                    }
                 }
             }
         }
@@ -34,12 +31,15 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
 
 int main() {
     int n = 5;
-    int row_offsets[] = {0, 2, 4, 6, 8};
-    int col_indices[] = {0, 1, 2, 1, 3, 2, 4, 3, 4, 5};
-    long long count = count_triangles(n, row_offsets, col_indices);
-    cout << "Number of triangles: " << count << endl;
+    int row_offsets[] = {0, 2, 3, 5, 6};
+    int col_indices[] = {0, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4};
+    std::cout << count_triangles(n, row_offsets, col_indices) << std::endl;
     return 0;
 }
 ```
 
-This code uses OpenMP to parallelize the outer loop, which iterates over each vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop iterates over each edge of the vertex. The inner loop iterates over each edge of the vertex, and the outer loop
+This code uses OpenMP to parallelize the outer loop, which iterates over each vertex. The inner loops iterate over each neighbour of each vertex, and the outer loop iterates over each vertex. The `reduction(+:count)` clause is used to ensure that the `count` variable is correctly updated in parallel.
+
+The `lower_bound` function is used to find the index of the first element in the sorted array that is greater than the current vertex. If the vertex is found, then it is a triangle.
+
+The `main` function is just a simple test to verify that the code works correctly.

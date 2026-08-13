@@ -1,23 +1,54 @@
 Here is the C++ implementation of the parallel Bellman-Ford SSSP algorithm using OpenMP:
 
 ```cpp
+#include <algorithm>
 #include <limits>
 #include <omp.h>
 
 void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
-    #pragma omp parallel for schedule(static)
-    for (int i = 0; i < m; i++) {
-        int u = src[i];
-        int v = dst[i];
-        double w = weight[i];
-        if (dist[u] + w < dist[v]) {
-            #pragma omp atomic
-            dist[v] = dist[u] + w;
+    std::fill(dist, dist + n, std::numeric_limits<double>::infinity());
+    dist[source] = 0;
+
+    bool changed;
+    int pass = 0;
+
+    while (pass < n - 1) {
+        changed = false;
+
+        #pragma omp parallel for schedule(static)
+        for (int i = 0; i < m; i++) {
+            int u = src[i];
+            int v = dst[i];
+            double w = weight[i];
+
+            if (dist[u] + w < dist[v]) {
+                double newDist = dist[u] + w;
+                if (newDist < dist[v]) {
+                    dist[v] = newDist;
+                    changed = true;
+                }
+            }
         }
+
+        if (!changed) {
+            break;
+        }
+
+        pass++;
     }
 }
 ```
 
-This code uses OpenMP to parallelize the loop over all edges. The `schedule(static)` directive means that the loop will be executed in a static schedule, which means that the iterations will be executed one by one. The `#pragma omp atomic` directive is used to ensure that the update to `dist[v]` is thread-safe.
+This code uses OpenMP to parallelize the loop over the edges of the graph. The `#pragma omp parallel for schedule(static)` directive tells OpenMP to parallelize the loop over the edges of the graph, and to schedule the iterations of the loop static, meaning that the iterations are executed in a single thread.
 
-Please note that this code assumes that the graph is represented as an adjacency list, where `src[i]`, `dst[i]`, and `weight[i]` represent the source, destination, and weight of the edge `i`, respectively. The `source` parameter represents the source vertex, and `dist` is a pointer to an array that will store the shortest distances from the source to all other vertices.
+The `changed` variable is used to determine whether any updates to the distance values have occurred. If no updates occurred in a pass, the algorithm terminates.
+
+The `std::fill` function is used to initialize the `dist` array with infinity values.
+
+The `std::numeric_limits<double>::infinity()` is used to initialize the `dist` array.
+
+The `dist[source] = 0` line is used to set the distance of the source node to 0.
+
+The `pass` variable is used to keep track of the number of passes through the graph.
+
+The `while` loop continues until all nodes have been relaxed to their shortest distances or a maximum number of passes has been made.

@@ -1,0 +1,56 @@
+```cpp
+#include <omp.h>
+#include <vector>
+
+// Function to perform Parallel Single-Source Shortest Paths using Iterative Edge Relaxation
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    // Initialize distances to infinity except for the source node
+    for (int i = 0; i < n; ++i) {
+        dist[i] = std::numeric_limits<double>::infinity();
+    }
+    dist[source] = 0;
+
+    // Iterate over each edge multiple times
+    while (true) {
+        bool changed = false;
+        #pragma omp parallel for reduction(+:changed)
+        for (int i = 0; i < m; ++i) {
+            int u = src[i];
+            int v = dst[i];
+            double w = weight[i];
+
+            // Relax the edge if it's possible and the new distance is better
+            if (dist[u] != std::numeric_limits<double>::infinity() && dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+                changed = true;
+            }
+        }
+
+        // Check if any distance has changed
+        if (!changed) break;
+    }
+}
+
+// Example usage
+int main() {
+    const int N = 5;
+    const int M = 6;
+    int src[M] = {0, 1, 2, 3, 4, 5};
+    int dst[M] = {1, 2, 3, 4, 5, 6};
+    double weight[M] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+
+    int source = 0;
+    double dist[N];
+
+    sssp(N, M, src, dst, weight, source, dist);
+
+    // Print the results
+    for (int i = 0; i < N; ++i) {
+        printf("Distance from %d to %d: %.2f\n", source, i, dist[i]);
+    }
+
+    return 0;
+}
+```
+
+This code defines the `sssp` function that performs the parallel single-source shortest path computation using iterative edge relaxation with OpenMP. It initializes the distances array with infinity values except for the source node which is set to zero. The function then iterates over each edge multiple times, relaxing them if they are possible and updating the distances accordingly. If no distance changes during a pass, the loop breaks. Finally, the function prints out the shortest distances from the source to all reachable nodes.

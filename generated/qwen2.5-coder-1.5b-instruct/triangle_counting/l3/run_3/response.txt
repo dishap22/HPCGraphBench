@@ -2,37 +2,42 @@
 #include <omp.h>
 #include <vector>
 
+// Function to find the index of the first element greater than val in a sorted vector
+int binarySearch(const std::vector<int>& vec, int val) {
+    int left = 0;
+    int right = vec.size() - 1;
+    while (left <= right) {
+        int mid = left + (right - left) / 2;
+        if (vec[mid] > val) {
+            right = mid - 1;
+        } else {
+            left = mid + 1;
+        }
+    }
+    return left;
+}
+
+// Parallel triangle counting function using OpenMP
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
     long long count = 0;
     #pragma omp parallel for reduction(+:count)
     for (int u = 0; u < n; ++u) {
-        std::vector<int> u_neighbors(col_indices + row_offsets[u], col_indices + row_offsets[u + 1]);
-        std::sort(u_neighbors.begin(), u_neighbors.end());
-        
-        for (int v = u + 1; v < n; ++v) {
-            std::vector<int> v_neighbors(col_indices + row_offsets[v], col_indices + row_offsets[v + 1]);
-            std::sort(v_neighbors.begin(), v_neighbors.end());
-            
-            int i = 0, j = 0;
-            while (i < u_neighbors.size() && j < v_neighbors.size()) {
-                int a = u_neighbors[i];
-                int b = v_neighbors[j];
-                
-                if (a == b) {
-                    count += 1;
-                    ++i;
-                    ++j;
-                } else if (a < b) {
-                    ++i;
-                } else {
-                    ++j;
-                }
+        int local_count = 0;
+        // Find the index of the first neighbor of u that is greater than u
+        int i = binarySearch(col_indices, u);
+        // Iterate through the neighbors of u starting from the found index
+        for (int j = i; j < row_offsets[u + 1]; ++j) {
+            int v = col_indices[j];
+            // If v is greater than u, increment the local count
+            if (v > u) {
+                local_count++;
             }
         }
+        // Add the local count to the total count
+        count += local_count;
     }
-    
     return count;
 }
 ```
 
-This implementation uses OpenMP to parallelize the inner loop over vertices `u` and `v`. The outer loop iterates over all pairs of vertices `(u, v)` such that `u < v`. For each pair, it sorts the neighbor lists of `u` and `v`, then performs a merge-style intersection to count the common neighbors that are also greater than `v`. The result is accumulated using the `reduction` clause to ensure correctness across multiple threads.
+This C++ implementation uses OpenMP to parallelize the triangle counting process. The `binarySearch` function is used to efficiently find the index of the first element greater than a given value in a sorted vector. The main function iterates over each vertex, finds its neighbors, and counts the common neighbors that are also greater than the current vertex. The results are accumulated using the `reduction` clause to ensure that all threads' contributions are correctly added together.

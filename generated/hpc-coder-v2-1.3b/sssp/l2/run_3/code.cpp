@@ -16,7 +16,7 @@ void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* d
             int u = src[j];
             int v = dst[j];
             double w = weight[j];
-            if (dist[u] + w < dist[v]) {
+            if (dist[u] != std::numeric_limits<double>::infinity() && dist[u] + w < dist[v]) {
                 #pragma omp atomic
                 dist[v] = dist[u] + w;
             }

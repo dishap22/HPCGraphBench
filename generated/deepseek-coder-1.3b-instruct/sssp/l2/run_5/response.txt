@@ -45,6 +45,4 @@ int main() {
 }
 ```
 
-This code first initializes the distance from the source to all other vertices to infinity. Then, for each edge, it relaxes the edge if the new distance is smaller than the current one. The relaxation is done in a parallel region using OpenMP's parallel for schedule(static) directive. The atomic keyword ensures that the update is done safely without any race condition.
-
-Please note that the code assumes that the graph is connected and that the source vertex is reachable from all other vertices. If the graph is not connected, the code will not terminate.
+This code first initializes the distance from the source to all other vertices to infinity. Then, for each edge, it relaxes the edge if the new distance is smaller than the current distance. The relaxation is performed in parallel using OpenMP's parallel for schedule(static) clause, which ensures that all edges are relaxed concurrently in each pass. The atomic keyword ensures that no update is lost. After all edges have been relaxed, the code prints the shortest distance from the source to each vertex.

@@ -1,6 +1,6 @@
-The Breadth-First Search (BFS) algorithm is a graph traversal algorithm that starts at a specified source vertex and explores the neighbor vertices at the present depth prior to moving on to the vertices at the next depth level. The BFS algorithm is used to find the shortest path from a source vertex to all other vertices in a graph.
+The Breadth-First Search (BFS) algorithm is a graph traversal algorithm that starts at a specified source vertex and explores the neighbor vertices at the present depth prior to moving on to the vertices at the next depth level. The BFS algorithm is used to find the shortest path between two nodes in a graph.
 
-Here is the C++ implementation of the BFS algorithm using OpenMP:
+Here is the C++ implementation of BFS using OpenMP:
 
 ```cpp
 #include <iostream>
@@ -12,26 +12,19 @@ void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
     std::vector<bool> visited(n, false);
     std::queue<int> q;
     q.push(source);
-    dist[source] = 0;
     visited[source] = true;
+    dist[source] = 0;
 
     #pragma omp parallel for
     for (int i = 0; i < n; i++) {
-        if (!visited[i]) {
-            dist[i] = -1;
-        }
-    }
-
-    while (!q.empty()) {
-        int u = q.front();
-        q.pop();
-
-        #pragma omp parallel for
-        for (int v = row_offsets[u]; v < row_offsets[u + 1]; v++) {
-            if (!visited[col_indices[v]]) {
-                q.push(col_indices[v]);
-                visited[col_indices[v]] = true;
-                dist[col_indices[v]] = dist[u] + 1;
+        if (visited[i]) {
+            for (int j = row_offsets[i]; j < row_offsets[i + 1]; j++) {
+                int neighbor = col_indices[j];
+                if (!visited[neighbor]) {
+                    q.push(neighbor);
+                    visited[neighbor] = true;
+                    dist[neighbor] = dist[i] + 1;
+                }
             }
         }
     }
@@ -40,19 +33,19 @@ void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
 int main() {
     int n = 5; // number of vertices
     int row_offsets[] = {0, 2, 3, 5, 6, 8}; // row offsets for each vertex
-    int col_indices[] = {1, 2, 3, 4, 5, 0}; // column indices for each edge
+    int col_indices[] = {0, 1, 2, 1, 3, 4}; // column indices for each edge
     int source = 0; // source vertex
-    int dist[n]; // distance array to store BFS distances
+    int dist[n]; // array to store BFS distances
 
     bfs(n, row_offsets, col_indices, source, dist);
 
-    // print the BFS distances from the source vertex
+    // print the BFS distances from source to each vertex
     for (int i = 0; i < n; i++) {
-        std::cout << "Distance from " << source << " to " << i << ": " << dist[i] << std::endl;
+        std::cout << "Distance from source to vertex " << i << ": " << dist[i] << std::endl;
     }
 
     return 0;
 }
 ```
 
-In this implementation, we use OpenMP to parallelize the BFS algorithm by using a parallel for loop to traverse the edges of each vertex. We also use a queue to keep track of the vertices to be visited. The `dist` array is used to store the BFS distances from the source vertex. The `bfs` function is called with the number of vertices, row offsets, column indices, source vertex, and the `dist` array as arguments. The `main` function demonstrates how to use the `bfs` function and print the BFS distances from the source vertex.
+In this implementation, we use OpenMP to parallelize the BFS algorithm. The `#pragma omp parallel for` directive is used to parallelize the outer loop that iterates over the vertices. Each thread will execute a portion of the loop, and the `visited` array will be updated accordingly. The `dist` array will be updated in parallel by each thread. The `bfs` function takes the number of vertices, row offsets, column indices, source vertex, and the `dist` array as input. The `main` function initializes the graph, calls the `bfs` function, and prints the BFS distances from the source vertex to each vertex.

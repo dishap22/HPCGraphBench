@@ -1,6 +1,6 @@
-The given problem is about finding the shortest path in a graph using Bellman-Ford algorithm with OpenMP. The problem is to find the shortest path from a source vertex to all other vertices in the graph.
+The problem is to implement the Bellman-Ford algorithm in C++ using OpenMP. The algorithm is used to find the shortest path from a source vertex to all other vertices in a graph.
 
-Here is the C++ code for the problem:
+Here is the C++ code for the Bellman-Ford algorithm using OpenMP:
 
 ```cpp
 #include <iostream>
@@ -31,21 +31,21 @@ void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* d
 
 int main() {
     int n = 5;
-    int m = 7;
-    int src[m] = {0, 1, 2, 2, 3, 3, 4};
-    int dst[m] = {1, 2, 3, 4, 4, 0, 1};
-    double weight[m] = {2.0, 3.0, 1.0, 1.0, 4.0, 5.0, 6.0};
+    int m = 6;
+    int src[m] = {0, 1, 2, 2, 3, 4};
+    int dst[m] = {1, 2, 3, 4, 4, 0};
+    double weight[m] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
     int source = 0;
     double dist[n];
 
     ssp(n, m, src, dst, weight, source, dist);
 
     for (int i = 0; i < n; i++) {
-        std::cout << "Shortest distance from source to vertex " << i << " is " << dist[i] << std::endl;
+        std::cout << "Shortest distance from source to vertex " << i << ": " << dist[i] << std::endl;
     }
 
     return 0;
 }
 ```
 
-This code uses OpenMP to parallelize the Bellman-Ford algorithm. The `ssp` function takes the number of vertices, number of edges, source vertex, source edge list, edge weight list, and destination edge list as input. It initializes the distance array to infinity and sets the distance of the source vertex to 0. Then it performs the relaxation of all edges in the graph in parallel. The relaxation is done using the atomic operation to ensure that the updates are done safely. The code also includes a main function to test the `ssp` function.
+This code uses OpenMP to parallelize the Bellman-Ford algorithm. The outer loop iterates over all vertices, and the inner loop relaxes all edges. The `#pragma omp atomic` directive is used to ensure that the update to `dist[v]` is done safely. The `std::numeric_limits<double>::infinity()` is used to initialize the distances to infinity. The code also includes a main function to test the `ssp` function.

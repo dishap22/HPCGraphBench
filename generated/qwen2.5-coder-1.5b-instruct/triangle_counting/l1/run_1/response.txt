@@ -18,7 +18,7 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
         for (int j = start; j < end; ++j) {
             int neighbor1 = col_indices[j];
             
-            // Iterate over all other vertices that have been processed so far
+            // Iterate over all remaining neighbours after the first one
             for (int k = j + 1; k < end; ++k) {
                 int neighbor2 = col_indices[k];
                 
@@ -34,4 +34,4 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
 }
 ```
 
-This code snippet defines a function `count_triangles` that takes the number of vertices `n`, and pointers to the row offsets array `row_offsets` and the column indices array `col_indices` as input. It returns the total number of triangles in the graph. The function uses OpenMP to parallelize the inner loop over all pairs of neighbours for each vertex, reducing the number of iterations needed to count the triangles.
+This code snippet defines a parallel implementation of triangle counting in C++ using OpenMP. The `count_triangles` function takes the number of vertices `n`, the row offsets array `row_offsets`, and the column indices array `col_indices` as input. It iterates over all vertices and their neighbours in parallel, checking for triangles formed by any pair of neighbours that are not equal to the current vertex. The result is accumulated using the `reduction` clause to ensure correctness across multiple threads.

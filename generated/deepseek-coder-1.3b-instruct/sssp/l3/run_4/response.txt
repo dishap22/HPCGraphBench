@@ -2,23 +2,45 @@ Here is the C++ implementation of the parallel Bellman-Ford SSSP algorithm using
 
 ```cpp
 #include <algorithm>
-#include <climits>
+#include <limits>
 #include <omp.h>
 
 void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
-    #pragma omp parallel for schedule(static)
-    for (int i = 0; i < m; i++) {
-        int u = src[i];
-        int v = dst[i];
-        double w = weight[i];
-        if (dist[u] + w < dist[v]) {
-            #pragma omp atomic
-            dist[v] = dist[u] + w;
+    std::fill(dist, dist + n, std::numeric_limits<double>::infinity());
+    dist[source] = 0;
+
+    bool changed;
+    int pass = 0;
+
+    while (pass < n - 1) {
+        changed = false;
+
+        #pragma omp parallel for schedule(static)
+        for (int i = 0; i < m; ++i) {
+            int u = src[i];
+            int v = dst[i];
+            double w = weight[i];
+
+            if (dist[u] + w < dist[v]) {
+                double old_dist = dist[v];
+                double new_dist = dist[u] + w;
+
+                if (old_dist < new_dist) {
+                    dist[v] = new_dist;
+                    changed = true;
+                }
+            }
         }
+
+        if (!changed) {
+            break;
+        }
+
+        pass++;
     }
 }
 ```
 
-This function uses OpenMP to parallelize the loop over all edges. The `schedule(static)` clause specifies that the loop should be executed in a static schedule, which means that the loop iterations should be executed in a single thread. The `#pragma omp atomic` directive is used to ensure that the update to `dist[v]` is thread-safe.
+This code uses OpenMP to parallelize the loop over the edges. The `schedule(static)` clause in the `#pragma omp parallel for` directive tells OpenMP to execute each iteration of the loop on a single thread. The `changed` variable is used to determine if any updates to the distances have occurred. If no updates occur in a pass, the algorithm terminates.
 
-Please note that the `#pragma omp parallel for schedule(static)` directive is used to parallelize the loop over all edges. The `schedule(static)` clause specifies that the loop should be executed in a static schedule, which means that the loop iterations should be executed in a single thread. The `#pragma omp atomic` directive is used to ensure that the update to `dist[v]` is thread-safe.
+Please note that the code assumes that the graph is represented as an adjacency list and that the source vertex is 0. If your graph is represented differently, you may need to adjust the code accordingly.

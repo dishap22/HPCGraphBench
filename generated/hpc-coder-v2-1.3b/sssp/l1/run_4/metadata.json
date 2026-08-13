@@ -3,17 +3,16 @@
   "problem": "sssp",
   "prompt_level": "l1",
   "run": 4,
-  "timestamp": "2026-08-11T07:31:12.883670+00:00",
-  "generation_time": 26.23317979602143,
+  "timestamp": "2026-08-13T07:56:39.753826+00:00",
+  "generation_time": 140.6129876969935,
   "code_extracted": true,
   "prompt_tokens": 196,
-  "output_tokens": 736,
-  "compile_success": false,
-  "compile_time": 0.3564369659870863,
+  "output_tokens": 833,
+  "compile_success": null,
+  "compile_time": null,
   "execution_success": null,
   "execution_time": null,
   "timed_out": null,
   "output_correct": null,
-  "correctness_details": null,
-  "compile_return_code": 1
+  "correctness_details": null
 }

@@ -8,31 +8,38 @@ Here is the C++ implementation of the parallel frontier-based BFS algorithm usin
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
     std::vector<int> frontier(1, source);
     std::vector<int> next_frontier;
-    std::vector<bool> visited(n, false);
+    std::vector<bool> discovered(n, false);
     dist[source] = 0;
-    visited[source] = true;
+    discovered[source] = true;
     int level = 0;
 
     omp_set_num_threads(4); // Set the number of threads
 
-    while (!frontier.empty()) {
-        next_frontier.clear();
-        #pragma omp parallel for private(next_frontier) shared(frontier)
-        for (int u : frontier) {
-            for (int i = row_offsets[u]; i < row_offsets[u + 1]; ++i) {
-                int v = col_indices[i];
-                if (!visited[v]) {
+    #pragma omp parallel
+    {
+        #pragma omp for schedule(static)
+        for (int i = 0; i < frontier.size(); ++i) {
+            int u = frontier[i];
+            for (int j = row_offsets[u]; j < row_offsets[u + 1]; ++j) {
+                int v = col_indices[j];
+                if (!discovered[v]) {
                     #pragma omp atomic
                     dist[v] = level + 1;
-                    visited[v] = true;
+                    discovered[v] = true;
                     next_frontier.push_back(v);
                 }
             }
         }
-        std::swap(frontier, next_frontier);
-        level++;
+
+        #pragma omp barrier
+
+        #pragma omp single
+        {
+            std::swap(frontier, next_frontier);
+            ++level;
+        }
     }
 }
 ```
 
-This code uses OpenMP to parallelize the BFS algorithm. The `#pragma omp parallel for` directive is used to parallelize the loop over the frontier. The `private(next_frontier)` clause means that each thread has its own copy of the next frontier, and the `shared(frontier)` clause means that the frontier is shared among all threads. The `#pragma omp atomic` directive is used to ensure that the distance is updated atomically, avoiding race conditions. The `next_frontier.push_back(v)` line is used to add the new discovered vertices to the next frontier. The `std::swap(frontier, next_frontier)` line is used to update the frontier and the level of the algorithm.
+This code uses OpenMP to parallelize the BFS algorithm. The `#pragma omp parallel` directive starts a new parallel region. Inside this region, the algorithm iterates over the frontier and for each vertex, it iterates over its neighbors. If a neighbor has not been discovered, it is discovered and added to the next frontier. The `#pragma omp barrier` ensures that all threads have finished their iteration over the frontier before the next level is started. The `#pragma omp single` ensures that the frontier is updated to the next frontier once all threads have finished their iteration. The `#pragma omp atomic` ensures that the distance is updated atomically, preventing race conditions.

@@ -8,16 +8,16 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
 
     // Iterate over all vertices
     for (int i = 0; i < n; ++i) {
-        // Get the start and end indices of the current vertex's neighbours
+        // Get the start and end indices of the vertex's neighbours
         int start = row_offsets[i];
         int end = row_offsets[i + 1];
 
-        // Iterate over all pairs of neighbours for the current vertex
+        // Iterate over all pairs of neighbours
         #pragma omp parallel for reduction(+:num_triangles)
-        for (int j = start; j < end; ++j) {
+        for (int j = start; j < end - 1; ++j) {
             for (int k = j + 1; k < end; ++k) {
-                // Check if the two neighbours form a triangle with the current vertex
-                if (col_indices[j] == i && col_indices[k] == i) {
+                // Check if the third neighbour exists and is also a neighbour of the first two
+                if (col_indices[k] > col_indices[j] && col_indices[k] <= col_indices[end - 1]) {
                     ++num_triangles;
                 }
             }

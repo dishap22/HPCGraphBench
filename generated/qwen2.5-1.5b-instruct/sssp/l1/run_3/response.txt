@@ -1,0 +1,52 @@
+```cpp
+#include <omp.h>
+#include <iostream>
+
+// Function to implement the Bellman-Ford algorithm in parallel
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    #pragma omp parallel for default(none) shared(n, m, src, dst, weight, source, dist)
+    for (int i = 0; i < n; ++i) {
+        dist[i] = std::numeric_limits<double>::infinity();
+        dist[source] = 0;
+    }
+
+    // Relaxation loop
+    for (int k = 1; k <= n - 1; ++k) {
+        for (int i = 0; i < m; ++i) {
+            if (src[i] != -1 && dist[src[i]] + weight[i] < dist[dst[i]]) {
+                dist[dst[i]] = dist[src[i]] + weight[i];
+            }
+        }
+    }
+
+    // Check for negative cycles
+    for (int i = 0; i < m; ++i) {
+        if (src[i] != -1 && dist[src[i]] + weight[i] < dist[dst[i]]) {
+            std::cout << "Negative cycle detected!" << std::endl;
+            return;
+        }
+    }
+}
+
+// Dummy data points for testing
+const int N = 5;
+const int M = 6;
+
+int main() {
+    const int src[M] = {0, 2, 3, 4, 5};
+    const int dst[M] = {1, 2, 3, 4, 5};
+    const double weight[M] = {1, 2, 3, 4, 5};
+
+    double dist[N];
+
+    sssp(N, M, src, dst, weight, 0, dist);
+
+    for (int i = 0; i < N; ++i) {
+        std::cout << "Distance from source to node " << i << ": " << dist[i] << std::endl;
+    }
+
+    return 0;
+}
+```
+
+This code snippet implements the Bellman-Ford algorithm in parallel using OpenMP. It calculates the shortest distances from a given source node to all other nodes in a graph represented by an edge list. The `main` function provides some dummy data points for testing purposes.

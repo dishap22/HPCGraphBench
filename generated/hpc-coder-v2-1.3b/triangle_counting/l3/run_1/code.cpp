@@ -1,23 +1,30 @@
-#include<iostream>
-#include<vector>
-#include<algorithm>
-#include<omp.h>
-
-using namespace std;
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <omp.h>
 
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
     long long count = 0;
     #pragma omp parallel for reduction(+:count)
     for (int u = 0; u < n; u++) {
-        for (int i = row_offsets[u]; i < row_offsets[u + 1]; i++) {
-            int v = col_indices[i];
-            for (int j = row_offsets[v]; j < row_offsets[v + 1]; j++) {
-                if (col_indices[j] > v) {
-                    int a = col_indices[i];
-                    int b = col_indices[j];
-                    if (a == b) {
-                        count++;
-                    }
+        int* neighbours = col_indices + row_offsets[u];
+        int size = row_offsets[u + 1] - row_offsets[u];
+        for (int v = u + 1; v < n; v++) {
+            int* neighbours_v = col_indices + row_offsets[v];
+            int size_v = row_offsets[v + 1] - row_offsets[v];
+            int i = 0, j = 0;
+            while (i < size && j < size_v) {
+                int a = neighbours[i];
+                int b = neighbours_v[j];
+                if (a == b) {
+                    #pragma omp atomic
+                    count++;
+                    i++;
+                    j++;
+                } else if (a < b) {
+                    i++;
+                } else {
+                    j++;
                 }
             }
         }

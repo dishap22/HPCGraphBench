@@ -10,19 +10,13 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
         int j = row_offsets[u + 1];
 
         for (int v = i; v < j; v++) {
-            while (col_indices[v] > u && col_indices[v + 1] > u) {
-                int a = col_indices[v];
-                int b = col_indices[v + 1];
+            int a = col_indices[v];
+            int b = col_indices[v + 1];
 
-                if (a == b) {
-                    local_count++;
-                    v++;
-                } else if (a < b) {
-                    v++;
-                } else {
-                    v++;
-                }
-            }
+            while (a < b && col_indices[a] <= u) a++;
+            while (b < j && col_indices[b] <= u) b++;
+
+            if (a < b && col_indices[a] > u && col_indices[b] > u) local_count++;
         }
 
         #pragma omp atomic

@@ -29,7 +29,7 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
         int v = dst[i];
         double w = weight[i];
         if (dist[u] != INFINITY && dist[u] + w < dist[v]) {
-            throw std::runtime_error("Graph contains a negative-weight cycle");
+            throw std::runtime_error("Graph contains negative-weight cycle");
         }
     }
 }

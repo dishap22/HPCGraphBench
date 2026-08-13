@@ -1,4 +1,4 @@
-Here is the C++ code for the parallel triangle counting algorithm using OpenMP:
+Here is the C++ function that implements the parallel triangle counting algorithm using OpenMP:
 
 ```cpp
 #include <omp.h>
@@ -13,19 +13,13 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
         int j = row_offsets[u + 1];
 
         for (int v = i; v < j; v++) {
-            while (col_indices[v] > u && col_indices[v + 1] > u) {
-                int a = col_indices[v];
-                int b = col_indices[v + 1];
+            int a = col_indices[v];
+            int b = col_indices[v + 1];
 
-                if (a == b) {
-                    local_count++;
-                    v++;
-                } else if (a < b) {
-                    v++;
-                } else {
-                    v++;
-                }
-            }
+            while (a < b && col_indices[a] <= u) a++;
+            while (b < j && col_indices[b] <= u) b++;
+
+            if (a < b && col_indices[a] > u && col_indices[b] > u) local_count++;
         }
 
         #pragma omp atomic
@@ -36,4 +30,4 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
 }
 ```
 
-This code uses OpenMP's parallel for directive to parallelize the loop over the vertices. The reduction clause is used to add the local count to the global count atomically. The loop variable `v` is incremented in each iteration, so the loop is sequential. The loop body is also sequential, so the loop is also sequential.
+This function uses OpenMP's parallel for directive to parallelize the loop over the vertices. The reduction clause is used to ensure that the count variable is updated atomically by each thread. The atomic keyword ensures that the operation is performed in a single step, preventing race conditions.

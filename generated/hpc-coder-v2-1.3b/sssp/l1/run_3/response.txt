@@ -1,6 +1,6 @@
-The Bellman-Ford single source shortest paths algorithm is a dynamic programming algorithm that can be used to find the shortest paths from a single source to all other vertices in a weighted graph. It is a modification of the standard shortest path algorithm, which finds the shortest path from a single source to all other vertices in a graph.
+The Bellman-Ford single-source shortest paths algorithm is a graph traversal algorithm that finds the shortest path from a single source vertex to all other vertices in a given graph. The algorithm uses dynamic programming to find the shortest path from the source vertex to all other vertices in the graph.
 
-Here is the C++ implementation of the Bellman-Ford single source shortest paths algorithm using OpenMP:
+Here is the C++ implementation of the Bellman-Ford single-source shortest paths algorithm using OpenMP:
 
 ```cpp
 #include <iostream>
@@ -10,38 +10,54 @@ Here is the C++ implementation of the Bellman-Ford single source shortest paths 
 
 void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
     #pragma omp parallel for
-    for (int i = 0; i < m; i++) {
-        int u = src[i];
-        int v = dst[i];
-        double w = weight[i];
-        if (dist[u] != std::numeric_limits<double>::infinity() && dist[u] + w < dist[v]) {
-            dist[v] = dist[u] + w;
-        }
-    }
-}
-
-int main() {
-    int n = 5; // number of vertices
-    int m = 6; // number of edges
-    int src[m] = {0, 1, 2, 3, 4, 0};
-    int dst[m] = {1, 2, 3, 4, 0, 1};
-    double weight[m] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
-    int source = 0;
-    double dist[n];
-
     for (int i = 0; i < n; i++) {
         dist[i] = std::numeric_limits<double>::infinity();
     }
     dist[source] = 0.0;
 
+    for (int i = 0; i < n - 1; i++) {
+        #pragma omp parallel for
+        for (int j = 0; j < m; j++) {
+            int u = src[j];
+            int v = dst[j];
+            double w = weight[j];
+            if (dist[u] != std::numeric_limits<double>::infinity() && dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+            }
+        }
+    }
+
+    // Check for negative-weight cycles
+    #pragma omp parallel for
+    for (int j = 0; j < m; j++) {
+        int u = src[j];
+        int v = dst[j];
+        double w = weight[j];
+        if (dist[u] != std::numeric_limits<double>::infinity() && dist[u] + w < dist[v]) {
+            std::cerr << "Negative-weight cycle detected" << std::endl;
+            exit(1);
+        }
+    }
+}
+
+int main() {
+    int n = 5; // Number of vertices
+    int m = 6; // Number of edges
+    int src[m] = {0, 1, 2, 3, 4, 4}; // Source vertex
+    int dst[m] = {1, 2, 3, 4, 5, 0}; // Destination vertex
+    double weight[m] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0}; // Weight of the edges
+    int source = 0; // Source vertex
+    double dist[n]; // Array to store shortest distances
+
     ssp(n, m, src, dst, weight, source, dist);
 
+    // Print the shortest distances from the source vertex
     for (int i = 0; i < n; i++) {
-        std::cout << "Shortest distance from source to vertex " << i << ": " << dist[i] << std::endl;
+        std::cout << "Shortest distance from vertex " << source << " to vertex " << i << ": " << dist[i] << std::endl;
     }
 
     return 0;
 }
 ```
 
-This program uses OpenMP to parallelize the loop that updates the shortest distances. The `ssp` function takes the number of vertices, number of edges, source vertex, source-destination pairs, weights, and the distance array as input and updates the distance array accordingly. The `main` function initializes the distance array, calls the `ssp` function, and prints the shortest distances from the source to all other vertices.
+This implementation uses OpenMP to parallelize the outer loop of the Bellman-Ford algorithm, which allows for faster execution on multi-core systems. The `#pragma omp parallel for` directive is used to parallelize the loops, and the `std::numeric_limits<double>::infinity()` constant is used to initialize the distances to infinity. The algorithm then checks for negative-weight cycles and prints an error message if a negative-weight cycle is detected.

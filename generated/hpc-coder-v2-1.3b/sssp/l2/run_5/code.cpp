@@ -8,7 +8,7 @@ void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* d
     for (int i = 0; i < n; i++) {
         dist[i] = std::numeric_limits<double>::infinity();
     }
-    dist[source] = 0;
+    dist[source] = 0.0;
 
     for (int i = 0; i < n - 1; i++) {
         #pragma omp parallel for

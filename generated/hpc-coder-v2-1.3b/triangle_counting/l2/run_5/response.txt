@@ -1,4 +1,6 @@
-Here is the C++ code that uses OpenMP to count the number of triangles in a graph:
+The problem is to count the number of triangles in a graph, where each triangle is a set of three vertices that are all pairwise connected. The graph is stored in CSR format, where row_offsets[] gives the range of each vertex's neighbors, and col_indices[] lists the indices of the neighbors.
+
+Here is the C++ code to solve this problem using OpenMP:
 
 ```cpp
 #include <iostream>
@@ -10,31 +12,34 @@ using namespace std;
 
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
     long long total_triangles = 0;
+
     #pragma omp parallel for reduction(+:total_triangles)
     for (int u = 0; u < n; u++) {
-        int row_start = row_offsets[u];
-        int row_end = row_offsets[u + 1];
-        for (int v = row_start; v < row_end; v++) {
-            int start = col_indices[v];
-            int end = col_indices[v + 1];
-            for (int w = start; w < end; w++) {
-                if (col_indices[w] > u) {
+        for (int v = row_offsets[u]; v < row_offsets[u + 1]; v++) {
+            for (int w = row_offsets[col_indices[v]]; w < row_offsets[col_indices[v] + 1]; w++) {
+                if (col_indices[v] != col_indices[w]) {
                     total_triangles++;
                 }
             }
         }
     }
+
     return total_triangles;
 }
 
 int main() {
     int n = 5;
-    int row_offsets[] = {0, 2, 4, 6, 8};
-    int col_indices[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+    int row_offsets[] = {0, 2, 3, 5, 6, 8};
+    int col_indices[] = {0, 1, 2, 3, 4, 4, 5, 5, 5};
+
     long long total_triangles = count_triangles(n, row_offsets, col_indices);
+
     cout << "Total triangles: " << total_triangles << endl;
+
     return 0;
 }
 ```
 
-This code uses OpenMP to parallelize the outer loop that iterates over the vertices. The `reduction(+:total_triangles)` clause ensures that the `total_triangles` variable is correctly updated by each thread. The inner loops iterate over the edges of the graph, and the `if` statement checks if the edge is a triangle. If it is, the `total_triangles` variable is incremented. The `main` function demonstrates how to use the `count_triangles` function.
+This code uses OpenMP to parallelize the outermost loop, which iterates over each vertex. The `reduction(+:total_triangles)` clause is used to ensure that the `total_triangles` variable is correctly updated by each thread. The inner loops iterate over each pair of neighbors of vertex `u`, and the outermost loop iterates over each vertex `u`. The inner loops iterate over each pair of neighbors of vertex `v`, and the outermost loop iterates over each vertex `v`. The inner loops iterate over each pair of neighbors of vertex `w`, and the outermost loop iterates over each vertex `w`.
+
+The code also includes a simple driver function `main()` to test the `count_triangles()` function. The `count_triangles()` function is called with the given input data, and the total number of triangles is printed to the console.

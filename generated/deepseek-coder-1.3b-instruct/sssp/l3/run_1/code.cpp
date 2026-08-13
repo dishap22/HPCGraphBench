@@ -1,6 +1,5 @@
 #include <omp.h>
-#include <algorithm>
-#include <climits>
+#include <limits.h>
 
 void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
     #pragma omp parallel for schedule(static)
@@ -10,7 +9,7 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
         double w = weight[i];
         if (dist[u] + w < dist[v]) {
             #pragma omp atomic
-            dist[v] = std::min(dist[v], dist[u] + w);
+            dist[v] = dist[u] + w;
         }
     }
 }

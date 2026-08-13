@@ -4,7 +4,6 @@ Here is a parallel single-source shortest paths implementation in C++ using Open
 #include <iostream>
 #include <vector>
 #include <omp.h>
-
 #define INFINITY 1e9
 
 void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
@@ -19,9 +18,11 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
         int v = dst[i];
         double w = weight[i];
 
-        if (dist[u] != INFINITY && dist[u] + w < dist[v]) {
-            #pragma omp atomic
-            dist[v] = dist[u] + w;
+        #pragma omp critical
+        {
+            if (dist[u] != INFINITY && dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+            }
         }
     }
 }
@@ -45,6 +46,4 @@ int main() {
 }
 ```
 
-This code first initializes the distance from the source to all other vertices to infinity. Then, for each edge, it relaxes the edge if the new distance is smaller than the current one. The relaxation is done in a parallel region using OpenMP's parallel for schedule(static) directive. The atomic keyword ensures that the update is done safely without any race condition.
-
-Please note that the code assumes that the graph is connected and that the source vertex is reachable from all other vertices. If the graph is not connected, the code will not terminate.
+This code first initializes the distance from the source to all other vertices to infinity. Then, for each edge, it relaxes the edge if the new distance is smaller than the old distance. The critical section ensures that only one thread can update the distance to a particular vertex at a time, avoiding race conditions. The schedule(static) clause ensures that all iterations of the loop are executed in a static schedule, which ensures that all iterations are executed in the same order.

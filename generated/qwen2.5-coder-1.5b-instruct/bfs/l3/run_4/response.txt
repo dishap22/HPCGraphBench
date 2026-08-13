@@ -1,32 +1,37 @@
 ```cpp
-#include <iostream>
-#include <vector>
 #include <omp.h>
+#include <vector>
 
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    // Initialize distances array with -1
-    std::fill(dist, dist+n, -1);
+    std::vector<int> frontier(n);
+    std::vector<int> next_frontier(n);
+    int level = 0;
 
-    // Set the distance of the source vertex to 0
+    // Initialize distances and frontier
     dist[source] = 0;
+    frontier[0] = source;
 
-    // Create a queue and enqueue the source vertex
-    std::vector<int> queue;
-    queue.push_back(source);
-
-    // Perform BFS using OpenMP
-#pragma omp parallel for
-    for (int i = 0; i < queue.size(); ++i) {
-        int u = queue[i];
-        for (int j = row_offsets[u]; j < row_offsets[u+1]; ++j) {
-            int v = col_indices[j];
-            if (dist[v] == -1) {
-                dist[v] = dist[u] + 1;
-                queue.push_back(v);
+    while (!frontier.empty()) {
+        next_frontier.clear();
+        #pragma omp parallel for reduction(+:next_frontier)
+        for (int i = 0; i < frontier.size(); ++i) {
+            int u = frontier[i];
+            for (int j = row_offsets[u]; j < row_offsets[u + 1]; ++j) {
+                int v = col_indices[j];
+                if (dist[v] == -1) {
+                    dist[v] = level + 1;
+                    next_frontier.push_back(v);
+                }
             }
         }
+
+        // Merge local frontiers into global frontier
+        #pragma omp atomic
+        frontier.insert(frontier.end(), next_frontier.begin(), next_frontier.end());
+
+        level++;
     }
 }
 ```
 
-This code snippet implements the BFS algorithm in parallel using OpenMP. The `bfs` function takes the number of vertices `n`, pointers to the row offsets and column indices of the CSR graph, the source vertex index, and a pointer to store the BFS distances. It initializes the distances array with -1, sets the distance of the source vertex to 0, and creates a queue to store the vertices to be processed. Then, it uses an OpenMP parallel loop to process each vertex in the queue, updating the distances of its neighbors and adding them to the queue if they have not been visited yet.
+This implementation uses OpenMP to parallelize the BFS traversal. The `#pragma omp parallel for` directive allows multiple threads to execute the inner loop concurrently. The `reduction(+:next_frontier)` clause ensures that the `next_frontier` vector is updated atomically across all threads, preventing race conditions. The final frontier is merged back into the original frontier after each level of traversal.

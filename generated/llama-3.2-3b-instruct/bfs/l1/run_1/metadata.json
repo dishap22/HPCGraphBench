@@ -3,17 +3,16 @@
   "problem": "bfs",
   "prompt_level": "l1",
   "run": 1,
-  "timestamp": "2026-08-11T05:16:47.542464+00:00",
-  "generation_time": 15.81834369013086,
+  "timestamp": "2026-08-13T12:16:50.892778+00:00",
+  "generation_time": 160.49689330000547,
   "code_extracted": true,
   "prompt_tokens": 138,
-  "output_tokens": 193,
-  "compile_success": true,
-  "compile_time": 0.556138499174267,
+  "output_tokens": 397,
+  "compile_success": null,
+  "compile_time": null,
   "execution_success": null,
   "execution_time": null,
   "timed_out": null,
   "output_correct": null,
-  "correctness_details": null,
-  "compile_return_code": 0
+  "correctness_details": null
 }

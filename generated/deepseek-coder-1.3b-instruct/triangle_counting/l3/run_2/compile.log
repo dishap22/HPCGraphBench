@@ -1,9 +1,0 @@
-Command: g++ -O3 -fopenmp -std=c++17 -o generated/deepseek-coder-1.3b-instruct/triangle_counting/l3/run_2/binary generated/deepseek-coder-1.3b-instruct/triangle_counting/l3/run_2/assembled.cpp
-Return code: 0
-Compile time: 0.278s
-
---- STDOUT ---
-
-
---- STDERR ---
-

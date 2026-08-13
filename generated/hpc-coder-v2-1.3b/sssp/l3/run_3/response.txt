@@ -1,24 +1,46 @@
-The following is the shortest-paths algorithm as a parallel OpenMP implementation in C++. The pseudocode below describes the algorithm sequentially. Your task is to implement it accurately, and not just wrap the sequential logic in a parallel region. The graph: edge list, parallel arrays src[i], dst[i], weight[i] for i in [0, m).
+Here is the C++ function that implements the parallel Bellman-Ford algorithm using OpenMP:
 
-```c++
+```cpp
 #include <iostream>
 #include <vector>
-#include <algorithm>
+#include <limits>
 #include <omp.h>
 
-using namespace std;
-
-void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
     #pragma omp parallel for
     for (int i = 0; i < m; i++) {
         int u = src[i];
         int v = dst[i];
         double w = weight[i];
         if (dist[u] + w < dist[v]) {
-            dist[v] = dist[u] + w;
+            #pragma omp atomic
+            dist[v] = std::min(dist[v], dist[u] + w);
         }
     }
 }
+
+int main() {
+    int n = 5; // number of vertices
+    int m = 6; // number of edges
+    int src[m] = {0, 0, 1, 1, 2, 2};
+    int dst[m] = {1, 2, 2, 3, 3, 4};
+    double weight[m] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+    int source = 0;
+    double dist[n];
+
+    for (int i = 0; i < n; i++) {
+        dist[i] = std::numeric_limits<double>::infinity();
+    }
+    dist[source] = 0.0;
+
+    sssp(n, m, src, dst, weight, source, dist);
+
+    for (int i = 0; i < n; i++) {
+        std::cout << "Dist[" << i << "] = " << dist[i] << std::endl;
+    }
+
+    return 0;
+}
 ```
 
-This function is a correct implementation of the shortest-paths algorithm as a parallel OpenMP implementation in C++. The `#pragma omp parallel for` directive is used to parallelize the loop that iterates over the edges in the graph. The loop is executed in parallel by multiple threads, and the `if` statement ensures that the update to the distance array is done correctly.
+This code uses OpenMP to parallelize the Bellman-Ford algorithm, which is a common algorithm for finding shortest paths in a graph. The `sssp` function implements the parallel Bellman-Ford algorithm, and the `main` function demonstrates how to use it. The `#pragma omp atomic` directive is used to ensure thread safety when updating the `dist` array.

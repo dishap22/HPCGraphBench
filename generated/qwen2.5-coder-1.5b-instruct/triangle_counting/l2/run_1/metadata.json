@@ -3,17 +3,16 @@
   "problem": "triangle_counting",
   "prompt_level": "l2",
   "run": 1,
-  "timestamp": "2026-08-11T12:42:02.039448+00:00",
-  "generation_time": 112.72788862699963,
+  "timestamp": "2026-08-13T09:23:59.650282+00:00",
+  "generation_time": 105.80096132299514,
   "code_extracted": true,
   "prompt_tokens": 344,
-  "output_tokens": 509,
-  "compile_success": false,
-  "compile_time": 0.4380499309991137,
+  "output_tokens": 510,
+  "compile_success": null,
+  "compile_time": null,
   "execution_success": null,
   "execution_time": null,
   "timed_out": null,
   "output_correct": null,
-  "correctness_details": null,
-  "compile_return_code": 1
+  "correctness_details": null
 }

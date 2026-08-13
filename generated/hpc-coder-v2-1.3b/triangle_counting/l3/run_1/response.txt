@@ -1,41 +1,39 @@
-The problem is to count the number of triangles in a graph. A triangle is formed by three vertices. The algorithm should be able to count the number of triangles in a graph in parallel. Here is the pseudocode for the algorithm:
+Here is the C++ function that implements the parallel triangle counting algorithm using OpenMP:
 
 ```cpp
-#include<iostream>
-#include<vector>
-#include<algorithm>
-#include<omp.h>
-
-using namespace std;
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <omp.h>
 
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
     long long count = 0;
     #pragma omp parallel for reduction(+:count)
     for (int u = 0; u < n; u++) {
-        for (int i = row_offsets[u]; i < row_offsets[u + 1]; i++) {
-            int v = col_indices[i];
-            for (int j = row_offsets[v]; j < row_offsets[v + 1]; j++) {
-                if (col_indices[j] > v) {
-                    int a = col_indices[i];
-                    int b = col_indices[j];
-                    if (a == b) {
-                        count++;
-                    }
+        int* neighbours = col_indices + row_offsets[u];
+        int size = row_offsets[u + 1] - row_offsets[u];
+        for (int v = u + 1; v < n; v++) {
+            int* neighbours_v = col_indices + row_offsets[v];
+            int size_v = row_offsets[v + 1] - row_offsets[v];
+            int i = 0, j = 0;
+            while (i < size && j < size_v) {
+                int a = neighbours[i];
+                int b = neighbours_v[j];
+                if (a == b) {
+                    #pragma omp atomic
+                    count++;
+                    i++;
+                    j++;
+                } else if (a < b) {
+                    i++;
+                } else {
+                    j++;
                 }
             }
         }
     }
     return count;
 }
-
-int main() {
-    int n = 5;
-    int row_offsets[] = {0, 2, 4, 6, 8};
-    int col_indices[] = {1, 2, 3, 4, 5, 2, 3, 4, 5, 1, 2, 3, 4, 5};
-    long long count = count_triangles(n, row_offsets, col_indices);
-    cout << "Number of triangles: " << count << endl;
-    return 0;
-}
 ```
 
-In this code, we use OpenMP to parallelize the outer loop. The `reduction(+:count)` clause is used to ensure that the `count` variable is correctly updated in parallel. The inner loop is not parallelized, as it is not necessary for the problem. The `count` variable is incremented by 1 for each common neighbor pair of `u` and `v` that are also greater than `v`. The `main` function demonstrates how to use the `count_triangles` function.
+This function uses OpenMP to parallelize the outer loop over u. The `reduction(+:count)` clause ensures that the `count` variable is correctly updated by each thread. The inner loop over v is not parallelized, as it is already optimized for cache locality and does not benefit from parallelization. The `#pragma omp atomic` directive is used to ensure that the increment of `count` is atomic, as multiple threads may try to increment it simultaneously.

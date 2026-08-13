@@ -1,32 +1,35 @@
-#include <omp.h>
 #include <algorithm>
-#include <climits>
+#include <atomic>
+#include <limits>
+#include <omp.h>
 
 void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
-    #pragma omp parallel for schedule(static)
-    for (int pass = 0; pass < n - 1; ++pass) {
-        bool changed = false;
-        for (int i = 0; i < m; ++i) {
+    dist[source] = 0.0;
+    bool changed;
+    int pass = 0;
+
+    while (pass < n - 1) {
+        changed = false;
+
+        #pragma omp parallel for schedule(static) reduction(max:changed)
+        for (int i = 0; i < m; i++) {
             int u = src[i];
             int v = dst[i];
             double w = weight[i];
+
             if (dist[u] + w < dist[v]) {
-                #pragma omp atomic
-                dist[v] = std::min(dist[v], dist[u] + w);
-                changed = true;
+                double newDist = std::min(dist[u], dist[v] + w);
+                if (dist[v] < newDist) {
+                    dist[v] = newDist;
+                    changed = true;
+                }
             }
         }
-    }
 
-    #pragma omp parallel for schedule(static)
-    for (int i = 0; i < n; ++i) {
-        int u = source;
-        int v = i;
-        double w = dist[i];
-        if (dist[u] + w < dist[v]) {
-            #pragma omp atomic
-            dist[v] = std::min(dist[v], dist[u] + w);
-            changed = true;
+        if (!changed) {
+            break;
         }
+
+        pass++;
     }
 }

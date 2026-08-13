@@ -1,4 +1,4 @@
-Here is a parallel implementation of BFS in C++ using OpenMP. This code assumes that the graph is represented as an adjacency list.
+Here is a parallel implementation of BFS in C++ using OpenMP. This implementation assumes that the graph is represented as an adjacency list.
 
 ```cpp
 #include <vector>
@@ -19,8 +19,8 @@ void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
             for (int j = row_offsets[vertex]; j < row_offsets[vertex + 1]; j++) {
                 int neighbour = col_indices[j];
                 if (dist[neighbour] == -1) {
-                    dist[neighbour] = dist[vertex] + 1;
                     next_frontier.push_back(neighbour);
+                    dist[neighbour] = dist[vertex] + 1;
                 }
             }
         }
@@ -31,6 +31,10 @@ void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
 }
 ```
 
-This code uses OpenMP to parallelize the BFS process. The `#pragma omp parallel for` directive is used to parallelize the loop over the current frontier. The `default(none)` clause means that the default clause for the loop is not specified, and the `shared` clause means that the variables are shared among the threads. The `shared` clause is necessary because the variables `current_frontier`, `next_frontier`, `dist`, `n`, `row_offsets`, and `col_indices` are used in the loop.
+This code uses OpenMP to parallelize the BFS process. The `#pragma omp parallel for` directive is used to parallelize the loop over the current frontier. The `default(none)` clause means that the default clause for the loop is not specified, and the `shared` clause means that the loop variables are shared among the threads. The `shared` clause is necessary because the loop variables (`current_frontier`, `next_frontier`, `dist`, `n`, `row_offsets`, `col_indices`) are used in the loop body.
 
-Please note that this code assumes that the graph is connected and that all distances are initially set to -1. If the graph is not connected or the distances are not initially set to -1, the code may not work correctly.
+The `omp parallel for` directive is used to parallelize the loop over the current frontier. The `default(none)` clause means that the default clause for the loop is not specified, and the `shared` clause means that the loop variables are shared among the threads. The `shared` clause is necessary because the loop variables (`current_frontier`, `next_frontier`, `dist`, `n`, `row_offsets`, `col_indices`) are used in the loop body.
+
+The `current_frontier` vector is used to hold the vertices at the current distance, and the `next_frontier` vector is used to hold the vertices at the next distance. The `dist` array is used to store the BFS distance from the source to each vertex. The `source` is the source vertex of the BFS.
+
+The `while` loop continues until there are no more vertices in the current frontier. In each iteration, the code parallels over the current frontier, updating the `next_frontier` vector with the vertices at the next distance, and updating the `dist` array with the BFS distance from the source to each vertex. After the loop, the `current_frontier` vector is cleared and the `current_frontier` vector is swapped with the `next_frontier` vector, effectively advancing to the next level of the BFS.

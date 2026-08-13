@@ -1,21 +1,38 @@
 #include <iostream>
 #include <vector>
-#include <queue>
 #include <omp.h>
 
+using namespace std;
+
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    std::queue<int> queue;
-    queue.push(source);
-    dist[source] = 0;
+    #pragma omp parallel
+    {
+        #pragma omp single
+        {
+            vector<int> frontier = {source};
+            vector<int> local_next_frontier;
+            dist[source] = 0;
+            int level = 0;
 
-    while (!queue.empty()) {
-        int u = queue.front();
-        queue.pop();
-
-        for (int v = row_offsets[u]; v < row_offsets[u + 1]; v++) {
-            if (dist[col_indices[v]] == -1) {
-                dist[col_indices[v]] = dist[u] + 1;
-                queue.push(col_indices[v]);
+            while (!frontier.empty()) {
+                #pragma omp for
+                for (int i = 0; i < frontier.size(); i++) {
+                    int u = frontier[i];
+                    for (int v = row_offsets[u]; v < row_offsets[u + 1]; v++) {
+                        if (dist[col_indices[v]] == -1) {
+                            #pragma omp atomic
+                            dist[col_indices[v]] = level + 1;
+                            local_next_frontier.push_back(col_indices[v]);
+                        }
+                    }
+                }
+                #pragma omp critical
+                {
+                    frontier.clear();
+                    frontier.insert(frontier.end(), local_next_frontier.begin(), local_next_frontier.end());
+                    local_next_frontier.clear();
+                }
+                level++;
             }
         }
     }

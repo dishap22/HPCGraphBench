@@ -24,7 +24,7 @@ std::vector<int> intersect_sorted(const std::vector<int>& vec1, const std::vecto
     return result;
 }
 
-// Parallel triangle counting function using OpenMP
+// Parallelized triangle counting function
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
     long long total_triangles = 0;
 
@@ -35,15 +35,17 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
         int end = row_offsets[i + 1];
 
         // Sort the neighbor indices
-        std::vector<int> neighbors(col_indices + start, col_indices + end);
+        std::sort(col_indices + start, col_indices + end);
 
-        // Iterate over each neighbor j > i
-        for (int j = i + 1; j < n; ++j) {
-            // Find the intersection of neighbors[i] and neighbors[j]
-            std::vector<int> common_neighbors = intersect_sorted(neighbors, col_indices + row_offsets[j]);
-
-            // Add the size of the intersection to the total triangle count
-            total_triangles += static_cast<long long>(common_neighbors.size());
+        // Iterate over the neighbors and count triangles
+        for (int j = start + 1; j < end; ++j) {
+            for (int k = j + 1; k < end; ++k) {
+                // Check if the current pair of neighbors has any common neighbors with the next neighbor
+                std::vector<int> common_neighbors = intersect_sorted(std::vector<int>{col_indices[j]}, std::vector<int>{col_indices[k]});
+                if (!common_neighbors.empty()) {
+                    total_triangles += common_neighbors.size();
+                }
+            }
         }
     }
 

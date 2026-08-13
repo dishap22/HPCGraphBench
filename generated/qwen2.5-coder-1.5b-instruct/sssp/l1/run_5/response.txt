@@ -15,7 +15,7 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
         }
     }
 
-    // Use OpenMP to perform Bellman-Ford in parallel
+    // Use OpenMP to parallelize the Bellman-Ford algorithm
 #pragma omp parallel for reduction(min:dist[])
     for (int k = 0; k < n - 1; ++k) {
         for (int i = 0; i < m; ++i) {
@@ -23,20 +23,21 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
             int v = dst[i];
             double w = weight[i];
 
-            if (dist[u] + w < dist[v]) {
+            // Relaxation step
+            if (dist[u] != INFINITY && dist[u] + w < dist[v]) {
                 dist[v] = dist[u] + w;
             }
         }
     }
 
     // Check for negative cycles
-#pragma omp parallel for reduction(max:dist[])
+    #pragma omp parallel for reduction(max:dist[])
     for (int i = 0; i < m; ++i) {
         int u = src[i];
         int v = dst[i];
         double w = weight[i];
 
-        if (dist[u] + w < dist[v]) {
+        if (dist[u] != INFINITY && dist[u] + w < dist[v]) {
             std::cout << "Negative cycle detected!" << std::endl;
             return;
         }
@@ -44,4 +45,4 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
 }
 ```
 
-This code snippet defines a parallel implementation of the Bellman-Ford single-source shortest paths algorithm using OpenMP. The `sssp` function takes the number of vertices `n`, the number of edges `m`, arrays for source and destination vertices (`src` and `dst`), an array for edge weights (`weight`), the source vertex index (`source`), and an array to store the shortest distances (`dist`). It initializes the distances to infinity except for the source vertex. Then, it uses OpenMP to iterate through all vertices multiple times, updating the distances based on the edges. After the first iteration, it checks for any negative cycles by iterating again and updating the distances. If a negative cycle is found, it prints a message indicating that a negative cycle exists and returns. Otherwise, it prints the shortest distances from the source vertex to all other vertices.
+This code snippet defines a parallel version of the Bellman-Ford algorithm using OpenMP. It initializes the distances to infinity except for the source vertex and then iterates through all edges multiple times, updating the distances based on the relaxation step. After the main loop, it checks for any negative cycles that might have been introduced during the iterations. If a negative cycle is found, it prints an error message and returns early. Otherwise, it updates the `dist` array with the shortest distances from the source vertex to all other vertices.

@@ -3,26 +3,24 @@
 #include <omp.h>
 
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    std::vector<int> current_frontier;
-    std::vector<int> next_frontier;
-
-    current_frontier.push_back(source);
+    std::vector<int> visited(n, 0);
+    std::queue<int> q;
+    q.push(source);
     dist[source] = 0;
+    visited[source] = 1;
 
-    while (!current_frontier.empty()) {
-        #pragma omp parallel for default(none) shared(current_frontier, next_frontier, dist, n, row_offsets, col_indices)
-        for (int i = 0; i < current_frontier.size(); i++) {
-            int vertex = current_frontier[i];
-            for (int j = row_offsets[vertex]; j < row_offsets[vertex + 1]; j++) {
-                int neighbour = col_indices[j];
-                if (dist[neighbour] == -1) {
-                    dist[neighbour] = dist[vertex] + 1;
-                    next_frontier.push_back(neighbour);
-                }
+    while (!q.empty()) {
+        int current = q.front();
+        q.pop();
+
+        #pragma omp parallel for schedule(static)
+        for (int i = row_offsets[current]; i < row_offsets[current + 1]; ++i) {
+            int neighbour = col_indices[i];
+            if (!visited[neighbour]) {
+                q.push(neighbour);
+                dist[neighbour] = dist[current] + 1;
+                visited[neighbour] = 1;
             }
         }
-
-        current_frontier.clear();
-        std::swap(current_frontier, next_frontier);
     }
 }

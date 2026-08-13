@@ -1,31 +1,31 @@
-#include <vector>
-#include <algorithm>
 #include <omp.h>
+#include <algorithm>
+#include <vector>
 
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
-    std::vector<int> row_offsets_vec(row_offsets, row_offsets + n + 1);
-    std::vector<int> col_indices_vec(col_indices, col_indices + n);
+    std::vector<int> inv_offsets(row_offsets, row_offsets + n + 1);
+    std::sort(inv_offsets.begin(), inv_offsets.end());
 
-    long long total_triangles = 0;
+    long long num_triangles = 0;
 
-    #pragma omp parallel for reduction(+:total_triangles)
-    for (int u = 0; u < n; ++u) {
-        int row_offset_u = row_offsets_vec[u];
-        int row_offset_u_plus_1 = row_offsets_vec[u + 1];
+    #pragma omp parallel for reduction(+:num_triangles)
+    for (int v = 0; v < n; ++v) {
+        int start = row_offsets[v];
+        int end = row_offsets[v + 1];
 
-        for (int v = row_offset_u; v < row_offset_u_plus_1; ++v) {
-            int w = col_indices_vec[v];
+        for (int i = start; i < end; ++i) {
+            int u = col_indices[i];
 
-            if (w > u) {
-                int common_neighbors = 0;
-                int end = std::lower_bound(col_indices_vec.begin() + row_offset_u_plus_1, col_indices_vec.begin() + row_offset_u_plus_1, w) - col_indices_vec.begin();
+            if (u > v) {
+                int j = std::upper_bound(inv_offsets.begin() + start, inv_offsets.begin() + end, u) - inv_offsets.begin();
+                int k = std::binary_search(inv_offsets.begin() + start, inv_offsets.begin() + end, v);
 
-                common_neighbors = end - (row_offset_u_plus_1 + row_offset_u);
-
-                total_triangles += common_neighbors;
+                if (k && j < end) {
+                    num_triangles += std::min(u, j) - start + 1;
+                }
             }
         }
     }
 
-    return total_triangles;
+    return num_triangles;
 }

@@ -1,0 +1,58 @@
+```cpp
+#include <omp.h>
+#include <iostream>
+
+// Function to count triangles in an undirected graph represented as CSR format
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    // Initialize variables for triangle counting
+    long long num_triangles = 0;
+    int i, j;
+
+    #pragma omp parallel for reduction(+:num_triangles)
+    for (i = 0; i < n; ++i) {
+        int start_index = row_offsets[i];
+        int end_index = row_offsets[i + 1];
+
+        while (start_index < end_index) {
+            int u = col_indices[start_index++];
+            int v = col_indices[start_index++];
+
+            if (u == v) continue; // Skip self-loops
+
+            // Check for triangles involving vertex u
+            for (j = 0; j < col_indices[end_index - 1] - col_indices[u]; ++j) {
+                int w = col_indices[j + u + 1];
+                if (w > v && w != u) { // Ensure w is different from u and v
+                    num_triangles++;
+                }
+            }
+
+            // Check for triangles involving vertex v
+            for (j = 0; j < col_indices[end_index - 1] - col_indices[v]; ++j) {
+                int w = col_indices[j + v + 1];
+                if (w > u && w != v) { // Ensure w is different from u and v
+                    num_triangles++;
+                }
+            }
+        }
+    }
+
+    return num_triangles;
+}
+
+int main() {
+    // Example usage
+    const int n = 5;
+    int row_offsets[n + 1] = {0};
+    int col_indices[2 * n] = {0};
+
+    // Populate row_offsets and col_indices with example data
+    // ...
+
+    std::cout << "Number of triangles: " << count_triangles(n, row_offsets, col_indices) << std::endl;
+
+    return 0;
+}
+```
+
+This code snippet defines a parallel version of the `count_triangles` function that counts triangles in an undirected graph represented in CSR format using OpenMP. The function iterates over all vertices and checks for triangles involving each vertex, considering both its own neighbors and those of other vertices. The use of OpenMP ensures efficient parallel execution on multi-core processors.

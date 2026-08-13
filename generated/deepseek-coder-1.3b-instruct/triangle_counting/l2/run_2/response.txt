@@ -1,4 +1,4 @@
-Here is a parallel implementation of triangle counting in C++ using OpenMP. This implementation assumes that the graph is stored in CSR format.
+Here is a parallel implementation of triangle counting using OpenMP in C++. This implementation assumes that the graph is stored in CSR format.
 
 ```cpp
 #include <vector>
@@ -12,18 +12,19 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
     long long total_triangles = 0;
 
     #pragma omp parallel for reduction(+:total_triangles)
-    for (int u = 0; u < n; ++u) {
+    for (int u = 0; u < n; u++) {
         int row_offset_u = row_offsets_vec[u];
         int row_offset_u_plus_1 = row_offsets_vec[u + 1];
 
-        for (int v = row_offset_u; v < row_offset_u_plus_1; ++v) {
+        for (int v = row_offset_u; v < row_offset_u_plus_1; v++) {
             int w = col_indices_vec[v];
 
             if (w > u) {
                 int common_neighbors = 0;
                 int end = std::lower_bound(col_indices_vec.begin() + row_offset_u_plus_1, col_indices_vec.begin() + row_offset_u_plus_1, w) - col_indices_vec.begin();
 
-                common_neighbors = end - (row_offset_u_plus_1 + row_offset_u);
+                common_neighbors = std::upper_bound(col_indices_vec.begin() + row_offset_u, col_indices_vec.begin() + end, u) - (col_indices_vec.begin() + row_offset_u);
+                common_neighbors -= std::lower_bound(col_indices_vec.begin() + row_offset_u, col_indices_vec.begin() + end, w) - (col_indices_vec.begin() + row_offset_u);
 
                 total_triangles += common_neighbors;
             }
@@ -34,6 +35,4 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
 }
 ```
 
-This function uses OpenMP to parallelize the computation of the total number of triangles. The `#pragma omp parallel for` directive tells OpenMP to parallelize the loop over the vertices. The `reduction(+:total_triangles)` directive tells OpenMP to add the result of each thread to the `total_triangles` variable, which is then returned by the function.
-
-Please note that this code assumes that the graph is connected and that the indices are 0-based. If the graph is not connected or the indices are 1-based, the code may not work correctly.
+This code uses OpenMP to parallelize the computation of the triangle count. The `#pragma omp parallel for` directive indicates that the loop should be executed in parallel. The `reduction(+:total_triangles)` directive indicates that the reduction operation should be performed on the `total_triangles` variable, which is shared by all threads. The `for` loop in the parallel region is executed by each thread, and the `total_triangles += common_neighbors;` line updates the `total_triangles` variable with the number of common neighbors for each vertex.

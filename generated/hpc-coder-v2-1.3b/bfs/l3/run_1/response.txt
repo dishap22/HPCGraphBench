@@ -1,70 +1,53 @@
-The pseudocode provided is a Breadth-First Search (BFS) algorithm in C++. It is a parallel implementation using OpenMP. The function bfs is designed to find the shortest path from a source vertex to all other vertices in a graph represented by a CSR format. The pseudocode below describes the algorithm sequentially:
+Here's the C++ code for the BFS algorithm using OpenMP:
 
 ```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <omp.h>
+
+using namespace std;
+
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    // Initialize the distance array
-    for (int i = 0; i < n; i++) {
-        dist[i] = -1;
-    }
+    queue<int> frontier;
+    frontier.push(source);
+    dist[source] = 0;
 
-    // Enqueue the source vertex
-    std::queue<int> queue;
-    queue.push(source);
+    while (!frontier.empty()) {
+        int level = dist[frontier.front()];
+        frontier.pop();
 
-    // While the queue is not empty
-    while (!queue.empty()) {
-        // Dequeue a vertex
-        int u = queue.front();
-        queue.pop();
-
-        // For each neighbor of u
-        for (int v = row_offsets[u]; v < row_offsets[u + 1]; v++) {
-            // If the distance to v is -1
-            if (dist[col_indices[v]] == -1) {
-                // Update the distance to v
-                dist[col_indices[v]] = dist[u] + 1;
-                // Enqueue v
-                queue.push(col_indices[v]);
-            }
-        }
-    }
-}
-```
-
-The function bfs takes in the number of vertices n, the row offsets array, the column indices array, the source vertex, and the distance array as input. The function initializes the distance array and enqueues the source vertex. Then, it enters a loop where it dequeues a vertex and for each neighbor of the dequeued vertex, it checks if the distance to the neighbor is -1. If it is, it updates the distance to the neighbor and enqueues the neighbor. The function continues this process until the queue is empty.
-
-The function bfs can be parallelized using OpenMP. The following is the parallelized version of the function bfs:
-
-```cpp
-void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    // Initialize the distance array
-    for (int i = 0; i < n; i++) {
-        dist[i] = -1;
-    }
-
-    // Enqueue the source vertex
-    std::queue<int> queue;
-    queue.push(source);
-
-    // While the queue is not empty
-    while (!queue.empty()) {
-        // Dequeue a vertex
-        int u = queue.front();
-        queue.pop();
-
-        // For each neighbor of u
         #pragma omp parallel for
-        for (int v = row_offsets[u]; v < row_offsets[u + 1]; v++) {
-            // If the distance to v is -1
-            if (dist[col_indices[v]] == -1) {
-                // Update the distance to v
-                dist[col_indices[v]] = dist[u] + 1;
-                // Enqueue v
-                queue.push(col_indices[v]);
+        for (int i = row_offsets[frontier.front()]; i < row_offsets[frontier.front() + 1]; i++) {
+            int v = col_indices[i];
+            if (dist[v] == -1) {
+                #pragma omp atomic
+                dist[v] = level + 1;
+                frontier.push(v);
             }
         }
     }
 }
+
+int main() {
+    int n = 5;
+    int row_offsets[] = {0, 2, 3, 5, 6};
+    int col_indices[] = {0, 1, 2, 1, 3, 4, 2, 3, 1};
+    int source = 0;
+    int dist[n];
+
+    for (int i = 0; i < n; i++) {
+        dist[i] = -1;
+    }
+
+    bfs(n, row_offsets, col_indices, source, dist);
+
+    for (int i = 0; i < n; i++) {
+        cout << "dist[" << i << "] = " << dist[i] << endl;
+    }
+
+    return 0;
+}
 ```
 
-The #pragma omp parallel for directive is used to parallelize the for loop. This loop is executed in parallel by multiple threads. The number of threads is determined by the OpenMP runtime environment. The function bfs can be parallelized using OpenMP, but it is important to note that the parallelization of the BFS algorithm can lead to performance degradation due to the overhead of thread creation and synchronization.
+This code uses OpenMP to parallelize the BFS algorithm. The `#pragma omp parallel for` directive is used to parallelize the loop that iterates over the neighbors of the current vertex. The `#pragma omp atomic` directive is used to ensure that the update of the distance to `v` is atomic, i.e., that it is not double-added. The `frontier` queue is used to keep track of the vertices that have not been visited yet. The `dist` array is used to store the distance from the source vertex to each vertex.

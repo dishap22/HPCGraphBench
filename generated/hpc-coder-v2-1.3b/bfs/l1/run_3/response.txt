@@ -1,6 +1,6 @@
-The problem is to implement a Breadth-First Search (BFS) algorithm in C++ using OpenMP. The BFS algorithm is used to find the shortest path from a source vertex to all other vertices in a graph. The graph is represented in CSR format with arrays row_offsets[] and col_indices[]. The function bfs() takes the number of vertices n, the row_offsets array, the col_indices array, the source vertex, and the dist array as input. The dist array should hold the BFS distance from the source vertex to every vertex (-1 if the vertex is unreachable). The function signature is void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist).
+The Breadth-First Search (BFS) algorithm is a graph traversal algorithm that starts at a specified source vertex and explores all of the neighbor vertices at the present depth prior to moving on to the vertices at the next depth level. It is used to find the shortest path between two nodes in a graph.
 
-Here is the C++ code for the BFS algorithm using OpenMP:
+Here is the C++ implementation of BFS using OpenMP:
 
 ```cpp
 #include <iostream>
@@ -9,39 +9,37 @@ Here is the C++ code for the BFS algorithm using OpenMP:
 #include <omp.h>
 
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    std::queue<int> q;
     std::vector<bool> visited(n, false);
-    std::vector<int> parent(n, -1);
-
+    std::queue<int> q;
     q.push(source);
     visited[source] = true;
     dist[source] = 0;
 
-    while (!q.empty()) {
-        int u = q.front();
-        q.pop();
-
-        for (int i = row_offsets[u]; i < row_offsets[u + 1]; i++) {
-            int v = col_indices[i];
-            if (!visited[v]) {
-                q.push(v);
-                visited[v] = true;
-                dist[v] = dist[u] + 1;
-                parent[v] = u;
+    #pragma omp parallel for
+    for (int i = 0; i < n; i++) {
+        if (visited[i]) {
+            for (int j = row_offsets[i]; j < row_offsets[i + 1]; j++) {
+                int neighbor = col_indices[j];
+                if (!visited[neighbor]) {
+                    q.push(neighbor);
+                    visited[neighbor] = true;
+                    dist[neighbor] = dist[i] + 1;
+                }
             }
         }
     }
 }
 
 int main() {
-    int n = 5;
-    int row_offsets[] = {0, 2, 3, 5, 7, 8};
-    int col_indices[] = {0, 1, 2, 3, 4, 1};
-    int source = 0;
-    int dist[n];
+    int n = 5; // number of vertices
+    int row_offsets[] = {0, 2, 3, 6, 7, 8}; // row offsets for each vertex
+    int col_indices[] = {0, 1, 2, 3, 4, 1}; // column indices for each edge
+    int source = 0; // source vertex
+    int dist[n]; // array to store BFS distances
 
     bfs(n, row_offsets, col_indices, source, dist);
 
+    // print the BFS distances from source to each vertex
     for (int i = 0; i < n; i++) {
         std::cout << "Distance from " << source << " to " << i << ": " << dist[i] << std::endl;
     }
@@ -50,4 +48,4 @@ int main() {
 }
 ```
 
-This code defines a function bfs() that performs a BFS on a graph represented in CSR format. The function uses a queue to store the vertices to be visited, a vector to keep track of visited vertices, and a vector to store the parent of each vertex. The function iterates through the edges of the graph, and for each edge, it checks if the destination vertex has not been visited. If not, it adds the destination vertex to the queue and marks it as visited. The distance from the source vertex to the destination vertex is updated in the dist array. The function also updates the parent of each vertex in the dist array. The main function initializes the graph, calls the bfs function, and prints the distances from the source vertex to all other vertices.
+In this implementation, we use OpenMP to parallelize the BFS algorithm by dividing the work among multiple threads. The `#pragma omp parallel for` directive tells OpenMP to parallelize the loop that iterates over the vertices. Each thread will execute a portion of the loop, and the `visited` array will be updated accordingly. The `dist` array will be updated in parallel, as each thread will have its own copy of the `dist` array.

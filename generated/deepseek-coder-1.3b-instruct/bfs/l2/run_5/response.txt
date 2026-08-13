@@ -1,4 +1,4 @@
-Here is a parallel implementation of BFS in C++ using OpenMP. This code assumes that the graph is represented as an adjacency list.
+Here is a parallel implementation of BFS in C++ using OpenMP. This implementation assumes that the graph is represented as an adjacency list.
 
 ```cpp
 #include <vector>
@@ -14,13 +14,13 @@ void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
 
     while (!current_frontier.empty()) {
         #pragma omp parallel for default(none) shared(current_frontier, next_frontier, dist, n, row_offsets, col_indices)
-        for (int i = 0; i < current_frontier.size(); i++) {
+        for (int i = 0; i < current_frontier.size(); ++i) {
             int vertex = current_frontier[i];
-            for (int j = row_offsets[vertex]; j < row_offsets[vertex + 1]; j++) {
+            for (int j = row_offsets[vertex]; j < row_offsets[vertex + 1]; ++j) {
                 int neighbour = col_indices[j];
                 if (dist[neighbour] == -1) {
-                    dist[neighbour] = dist[vertex] + 1;
                     next_frontier.push_back(neighbour);
+                    dist[neighbour] = dist[vertex] + 1;
                 }
             }
         }
@@ -31,6 +31,6 @@ void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
 }
 ```
 
-This code uses OpenMP to parallelize the BFS process. The `#pragma omp parallel for` directive is used to parallelize the loop over the current frontier. The `default(none)` clause means that the default clause for the loop is not specified, and the `shared` clause means that the variables are shared among the threads. The `shared` clause is necessary because the variables `current_frontier`, `next_frontier`, `dist`, `n`, `row_offsets`, and `col_indices` are used in the loop.
+This code uses OpenMP to parallelize the BFS process. The `#pragma omp parallel for` directive is used to parallelize the loop over the current frontier. The `default(none)` clause means that the default clause for the loop is not specified, and the `shared` clause means that the loop variables are shared among the threads. The `shared` clause ensures that the `current_frontier`, `next_frontier`, `dist`, `n`, `row_offsets`, and `col_indices` variables are shared among the threads.
 
-Please note that this code assumes that the graph is connected and that all distances are initially set to -1. If the graph is not connected or the distances are not initially set to -1, the code may not work correctly.
+Please note that this code assumes that the graph is connected and that all distances are initially set to -1. If the graph is not connected or there are negative distances, this code may not work correctly.

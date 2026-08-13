@@ -1,4 +1,4 @@
-Here is a parallel implementation of triangle counting in C++ using OpenMP. This function counts the number of triangles in a graph represented in CSR format.
+Here is a parallel implementation of triangle counting in C++ using OpenMP. This implementation assumes that the graph is represented in CSR format.
 
 ```cpp
 #include <omp.h>
@@ -6,27 +6,29 @@ Here is a parallel implementation of triangle counting in C++ using OpenMP. This
 #include <vector>
 
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
-    std::vector<int> row_sizes(n + 1);
-    for (int i = 0; i < n; i++) {
-        row_sizes[i + 1] = row_offsets[i + 1] - row_offsets[i];
-    }
+    std::vector<int> row_offsets_vec(row_offsets, row_offsets + n + 1);
+    std::vector<int> col_indices_vec(col_indices, col_indices + 2 * n);
 
     long long num_triangles = 0;
+
     #pragma omp parallel for reduction(+:num_triangles)
-    for (int i = 0; i < n; i++) {
-        int start = row_offsets[i];
-        int end = row_offsets[i + 1];
-        for (int j = start; j < end; j++) {
-            int vertex1 = col_indices[j];
-            for (int k = start; k < end; k++) {
+    for (int i = 0; i < n; ++i) {
+        int start = row_offsets_vec[i];
+        int end = row_offsets_vec[i + 1];
+
+        for (int j = start; j < end; ++j) {
+            int vertex1 = col_indices_vec[j];
+
+            for (int k = start; k < end; ++k) {
                 if (k == j) continue;
-                int vertex2 = col_indices[k];
-                for (int l = start; l < end; l++) {
-                    if (l == k || l == j) continue;
-                    int vertex3 = col_indices[l];
-                    if (vertex1 < vertex2 && vertex2 < vertex3) {
-                        num_triangles++;
-                    }
+
+                int vertex2 = col_indices_vec[k];
+
+                if (vertex1 < vertex2) {
+                    int lower_bound = std::lower_bound(col_indices_vec.begin() + start, col_indices_vec.begin() + end, vertex2) - col_indices_vec.begin();
+                    int upper_bound = std::upper_bound(col_indices_vec.begin() + start, col_indices_vec.begin() + end, vertex1) - col_indices_vec.begin();
+
+                    num_triangles += upper_bound - lower_bound;
                 }
             }
         }
@@ -36,4 +38,6 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
 }
 ```
 
-This function first calculates the row sizes for each vertex. It then iterates over each vertex and its neighbours, and for each triplet of vertices, it checks if the second vertex is smaller than the third one. If it is, it increments the number of triangles. The `#pragma omp parallel for` directive is used to parallelize the loop over the vertices, and the `reduction(+:num_triangles)` directive is used to add the number of triangles to the global variable `num_triangles`.
+This code uses OpenMP to parallelize the computation of the number of triangles. The outer loop iterates over each vertex, and for each vertex, it finds all the other vertices that are less than the current vertex and are in the same adjacency list. It then counts the number of such pairs and adds it to the total number of triangles.
+
+Please note that this code assumes that the graph is connected and that the adjacency lists are sorted in ascending order. If the graph is not connected or the adjacency lists are not sorted, the code may not work correctly.

@@ -1,50 +1,30 @@
-Here is a parallel single-source shortest paths implementation in C++ using OpenMP. This implementation uses iterative edge relaxation.
+Here is a parallel single-source shortest paths implementation in C++ using OpenMP. This implementation uses the iterative edge relaxation algorithm for Bellman-Ford.
 
 ```cpp
-#include <iostream>
 #include <vector>
 #include <omp.h>
 
-#define INFINITY 1e9
-
 void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; ++i) {
         dist[i] = INFINITY;
     }
     dist[source] = 0.0;
 
     #pragma omp parallel for schedule(static)
-    for (int i = 0; i < m; i++) {
+    for (int i = 0; i < m; ++i) {
         int u = src[i];
         int v = dst[i];
         double w = weight[i];
 
-        if (dist[u] != INFINITY && dist[u] + w < dist[v]) {
-            #pragma omp atomic
-            dist[v] = dist[u] + w;
-        }
+        double old_dist = dist[v];
+        double new_dist = dist[u] + w;
+
+        #pragma omp atomic
+        dist[v] = std::min(old_dist, new_dist);
     }
-}
-
-int main() {
-    int n = 5;
-    int m = 6;
-    int src[m] = {0, 0, 0, 1, 1, 2};
-    int dst[m] = {1, 2, 3, 2, 3, 3};
-    double weight[m] = {0.0, 1.0, 2.0, 1.0, 2.0, 3.0};
-    int source = 0;
-    double dist[n];
-
-    sssp(n, m, src, dst, weight, source, dist);
-
-    for (int i = 0; i < n; i++) {
-        std::cout << "dist[" << i << "] = " << dist[i] << std::endl;
-    }
-
-    return 0;
 }
 ```
 
-This code first initializes the distance from the source to all other vertices to infinity. Then, for each edge, it relaxes the edge if the new distance is smaller than the current one. The relaxation is done in a parallel region using OpenMP's parallel for schedule(static) directive. The atomic keyword ensures that the update is done safely without any race condition.
+This code first initializes the distance from the source to all other vertices to infinity. Then, for each edge, it relaxes the edge by updating the distance if necessary. The relaxation is done using the atomic operation to avoid race conditions. The relaxation is done in a parallel region using the `#pragma omp parallel for` directive. The `schedule(static)` clause tells OpenMP to execute the loop iterations in a static schedule, which means that the iterations are executed one by one in a single thread.
 
-Please note that the code assumes that the graph is connected and that the source vertex is reachable from all other vertices. If the graph is not connected, the code will not terminate.
+Please note that you need to link the OpenMP library when compiling this code. You can do this by adding `-fopenmp` when compiling the code with g++.

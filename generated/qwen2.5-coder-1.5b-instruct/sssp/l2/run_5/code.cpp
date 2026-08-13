@@ -12,8 +12,10 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
     dist[source] = 0;
 
     // Perform n-1 iterations of Bellman-Ford
+    #pragma omp parallel for schedule(dynamic)
     for (int k = 0; k < n - 1; ++k) {
-#pragma omp parallel for reduction(min:dist[])
+        bool changed = false;
+        #pragma omp parallel for schedule(static)
         for (int i = 0; i < m; ++i) {
             int u = src[i];
             int v = dst[i];
@@ -21,30 +23,23 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
 
             if (dist[u] + w < dist[v]) {
                 dist[v] = dist[u] + w;
+                changed = true;
             }
         }
+        // If no changes were made in this iteration, the graph is acyclic and we can stop early
+        if (!changed) break;
     }
 
     // Check for negative cycles
-    bool hasNegativeCycle = false;
-#pragma omp parallel for reduction(max:hasNegativeCycle)
+    #pragma omp parallel for schedule(static)
     for (int i = 0; i < m; ++i) {
         int u = src[i];
         int v = dst[i];
         double w = weight[i];
 
         if (dist[u] + w < dist[v]) {
-            hasNegativeCycle = true;
-            break;
-        }
-    }
-
-    if (hasNegativeCycle) {
-        std::cout << "Graph contains a negative cycle." << std::endl;
-    } else {
-        std::cout << "Shortest paths:" << std::endl;
-        for (int i = 0; i < n; ++i) {
-            std::cout << "Vertex " << i << ": " << dist[i] << std::endl;
+            std::cerr << "Graph contains a negative cycle." << std::endl;
+            return;
         }
     }
 }

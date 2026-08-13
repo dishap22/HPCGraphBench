@@ -1,40 +1,43 @@
-Here is the C++ function for the parallel Bellman-Ford SSSP algorithm:
+Here is the C++ implementation of the parallel Bellman-Ford SSSP algorithm using OpenMP:
 
 ```cpp
-#include <omp.h>
 #include <algorithm>
-#include <climits>
+#include <atomic>
+#include <limits>
+#include <omp.h>
 
 void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
-    #pragma omp parallel for schedule(static)
-    for (int pass = 0; pass < n - 1; ++pass) {
-        bool changed = false;
-        for (int i = 0; i < m; ++i) {
+    dist[source] = 0.0;
+    bool changed;
+    int pass = 0;
+
+    while (pass < n - 1) {
+        changed = false;
+
+        #pragma omp parallel for schedule(static) reduction(max:changed)
+        for (int i = 0; i < m; i++) {
             int u = src[i];
             int v = dst[i];
             double w = weight[i];
+
             if (dist[u] + w < dist[v]) {
-                #pragma omp atomic
-                dist[v] = std::min(dist[v], dist[u] + w);
-                changed = true;
+                double newDist = std::min(dist[u], dist[v] + w);
+                if (dist[v] < newDist) {
+                    dist[v] = newDist;
+                    changed = true;
+                }
             }
         }
-    }
 
-    #pragma omp parallel for schedule(static)
-    for (int i = 0; i < n; ++i) {
-        int u = source;
-        int v = i;
-        double w = dist[i];
-        if (dist[u] + w < dist[v]) {
-            #pragma omp atomic
-            dist[v] = std::min(dist[v], dist[u] + w);
-            changed = true;
+        if (!changed) {
+            break;
         }
+
+        pass++;
     }
 }
 ```
 
-This function first performs the single-source shortest path algorithm once, then it performs the relaxation step once more. The relaxation step is performed in a parallel region to avoid race conditions. The `#pragma omp atomic` directive is used to ensure that the atomic operation is performed in a thread-safe manner.
+This code uses OpenMP to parallelize the loop over all edges. The `schedule(static)` clause tells OpenMP to execute the loop iterations in a static schedule, which means that the loop iterations are executed in a single thread. The `reduction(max:changed)` clause tells OpenMP to reduce the `changed` variable to the maximum value among all threads.
 
-Please note that this code assumes that the graph is represented as an adjacency list and that the source node is 0. If your graph is represented differently, you may need to adjust the code accordingly.
+The `#pragma omp parallel for schedule(static) reduction(max:changed)` part is the OpenMP version of the C++11 `parallel for` loop. The `schedule(static)` clause tells OpenMP to execute the loop iterations in a static schedule, which means that the loop iterations are executed in a single thread. The `reduction(max:changed)` clause tells OpenMP to reduce the `changed` variable to the maximum value among all threads.

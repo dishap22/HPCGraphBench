@@ -1,27 +1,26 @@
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <omp.h>
+
+using namespace std;
+
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    // Initialize the distance array
-    for (int i = 0; i < n; i++) {
-        dist[i] = -1;
-    }
+    queue<int> frontier;
+    frontier.push(source);
+    dist[source] = 0;
 
-    // Enqueue the source vertex
-    std::queue<int> queue;
-    queue.push(source);
+    while (!frontier.empty()) {
+        int level = dist[frontier.front()];
+        frontier.pop();
 
-    // While the queue is not empty
-    while (!queue.empty()) {
-        // Dequeue a vertex
-        int u = queue.front();
-        queue.pop();
-
-        // For each neighbor of u
-        for (int v = row_offsets[u]; v < row_offsets[u + 1]; v++) {
-            // If the distance to v is -1
-            if (dist[col_indices[v]] == -1) {
-                // Update the distance to v
-                dist[col_indices[v]] = dist[u] + 1;
-                // Enqueue v
-                queue.push(col_indices[v]);
+        #pragma omp parallel for
+        for (int i = row_offsets[frontier.front()]; i < row_offsets[frontier.front() + 1]; i++) {
+            int v = col_indices[i];
+            if (dist[v] == -1) {
+                #pragma omp atomic
+                dist[v] = level + 1;
+                frontier.push(v);
             }
         }
     }

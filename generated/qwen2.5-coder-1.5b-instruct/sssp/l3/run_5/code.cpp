@@ -1,26 +1,31 @@
 #include <omp.h>
-#include <limits>
+#include <atomic>
 
 void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
-    // Initialize distances to infinity except for the source vertex
-    #pragma omp parallel for
-    for (int i = 0; i < n; ++i) {
-        if (i != source) {
-            dist[i] = std::numeric_limits<double>::infinity();
+    #pragma omp parallel for schedule(static)
+    for (int i = 0; i < m; ++i) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+        if (dist[u] + w < dist[v]) {
+            std::atomic<double>& atomicDistV = dist[v];
+            bool updated = atomicDistV.compare_exchange_strong(dist[v], dist[u] + w);
+            if (updated) {
+                #pragma omp atomic
+                changed = true;
+            }
         }
     }
 
-    // Relaxation phase
-    #pragma omp parallel for
-    for (int i = 1; i < n; ++i) {
-        for (int j = 0; j < m; ++j) {
-            int u = src[j];
-            int v = dst[j];
-            double w = weight[j];
-
-            if (dist[u] + w < dist[v]) {
-                dist[v] = dist[u] + w;
-            }
+    // Check for negative cycles
+    #pragma omp parallel for schedule(static)
+    for (int i = 0; i < m; ++i) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+        if (dist[u] + w < dist[v]) {
+            std::cout << "Negative cycle detected!" << std::endl;
+            return;
         }
     }
 }

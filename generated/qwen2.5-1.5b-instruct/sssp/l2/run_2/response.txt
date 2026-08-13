@@ -1,0 +1,44 @@
+```cpp
+#include <omp.h>
+#include <algorithm>
+
+// Function to perform parallel Single Source Shortest Paths (SSSP)
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    // Initialize distances to infinity except for the source node
+    for (int i = 0; i < n; ++i) {
+        dist[i] = std::numeric_limits<double>::infinity();
+    }
+    dist[source] = 0;
+
+    // Iterate through each edge and relax it
+    while (true) {
+        bool changed = false;
+        #pragma omp parallel for reduction(+:changed)
+        for (int i = 0; i < m; ++i) {
+            int u = src[i];
+            int v = dst[i];
+            double w = weight[i];
+
+            if (dist[u] != std::numeric_limits<double>::infinity() && dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+                changed = true;
+            }
+        }
+
+        // Check for convergence
+        bool converged = true;
+        for (int i = 0; i < n; ++i) {
+            if (dist[i] == std::numeric_limits<double>::infinity()) {
+                converged = false;
+                break;
+            }
+        }
+
+        if (!changed || !converged) {
+            break;
+        }
+    }
+}
+```
+
+This code implements the Parallel Iterative Edge Relaxation (PIER) approach to solve the SSSP problem using OpenMP. It initializes the distances array with infinity values except for the source node which is set to zero. The loop iterates over each edge, relaxing them one by one. If any distance changes during this process, the `changed` flag is set to true. After processing all edges, the loop checks for convergence where no distance has changed since the last iteration. If either condition is met, the loop breaks out, indicating that the algorithm has reached a stable solution.

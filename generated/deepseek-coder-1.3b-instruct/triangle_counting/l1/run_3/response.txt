@@ -1,29 +1,26 @@
-Here is a parallel implementation of triangle counting in C++ using OpenMP. This function counts the number of triangles in a graph represented in CSR format.
+Here is a parallel implementation of triangle counting in C++ using OpenMP. This function takes an undirected graph in CSR format and returns the total number of triangles in the graph.
 
 ```cpp
 #include <omp.h>
 #include <algorithm>
-#include <vector>
 
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
-    std::vector<int> row_sizes(n + 1);
-    for (int i = 0; i < n; i++) {
-        row_sizes[i + 1] = row_offsets[i + 1] - row_offsets[i];
-    }
-
     long long num_triangles = 0;
+
     #pragma omp parallel for reduction(+:num_triangles)
     for (int i = 0; i < n; i++) {
         int start = row_offsets[i];
         int end = row_offsets[i + 1];
+
         for (int j = start; j < end; j++) {
             int vertex1 = col_indices[j];
-            for (int k = start; k < end; k++) {
-                if (k == j) continue;
+
+            for (int k = j + 1; k < end; k++) {
                 int vertex2 = col_indices[k];
-                for (int l = start; l < end; l++) {
-                    if (l == k || l == j) continue;
+
+                for (int l = k + 1; l < end; l++) {
                     int vertex3 = col_indices[l];
+
                     if (vertex1 < vertex2 && vertex2 < vertex3) {
                         num_triangles++;
                     }
@@ -36,4 +33,6 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
 }
 ```
 
-This function first calculates the row sizes for each vertex. It then iterates over each vertex and its neighbours, and for each triplet of vertices, it checks if the second vertex is smaller than the third one. If it is, it increments the number of triangles. The `#pragma omp parallel for` directive is used to parallelize the loop over the vertices, and the `reduction(+:num_triangles)` directive is used to add the number of triangles to the global variable `num_triangles`.
+This function uses OpenMP to parallelize the loop over the vertices. For each vertex, it iterates over its neighbouring vertices and increments a shared variable `num_triangles` if a triangle is formed. The `reduction(+:num_triangles)` clause ensures that the final value of `num_triangles` is the sum of all the increments made by the threads.
+
+Please note that this code assumes that the graph is connected and that the vertices are numbered from 0 to `n - 1`. If the graph is not connected, this code will not correctly count the number of triangles.

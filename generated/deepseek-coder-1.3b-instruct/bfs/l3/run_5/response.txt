@@ -8,32 +8,43 @@ Here is the C++ implementation of the parallel frontier-based BFS algorithm usin
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
     std::vector<int> frontier(1, source);
     std::vector<int> next_frontier;
-    std::vector<bool> visited(n, false);
     dist[source] = 0;
-    visited[source] = true;
     int level = 0;
 
-    while (!frontier.empty()) {
-        next_frontier.clear();
-        #pragma omp parallel for schedule(static)
-        for (int u : frontier) {
-            int local_dist = dist[u] + 1;
-            for (int i = row_offsets[u]; i < row_offsets[u + 1]; ++i) {
-                int v = col_indices[i];
-                if (!visited[v]) {
+    omp_set_num_threads(n);
+
+    #pragma omp parallel
+    {
+        #pragma omp for schedule(static) private(next_frontier)
+        for (int i = 0; i < frontier.size(); ++i) {
+            int u = frontier[i];
+            for (int j = row_offsets[u]; j < row_offsets[u + 1]; ++j) {
+                int v = col_indices[j];
+                if (dist[v] == -1) {
                     #pragma omp atomic
-                    dist[v] = local_dist;
-                    visited[v] = true;
+                        dist[v] = level + 1;
                     next_frontier.push_back(v);
                 }
             }
         }
-        std::swap(frontier, next_frontier);
-        ++level;
+
+        #pragma omp barrier
+
+        #pragma omp single
+        {
+            frontier.swap(next_frontier);
+            level++;
+        }
     }
 }
 ```
 
-This code first initializes the distance array `dist` with -1 for all vertices. Then it sets the source distance to 0 and marks the source as visited. It then enters a loop where it repeatedly updates the frontier with the next level of vertices. For each vertex in the current level, it checks all its neighbors. If the neighbor has not been visited, it updates the distance and marks the neighbor as visited. It then adds the neighbor to the next frontier. The next frontier is then swapped with the current frontier for the next level. The loop continues until the frontier is empty, indicating that all vertices have been visited.
+This code uses OpenMP to parallelize the BFS algorithm. The `#pragma omp parallel` directive starts a new parallel region. Inside this region, the `#pragma omp for schedule(static)` directive indicates that the loop over the frontier should be executed in a static schedule, which means that the loop iterations are executed one by one. The `private(next_frontier)` clause indicates that the `next_frontier` vector should be private to each thread.
 
-Please note that the `schedule(static)` directive in the `#pragma omp parallel for` directive ensures that the loop is executed in a static schedule, which means that the loop iterations are executed in a single thread. This is suitable for this BFS algorithm as it does not depend on the number of threads.
+The `#pragma omp barrier` directive ensures that all threads have finished executing their loop iterations before they start the next iteration.
+
+The `#pragma omp single` directive ensures that all threads have finished executing their loop iterations before the main thread starts the next iteration.
+
+The `#pragma omp atomic` directive ensures that the `dist[v]` update is atomic, which means that it will not be interrupted by other threads.
+
+Please note that the `row_offsets` and `col_indices` arrays should be of size `n+1` and contain the row offsets and column indices of the graph, respectively. The `dist` array should be of size `n` and contain the distances from the source to each vertex.

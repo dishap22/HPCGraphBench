@@ -9,29 +9,29 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
         std::vector<int> u_neighbors(col_indices + row_offsets[u], col_indices + row_offsets[u + 1]);
         std::sort(u_neighbors.begin(), u_neighbors.end());
         
+        int local_count = 0;
         for (int v = u + 1; v < n; ++v) {
             std::vector<int> v_neighbors(col_indices + row_offsets[v], col_indices + row_offsets[v + 1]);
             std::sort(v_neighbors.begin(), v_neighbors.end());
             
             int i = 0, j = 0;
             while (i < u_neighbors.size() && j < v_neighbors.size()) {
-                int a = u_neighbors[i];
-                int b = v_neighbors[j];
-                
+                int a = u_neighbors[i], b = v_neighbors[j];
                 if (a == b) {
-                    count += 1;
-                    ++i;
-                    ++j;
+                    local_count++;
+                    i++;
+                    j++;
                 } else if (a < b) {
-                    ++i;
+                    i++;
                 } else {
-                    ++j;
+                    j++;
                 }
             }
         }
+        count += local_count;
     }
     return count;
 }
 ```
 
-This implementation uses OpenMP to parallelize the inner loop over vertices `v` for each vertex `u`. The outer loop iterates over all pairs of vertices `(u, v)` where `u < v`, ensuring that each pair is processed exactly once. Inside the parallel region, we sort the neighbor lists of `u` and `v` before performing the merge-style intersection to count common neighbors. The `reduction(+:count)` clause ensures that the `count` variable is correctly updated across all threads.
+This C++ implementation uses OpenMP to parallelize the triangle counting process. The `#pragma omp parallel for` directive allows the loop over vertices to be executed in parallel. The `reduction(+:count)` clause ensures that the sum of local counts from each thread is correctly accumulated into the global `count`. The sorting of the neighbor lists before the comparison helps in efficiently finding common neighbors.

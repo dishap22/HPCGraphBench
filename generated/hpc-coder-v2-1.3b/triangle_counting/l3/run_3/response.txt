@@ -1,4 +1,4 @@
-Here is the C++ function that implements the triangle counting algorithm as a parallel OpenMP implementation:
+Here is the C++ function that implements the parallel triangle counting algorithm using OpenMP:
 
 ```cpp
 #include <iostream>
@@ -10,16 +10,21 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
     long long count = 0;
     #pragma omp parallel for reduction(+:count)
     for (int u = 0; u < n; u++) {
-        for (int i = row_offsets[u]; i < row_offsets[u + 1]; i++) {
-            int v = col_indices[i];
-            for (int j = row_offsets[v]; j < row_offsets[v + 1]; j++) {
-                if (col_indices[j] > v) {
-                    int a = col_indices[i];
-                    int b = col_indices[j];
-                    if (a == b) {
-                        #pragma omp atomic
-                        count++;
-                    }
+        int* neighbours = col_indices + row_offsets[u];
+        for (int v = u + 1; v < n; v++) {
+            int* neighbours_v = col_indices + row_offsets[v];
+            int i = std::lower_bound(neighbours, neighbours + row_offsets[u], v) - neighbours;
+            int j = std::lower_bound(neighbours_v, neighbours_v + row_offsets[v], v) - neighbours_v;
+            while (i < row_offsets[u] && j < row_offsets[v]) {
+                if (neighbours[i] == neighbours_v[j]) {
+                    #pragma omp atomic
+                    count++;
+                    i++;
+                    j++;
+                } else if (neighbours[i] < neighbours_v[j]) {
+                    i++;
+                } else {
+                    j++;
                 }
             }
         }
@@ -28,6 +33,4 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
 }
 ```
 
-This function uses OpenMP's `parallel for` directive to parallelize the outer loop over `u`. The `reduction` clause is used to accumulate the `count` variable in a thread-safe manner. The inner loop over `v` is also parallelized using the same `parallel for` directive. The `atomic` directive is used to ensure that the increment of `count` is thread-safe.
-
-Note that this implementation assumes that the `col_indices` array is sorted in ascending order for each vertex. If this is not the case, the implementation may need to be modified accordingly.
+This function uses OpenMP to parallelize the outer loop over `u`. The `reduction(+:count)` clause is used to ensure that the `count` variable is correctly updated by each thread. The inner loop over `v` is also parallelized using the same principle. The `lower_bound` function is used to find the indices of the first elements that are greater than `v` in both `neighbours` and `neighbours_v` arrays. The `atomic` directive is used to ensure that the increment of `count` is thread-safe.

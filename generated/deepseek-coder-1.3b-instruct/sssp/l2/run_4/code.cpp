@@ -1,7 +1,6 @@
 #include <iostream>
 #include <vector>
 #include <omp.h>
-
 #define INFINITY 1e9
 
 void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
@@ -16,9 +15,11 @@ void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* 
         int v = dst[i];
         double w = weight[i];
 
-        if (dist[u] != INFINITY && dist[u] + w < dist[v]) {
-            #pragma omp atomic
-            dist[v] = dist[u] + w;
+        #pragma omp critical
+        {
+            if (dist[u] != INFINITY && dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+            }
         }
     }
 }

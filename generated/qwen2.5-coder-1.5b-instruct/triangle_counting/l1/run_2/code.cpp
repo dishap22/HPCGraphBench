@@ -1,28 +1,32 @@
-#include <iostream>
-#include <vector>
 #include <omp.h>
+#include <vector>
 
-// Function to count triangles in an undirected graph using CSR format
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    std::vector<int> degree(n + 1, 0); // Degree of each vertex
+    std::vector<std::vector<int>> adj_list(n + 1); // Adjacency list for each vertex
+
+    // Populate the adjacency list from the CSR format
+    for (int i = 1; i <= n; ++i) {
+        int start = row_offsets[i - 1];
+        int end = row_offsets[i];
+        for (int j = start; j < end; ++j) {
+            adj_list[i].push_back(col_indices[j]);
+            degree[col_indices[j]]++;
+        }
+    }
+
     long long num_triangles = 0;
 
-    // Iterate over all possible triplets of vertices
     #pragma omp parallel for reduction(+:num_triangles)
-    for (int i = 0; i < n; ++i) {
-        for (int j = i + 1; j < n; ++j) {
-            // Find the first common neighbor of i and j
-            int k = row_offsets[i];
-            while (k < row_offsets[j] && col_indices[k] != i) ++k;
-
-            if (k == row_offsets[j]) continue; // No common neighbor found
-
-            // Check if there exists another vertex k such that k is also a neighbor of i and j
-            while (k < row_offsets[j] && col_indices[k] != j) ++k;
-
-            if (k == row_offsets[j]) continue; // No second common neighbor found
-
-            // If we have found two more neighbors, increment the triangle count
-            ++num_triangles;
+    for (int i = 1; i <= n; ++i) {
+        if (degree[i] >= 3) {
+            for (int j = 0; j < adj_list[i].size(); ++j) {
+                for (int k = j + 1; k < adj_list[i].size(); ++k) {
+                    if (adj_list[i][j] == adj_list[i][k]) {
+                        num_triangles += degree[adj_list[i][j]];
+                    }
+                }
+            }
         }
     }
 

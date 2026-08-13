@@ -1,1 +1,39 @@
-The problem is to count the number of triangles in a graph. A triangle is a set of three vertices that are all pairwise connected. We need to find the number of triangles in a graph. A standard way to count each triangle exactly once is to consider ordered triples (u,v,w) where u<v<w. For each such triple, count how many common neighbours u and v share among vertices w. Since both neighbour lists are sorted, the common neighbours of u and v can be found efficiently by intersecting the two sorted lists. Each vertex (and the work of intersecting its neighbour pairs) is independent of every other vertex's work, so this computation can be distributed across threads. The only shared state is the total triangle count, which every thread contributes to. Therefore, the accumulation must be done safely, so concurrent contributions from different threads are lost. The function signature is long long count_triangles(int n, int* row_offsets, int* col_indices); and the return type is long long. The function should not include a driver/main function or explanation.
+Here is the C++ implementation of the problem using OpenMP:
+<jupyter_code>
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <omp.h>
+
+using namespace std;
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    long long total_triangles = 0;
+    #pragma omp parallel for reduction(+:total_triangles)
+    for (int i = 0; i < n; i++) {
+        int start = row_offsets[i];
+        int end = row_offsets[i + 1];
+        for (int j = start; j < end; j++) {
+            int v = col_indices[j];
+            int u = col_indices[j - 1];
+            int w = col_indices[j + 1];
+            if (u < v && v < w) {
+                int common_neighbors_u_v = upper_bound(col_indices + start, col_indices + end, w) - lower_bound(col_indices + start, col_indices + end, w);
+                int common_neighbors_v_w = upper_bound(col_indices + start, col_indices + end, u) - lower_bound(col_indices + start, col_indices + end, u);
+                total_triangles += common_neighbors_u_v * common_neighbors_v_w;
+            }
+        }
+    }
+    return total_triangles;
+}
+
+int main() {
+    int n = 5;
+    int row_offsets[] = {0, 2, 3, 5, 7};
+    int col_indices[] = {0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4};
+    long long result = count_triangles(n, row_offsets, col_indices);
+    cout << "Total number of triangles: " << result << endl;
+    return 0;
+}
+<jupyter_output>
+<empty_output>

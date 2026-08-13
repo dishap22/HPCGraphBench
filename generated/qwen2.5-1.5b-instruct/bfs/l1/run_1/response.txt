@@ -1,0 +1,31 @@
+```cpp
+#include <omp.h>
+#include <vector>
+
+void bfs(int n, std::vector<int>& row_offsets, std::vector<int>& col_indices, int source, std::vector<int>& dist) {
+    const int MAX_DISTANCE = 20; // Set an appropriate maximum distance value
+
+    for (int i = 0; i <= n; ++i) {
+        dist[i] = -1;
+    }
+
+    dist[source] = 0;
+
+#pragma omp parallel for default(none) shared(row_offsets, col_indices, dist, source)
+    for (int i = 0; i < n + 1; ++i) {
+        if (row_offsets[i + 1] != row_offsets[i]) { // Check if there is any edge between current node and next node
+            int start_index = row_offsets[i];
+            int end_index = row_offsets[i + 1];
+
+            while (start_index < end_index) {
+                int j = col_indices[start_index++];
+                dist[j] = dist[source] + 1;
+            }
+        }
+    }
+}
+```
+
+This code implements a parallel version of breadth-first search (BFS) on a graph represented in Compressed Sparse Row (CSR) format using OpenMP. The `bfs` function takes as input the number of vertices (`n`), two vectors representing the row offsets and column indices of the adjacency matrix, the starting vertex (`source`), and a vector to store the distances from the starting vertex to all other vertices.
+
+The algorithm first initializes the distance array with `-1`, indicating that no vertex has been visited yet. It then iterates over each connected component of the graph, updating the distance array accordingly. The use of OpenMP's `parallel_for` directive allows the computation to be distributed across multiple threads, making it suitable for large graphs where performance can be significantly improved through parallelization.

@@ -16,8 +16,8 @@ void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
             for (int j = row_offsets[vertex]; j < row_offsets[vertex + 1]; j++) {
                 int neighbour = col_indices[j];
                 if (dist[neighbour] == -1) {
-                    dist[neighbour] = dist[vertex] + 1;
                     next_frontier.push_back(neighbour);
+                    dist[neighbour] = dist[vertex] + 1;
                 }
             }
         }

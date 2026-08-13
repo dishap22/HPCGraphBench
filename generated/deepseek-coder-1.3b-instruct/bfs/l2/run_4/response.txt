@@ -6,31 +6,29 @@ Here is a parallel implementation of BFS in C++ using OpenMP. This code assumes 
 #include <omp.h>
 
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    std::vector<int> current_frontier;
-    std::vector<int> next_frontier;
-
-    current_frontier.push_back(source);
+    std::vector<int> visited(n, 0);
+    std::queue<int> q;
+    q.push(source);
     dist[source] = 0;
+    visited[source] = 1;
 
-    while (!current_frontier.empty()) {
-        #pragma omp parallel for default(none) shared(current_frontier, next_frontier, dist, n, row_offsets, col_indices)
-        for (int i = 0; i < current_frontier.size(); i++) {
-            int vertex = current_frontier[i];
-            for (int j = row_offsets[vertex]; j < row_offsets[vertex + 1]; j++) {
-                int neighbour = col_indices[j];
-                if (dist[neighbour] == -1) {
-                    dist[neighbour] = dist[vertex] + 1;
-                    next_frontier.push_back(neighbour);
-                }
+    while (!q.empty()) {
+        int current = q.front();
+        q.pop();
+
+        #pragma omp parallel for schedule(static)
+        for (int i = row_offsets[current]; i < row_offsets[current + 1]; ++i) {
+            int neighbour = col_indices[i];
+            if (!visited[neighbour]) {
+                q.push(neighbour);
+                dist[neighbour] = dist[current] + 1;
+                visited[neighbour] = 1;
             }
         }
-
-        current_frontier.clear();
-        std::swap(current_frontier, next_frontier);
     }
 }
 ```
 
-This code uses OpenMP to parallelize the BFS process. The `#pragma omp parallel for` directive is used to parallelize the loop over the current frontier. The `default(none)` clause means that the default clause for the loop is not specified, and the `shared` clause means that the variables are shared among the threads. The `shared` clause is necessary because the variables `current_frontier`, `next_frontier`, `dist`, `n`, `row_offsets`, and `col_indices` are used in the loop.
+This code uses OpenMP to parallelize the BFS process. The `#pragma omp parallel for schedule(static)` directive tells OpenMP to parallelize the loop over the neighbours of the current vertex. The `schedule(static)` directive tells OpenMP to schedule the iterations of the loop statically, which means that the iterations are executed by the same thread. This ensures that the neighbours of the current vertex are processed by the same thread.
 
-Please note that this code assumes that the graph is connected and that all distances are initially set to -1. If the graph is not connected or the distances are not initially set to -1, the code may not work correctly.
+Please note that this code assumes that the graph is represented as an adjacency list. If the graph is represented as a CSR matrix, you would need to modify the code to handle the row_offsets and col_indices arrays correctly.

@@ -1,4 +1,4 @@
-Here is the C++ code for the parallel Bellman-Ford algorithm using OpenMP:
+Here is the C++ implementation of the parallel Bellman-Ford algorithm using OpenMP:
 
 ```cpp
 #include <iostream>
@@ -8,38 +8,26 @@ Here is the C++ code for the parallel Bellman-Ford algorithm using OpenMP:
 
 void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
     #pragma omp parallel for
-    for (int i = 0; i < m; i++) {
-        int u = src[i];
-        int v = dst[i];
-        double w = weight[i];
-        if (dist[u] + w < dist[v]) {
-            #pragma omp atomic
-            dist[v] = dist[u] + w;
-        }
-    }
-}
-
-int main() {
-    int n = 5; // number of vertices
-    int m = 6; // number of edges
-    int src[m] = {0, 1, 2, 2, 3, 4};
-    int dst[m] = {1, 2, 3, 4, 5, 4};
-    double weight[m] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
-    int source = 0;
-    double dist[n];
     for (int i = 0; i < n; i++) {
         dist[i] = std::numeric_limits<double>::infinity();
     }
-    dist[source] = 0.0;
+    dist[source] = 0;
 
-    ssp(n, m, src, dst, weight, source, dist);
-
-    for (int i = 0; i < n; i++) {
-        std::cout << "Shortest distance from source to vertex " << i << ": " << dist[i] << std::endl;
+    for (int i = 0; i < n - 1; i++) {
+        #pragma omp parallel for
+        for (int j = 0; j < m; j++) {
+            int u = src[j];
+            int v = dst[j];
+            double w = weight[j];
+            if (dist[u] + w < dist[v]) {
+                #pragma omp atomic
+                dist[v] = dist[u] + w;
+            }
+        }
     }
-
-    return 0;
 }
 ```
 
-This code uses OpenMP to parallelize the Bellman-Ford algorithm. The `ssp` function is the main function that performs the relaxation of edges. The `#pragma omp parallel for` directive is used to parallelize the loop that iterates over the edges. The `#pragma omp atomic` directive is used to ensure that the update to `dist[v]` is done safely, as multiple threads may try to update it at the same time. The `std::numeric_limits<double>::infinity()` is used to initialize the `dist` array with infinity values. The `main` function initializes the `dist` array and calls the `ssp` function to perform the relaxation of edges.
+This implementation uses OpenMP to parallelize the outer loop over the edges, and the inner loop over the edges to relax each edge. The `#pragma omp atomic` directive is used to ensure that the update to `dist[v]` is done safely, even if multiple threads try to update it at the same time.
+
+Note that this implementation assumes that the graph is connected and that all edges have non-negative weights. If the graph is not connected, the algorithm may not terminate.

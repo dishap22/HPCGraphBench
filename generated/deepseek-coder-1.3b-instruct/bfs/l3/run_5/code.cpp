@@ -5,27 +5,32 @@
 void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
     std::vector<int> frontier(1, source);
     std::vector<int> next_frontier;
-    std::vector<bool> visited(n, false);
     dist[source] = 0;
-    visited[source] = true;
     int level = 0;
 
-    while (!frontier.empty()) {
-        next_frontier.clear();
-        #pragma omp parallel for schedule(static)
-        for (int u : frontier) {
-            int local_dist = dist[u] + 1;
-            for (int i = row_offsets[u]; i < row_offsets[u + 1]; ++i) {
-                int v = col_indices[i];
-                if (!visited[v]) {
+    omp_set_num_threads(n);
+
+    #pragma omp parallel
+    {
+        #pragma omp for schedule(static) private(next_frontier)
+        for (int i = 0; i < frontier.size(); ++i) {
+            int u = frontier[i];
+            for (int j = row_offsets[u]; j < row_offsets[u + 1]; ++j) {
+                int v = col_indices[j];
+                if (dist[v] == -1) {
                     #pragma omp atomic
-                    dist[v] = local_dist;
-                    visited[v] = true;
+                        dist[v] = level + 1;
                     next_frontier.push_back(v);
                 }
             }
         }
-        std::swap(frontier, next_frontier);
-        ++level;
+
+        #pragma omp barrier
+
+        #pragma omp single
+        {
+            frontier.swap(next_frontier);
+            level++;
+        }
     }
 }

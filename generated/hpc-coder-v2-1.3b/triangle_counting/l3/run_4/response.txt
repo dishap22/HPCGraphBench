@@ -1,47 +1,42 @@
-The problem is to count the number of triangles in a graph, where each vertex's neighbor list is sorted in ascending order. The pseudocode given in the problem description is sequential, but it can be parallelized using OpenMP. Here's the C++ function that implements the algorithm:
-<jupyter_code>
-#include <iostream>
-#include <vector>
-#include <algorithm>
-#include <omp.h>
+The problem is to implement the parallel triangle counting algorithm in C++ using OpenMP. The pseudocode is as follows:
 
-using namespace std;
+```
+count = 0
+parallel for u = 0 to n-1:
+    local_count = 0
+    foreach vinneighbours(u) where v > u:
+        if v in vinneighbours(u) and v in vinneighbours(v):
+            local_count = local_count + 1
+    atomic add local_count to count
+return count
+```
 
+The C++ function signature is as follows:
+
+```c++
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
     long long count = 0;
     #pragma omp parallel for reduction(+:count)
     for (int u = 0; u < n; u++) {
-        int* neighbors = col_indices + row_offsets[u];
-        int size = row_offsets[u + 1] - row_offsets[u];
-        for (int v = u + 1; v < n; v++) {
-            int* neighbors_v = col_indices + row_offsets[v];
-            int size_v = row_offsets[v + 1] - row_offsets[v];
-            int i = 0, j = 0;
-            while (i < size && j < size_v) {
-                int a = neighbors[i];
-                int b = neighbors_v[j];
-                if (a == b) {
-                    count++;
-                    i++;
-                    j++;
-                } else if (a < b) {
-                    i++;
-                } else {
-                    j++;
+        int local_count = 0;
+        for (int i = row_offsets[u]; i < row_offsets[u + 1]; i++) {
+            int v = col_indices[i];
+            if (v > u) {
+                for (int j = row_offsets[u]; j < row_offsets[u + 1]; j++) {
+                    int w = col_indices[j];
+                    if (w > v) {
+                        if (std::binary_search(col_indices + row_offsets[u], col_indices + row_offsets[u + 1], w)) {
+                            local_count++;
+                        }
+                    }
                 }
             }
         }
+        #pragma omp atomic
+        count += local_count;
     }
     return count;
 }
+```
 
-int main() {
-    int n = 5;
-    int row_offsets[] = {0, 2, 4, 6, 8, 10};
-    int col_indices[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25};
-    long long count = count_triangles(n, row_offsets, col_indices);
-    cout << "Number of triangles: " << count << endl;
-    return 0;
-}
-<jupyter_output>
-<empty_output>
+This function counts the number of triangles in a graph using the above pseudocode. The OpenMP directive `#pragma omp parallel for reduction(+:count)` is used to parallelize the outer loop and perform a reduction operation on the `count` variable. The `atomic` directive is used to ensure that the addition of `local_count` to `count` is thread-safe.

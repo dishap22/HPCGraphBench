@@ -3,22 +3,29 @@
 #include <algorithm>
 #include <omp.h>
 
-using namespace std;
-
 long long count_triangles(int n, int* row_offsets, int* col_indices) {
     long long count = 0;
+    std::vector<int> degree(n, 0);
+
     #pragma omp parallel for reduction(+:count)
     for (int i = 0; i < n; i++) {
-        int start = row_offsets[i];
-        int end = row_offsets[i + 1];
-        for (int j = start; j < end; j++) {
-            int u = i;
+        for (int j = row_offsets[i]; j < row_offsets[i + 1]; j++) {
             int v = col_indices[j];
-            int k = lower_bound(col_indices + start, col_indices + end, v) - col_indices;
-            if (k < end && col_indices[k] == v) {
-                count++;
+            degree[i]++;
+        }
+    }
+
+    for (int i = 0; i < n; i++) {
+        for (int j = row_offsets[i]; j < row_offsets[i + 1]; j++) {
+            int v = col_indices[j];
+            for (int k = j + 1; k < row_offsets[i + 1]; k++) {
+                int u = col_indices[k];
+                if (std::binary_search(col_indices + row_offsets[i], col_indices + row_offsets[i + 1], u)) {
+                    count++;
+                }
             }
         }
     }
+
     return count;
 }

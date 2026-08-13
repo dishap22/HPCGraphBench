@@ -1,38 +1,59 @@
 ```cpp
 #include <iostream>
 #include <vector>
-#include <algorithm>
 #include <omp.h>
 
 #define INFINITY 1e9
 
 void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
     // Initialize distances to infinity except for the source vertex
-    std::fill(dist, dist + n, INFINITY);
+    for (int i = 0; i < n; ++i) {
+        dist[i] = INFINITY;
+    }
     dist[source] = 0;
 
     // Perform n-1 iterations of Bellman-Ford
-    #pragma omp parallel for schedule(static)
     for (int k = 0; k < n - 1; ++k) {
-        bool changed = false;
         #pragma omp parallel for schedule(static)
         for (int i = 0; i < m; ++i) {
             int u = src[i];
             int v = dst[i];
             double w = weight[i];
 
-            if (dist[u] != INFINITY && dist[u] + w < dist[v]) {
-                dist[v] = dist[u] + w;
-                changed = true;
+            // Update distance if a shorter path is found
+            if (dist[u] + w < dist[v]) {
+                #pragma omp critical
+                {
+                    dist[v] = dist[u] + w;
+                }
             }
         }
+    }
 
-        // If no changes were made in this iteration, the graph is acyclic and we can stop early
-        if (!changed) break;
+    // Check for negative cycles
+    bool hasNegativeCycle = false;
+    #pragma omp parallel for schedule(static)
+    for (int i = 0; i < m; ++i) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+
+        if (dist[u] + w < dist[v]) {
+            hasNegativeCycle = true;
+            break;
+        }
+    }
+
+    // If there's a negative cycle, print "negative cycle detected"
+    if (hasNegativeCycle) {
+        std::cout << "negative cycle detected" << std::endl;
+    } else {
+        // Print the shortest distances
+        for (int i = 0; i < n; ++i) {
+            std::cout << "Shortest distance from " << source << " to " << i << ": " << dist[i] << std::endl;
+        }
     }
 }
 ```
 
-This solution uses OpenMP to parallelize the edge relaxation process. The outer loop runs `n-1` times, where `n` is the number of vertices. Each iteration relaxes all edges that connect to the current set of vertices. The inner loop processes each edge independently, ensuring that multiple threads can update the distances simultaneously without causing data races.
-
-The `#pragma omp parallel for` directive is used to distribute the iterations of the inner loop across multiple threads. The `schedule(static)` clause ensures that each thread gets approximately equal work, which helps in maintaining good performance even with small graphs.
+This code snippet implements the parallel single-source shortest paths algorithm using OpenMP. It initializes the distances to infinity except for the source vertex and then iterates through the graph multiple times, updating the distances based on the weights of the edges. The `#pragma omp critical` directive ensures that updates to the distances are thread-safe. After performing the iterations, it checks for the presence of negative cycles and prints the results accordingly.

@@ -3,23 +3,26 @@
 #include <queue>
 #include <omp.h>
 
-void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
-    std::queue<int> queue;
-    queue.push(source);
-    dist[source] = 0;
+using namespace std;
 
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
     #pragma omp parallel
     {
         #pragma omp single
         {
-            while (!queue.empty()) {
-                int u = queue.front();
-                queue.pop();
+            queue<int> frontier;
+            frontier.push(source);
+            dist[source] = 0;
+            while (!frontier.empty()) {
+                int u = frontier.front();
+                frontier.pop();
                 #pragma omp for
-                for (int v = row_offsets[u]; v < row_offsets[u + 1]; v++) {
-                    if (dist[col_indices[v]] == -1) {
-                        dist[col_indices[v]] = dist[u] + 1;
-                        queue.push(col_indices[v]);
+                for (int i = row_offsets[u]; i < row_offsets[u + 1]; i++) {
+                    int v = col_indices[i];
+                    if (dist[v] == -1) {
+                        #pragma omp atomic
+                        dist[v] = dist[u] + 1;
+                        frontier.push(v);
                     }
                 }
             }

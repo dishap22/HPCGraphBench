@@ -1,21 +1,37 @@
 #include <omp.h>
-#include <limits>
+#include <atomic>
 
 void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
-    // Initialize distances to infinity except for the source vertex
-    for (int i = 0; i < n; ++i) {
-        dist[i] = std::numeric_limits<double>::infinity();
-    }
-    dist[source] = 0;
-
-    // Iterate through the graph multiple times
-    #pragma omp parallel for reduction(min:dist[])
-    for (int k = 0; k < n; ++k) {
-        // Update distances for vertices adjacent to the current vertex
-        for (int i = 0; i < m; ++i) {
-            if (dist[src[i]] != std::numeric_limits<double>::infinity() && dist[src[i]] + weight[i] < dist[dst[i]]) {
-                dist[dst[i]] = dist[src[i]] + weight[i];
+    #pragma omp parallel for reduction(+:changed)
+    for (int i = 0; i < m; ++i) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+        if (dist[u] + w < dist[v]) {
+            std::atomic<double>& atomicDistV = dist[v];
+            bool success = atomic_distV.compare_exchange_strong(dist[v], dist[u] + w);
+            if (success) {
+                changed = true;
             }
         }
+    }
+
+    int pass = 0;
+    while (changed && pass < n - 1) {
+        changed = false;
+        #pragma omp parallel for reduction(+:changed)
+        for (int i = 0; i < m; ++i) {
+            int u = src[i];
+            int v = dst[i];
+            double w = weight[i];
+            if (dist[u] + w < dist[v]) {
+                std::atomic<double>& atomicDistV = dist[v];
+                bool success = atomic_distV.compare_exchange_strong(dist[v], dist[u] + w);
+                if (success) {
+                    changed = true;
+                }
+            }
+        }
+        pass++;
     }
 }

@@ -1,6 +1,6 @@
-The problem is to implement a Breadth-First Search (BFS) algorithm in C++ using OpenMP. The BFS algorithm is a simple graph traversal algorithm that starts at a given source vertex and explores the neighbor vertices first, before moving to the next level neighbors.
+The Breadth-First Search (BFS) algorithm is a graph traversal algorithm that starts at a specified source vertex and explores the neighbor vertices at the present depth prior to moving on to the vertices at the next depth level. It is an algorithm that can be used to find the shortest path between two nodes in a graph.
 
-Here is the C++ code for the BFS algorithm using OpenMP:
+Here is the C++ implementation of the BFS algorithm using OpenMP:
 
 ```cpp
 #include <iostream>
@@ -34,26 +34,26 @@ void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
 
 int main() {
     int n = 5; // number of vertices
-    int row_offsets[] = {0, 1, 2, 3, 4, 5}; // row offsets for each vertex
-    int col_indices[] = {0, 1, 2, 3, 4, 1}; // column indices for each edge
+    int row_offsets[] = {0, 1, 2, 3, 4, 5}; // row offsets array
+    int col_indices[] = {0, 1, 2, 3, 4, 4}; // column indices array
     int source = 0; // source vertex
-    int dist[n]; // array to store BFS distances
+    int dist[n]; // distance array
 
     bfs(n, row_offsets, col_indices, source, dist);
 
-    // print the BFS distances
+    // print the distance array
     for (int i = 0; i < n; i++) {
-        std::cout << "Vertex " << i << ": " << dist[i] << std::endl;
+        std::cout << "Distance from " << source << " to " << i << ": " << dist[i] << std::endl;
     }
 
     return 0;
 }
 ```
 
-In this code, we use an OpenMP parallel for loop to parallelize the BFS algorithm. The `#pragma omp parallel for` directive tells the compiler to create a team of threads and distribute the iterations of the loop among them. Each thread will execute a portion of the loop, and the results will be combined at the end.
+In this implementation, we use an OpenMP parallel for loop to parallelize the BFS traversal. The `#pragma omp parallel for` directive tells the compiler to create a team of threads and distribute the iterations of the loop among them. Each thread will execute a portion of the loop, and the results will be combined at the end.
 
-The `bfs` function takes the number of vertices `n`, the row offsets `row_offsets`, the column indices `col_indices`, the source vertex `source`, and the array `dist` as input. The function initializes a queue `q`, a vector `visited` to keep track of visited vertices, and then pushes the source vertex into the queue and marks it as visited.
+The `bfs` function takes the number of vertices `n`, the row offsets array, the column indices array, the source vertex, and the distance array as input. It initializes a queue `q` to store the vertices to be visited, a visited array to keep track of which vertices have been visited, and a distance array to store the distances from the source vertex.
 
-The BFS algorithm then enters a loop that continues until the queue is empty. In each iteration, the function pops the front vertex from the queue, and then iterates over its neighbors. If the neighbor is not visited, it is pushed into the queue and marked as visited. The distance from the source vertex to the neighbor is updated in the `dist` array.
+The function then enters a loop that continues until the queue is empty. In each iteration, it retrieves the front element of the queue, and then iterates over the neighbors of the current vertex. If a neighbor has not been visited, it is added to the queue and marked as visited. The distance from the source vertex to the neighbor is updated in the distance array.
 
-The `main` function initializes the number of vertices `n`, the row offsets `row_offsets`, the column indices `col_indices`, the source vertex `source`, and the array `dist`. It then calls the `bfs` function to perform the BFS algorithm and print the BFS distances.
+The `main` function initializes the input data, calls the `bfs` function, and prints the distance array.

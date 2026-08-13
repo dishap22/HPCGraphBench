@@ -17,7 +17,7 @@ long long count_triangles(int n, int* row_offsets, int* col_indices) {
         for (int j = start; j < end; ++j) {
             int neighbor1 = col_indices[j];
 
-            // Iterate over all other vertices that have been processed so far
+            // Iterate over all remaining neighbours after the first one
             for (int k = j + 1; k < end; ++k) {
                 int neighbor2 = col_indices[k];
 
