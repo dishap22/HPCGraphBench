@@ -10,10 +10,11 @@
   "output_tokens": 293,
   "compile_success": true,
   "compile_time": 0.2725168580072932,
-  "execution_success": null,
-  "execution_time": null,
-  "timed_out": null,
-  "output_correct": null,
-  "correctness_details": null,
-  "compile_return_code": 0
+  "execution_success": true,
+  "execution_time": 0.06465999298961833,
+  "timed_out": false,
+  "output_correct": false,
+  "correctness_details": "720 of 1000 distances differ. First mismatches: vertex 0: actual=2, expected=4; vertex 1: actual=-1, expected=3; vertex 2: actual=-1, expected=3; vertex 5: actual=-1, expected=2; vertex 7: actual=6, expected=3",
+  "compile_return_code": 0,
+  "graph_file": "datasets/bfs/graph_1000.txt"
 }

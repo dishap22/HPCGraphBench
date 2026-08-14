@@ -1,6 +1,6 @@
 Command: g++ -O3 -fopenmp -std=c++17 -o generated/hpc-coder-v2-1.3b/sssp/l2/run_5/binary generated/hpc-coder-v2-1.3b/sssp/l2/run_5/assembled.cpp
 Return code: 1
-Compile time: 0.355s
+Compile time: 0.962s
 
 --- STDOUT ---
 

@@ -1,0 +1,17 @@
+Binary: generated/llama-3.2-3b-instruct/bfs/l1/run_3/binary
+Input: datasets/bfs/graph_10000.txt
+Return code: -6
+Execution time: 0.139s
+Timed out: False
+
+--- STDOUT ---
+
+
+--- STDERR ---
+munmap_chunk(): invalid pointer
+munmap_chunk(): invalid pointer
+munmap_chunk(): invalid pointer
+munmap_chunk(): invalid pointer
+munmap_chunk(): invalid pointer
+munmap_chunk(): invalid pointer
+

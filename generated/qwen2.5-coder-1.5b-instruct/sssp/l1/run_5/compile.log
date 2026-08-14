@@ -1,6 +1,6 @@
 Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-coder-1.5b-instruct/sssp/l1/run_5/binary generated/qwen2.5-coder-1.5b-instruct/sssp/l1/run_5/assembled.cpp
 Return code: 1
-Compile time: 0.357s
+Compile time: 0.410s
 
 --- STDOUT ---
 

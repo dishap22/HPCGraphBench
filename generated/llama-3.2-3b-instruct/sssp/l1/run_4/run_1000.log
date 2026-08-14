@@ -1,0 +1,12 @@
+Binary: generated/llama-3.2-3b-instruct/sssp/l1/run_4/binary
+Input: datasets/sssp/graph_1000.txt
+Return code: 1
+Execution time: 0.039s
+Timed out: False
+
+--- STDOUT ---
+
+
+--- STDERR ---
+Negative-weight cycle detected
+

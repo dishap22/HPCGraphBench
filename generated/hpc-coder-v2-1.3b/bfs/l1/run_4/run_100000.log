@@ -1,0 +1,11 @@
+Binary: generated/hpc-coder-v2-1.3b/bfs/l1/run_4/binary
+Input: datasets/bfs/graph_100000.txt
+Return code: -11
+Execution time: 0.239s
+Timed out: False
+
+--- STDOUT ---
+
+
+--- STDERR ---
+

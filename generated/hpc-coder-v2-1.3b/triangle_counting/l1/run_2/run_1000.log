@@ -1,0 +1,12 @@
+Binary: generated/hpc-coder-v2-1.3b/triangle_counting/l1/run_2/binary
+Input: datasets/triangle_counting/graph_1000.txt
+Return code: 0
+Execution time: 0.027s
+Timed out: False
+
+--- STDOUT ---
+49967
+
+
+--- STDERR ---
+

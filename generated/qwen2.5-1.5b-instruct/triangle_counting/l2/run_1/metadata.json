@@ -10,10 +10,11 @@
   "output_tokens": 418,
   "compile_success": true,
   "compile_time": 0.3523511080129538,
-  "execution_success": null,
-  "execution_time": null,
-  "timed_out": null,
-  "output_correct": null,
-  "correctness_details": null,
-  "compile_return_code": 0
+  "execution_success": true,
+  "execution_time": 0.007490944000892341,
+  "timed_out": false,
+  "output_correct": false,
+  "correctness_details": "Triangle count mismatch: actual=-1101937, expected=144",
+  "compile_return_code": 0,
+  "graph_file": "datasets/triangle_counting/graph_1000.txt"
 }

@@ -1,6 +1,6 @@
 Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/triangle_counting/l2/run_2/binary generated/llama-3.2-3b-instruct/triangle_counting/l2/run_2/assembled.cpp
 Return code: 1
-Compile time: 0.271s
+Compile time: 0.316s
 
 --- STDOUT ---
 

@@ -9,7 +9,7 @@
   "prompt_tokens": 340,
   "output_tokens": 320,
   "compile_success": false,
-  "compile_time": 0.18463376897852868,
+  "compile_time": 0.24160873499931768,
   "execution_success": null,
   "execution_time": null,
   "timed_out": null,

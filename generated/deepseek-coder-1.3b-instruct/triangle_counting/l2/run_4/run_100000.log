@@ -1,0 +1,12 @@
+Binary: generated/deepseek-coder-1.3b-instruct/triangle_counting/l2/run_4/binary
+Input: datasets/triangle_counting/graph_100000.txt
+Return code: 0
+Execution time: 0.135s
+Timed out: False
+
+--- STDOUT ---
+-5218972
+
+
+--- STDERR ---
+

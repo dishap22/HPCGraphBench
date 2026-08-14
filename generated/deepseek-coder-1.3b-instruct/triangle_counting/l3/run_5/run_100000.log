@@ -1,0 +1,16 @@
+Binary: generated/deepseek-coder-1.3b-instruct/triangle_counting/l3/run_5/binary
+Input: datasets/triangle_counting/graph_100000.txt
+Return code: -11
+Execution time: 0.243s
+Timed out: False
+
+--- STDOUT ---
+
+
+--- STDERR ---
+free(): unaligned chunk detected in tcache 2
+free(): invalid pointer
+free(): invalid size
+free(): double free detected in tcache 2
+free(): invalid pointer
+

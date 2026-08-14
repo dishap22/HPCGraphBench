@@ -1,0 +1,12 @@
+Binary: generated/llama-3.2-3b-instruct/bfs/l1/run_3/binary
+Input: datasets/bfs/graph_1000.txt
+Return code: -11
+Execution time: 0.151s
+Timed out: False
+
+--- STDOUT ---
+
+
+--- STDERR ---
+malloc(): corrupted top size
+

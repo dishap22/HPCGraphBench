@@ -10,10 +10,11 @@
   "output_tokens": 276,
   "compile_success": true,
   "compile_time": 0.361354017019039,
-  "execution_success": null,
-  "execution_time": null,
-  "timed_out": null,
+  "execution_success": false,
+  "execution_time": 120.10486022301484,
+  "timed_out": true,
   "output_correct": null,
-  "correctness_details": null,
-  "compile_return_code": 0
+  "correctness_details": "Execution failed",
+  "compile_return_code": 0,
+  "graph_file": "datasets/triangle_counting/graph_1000.txt"
 }

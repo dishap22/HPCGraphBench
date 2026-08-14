@@ -1,0 +1,226 @@
+model,problem,prompt_level,run,code_extracted,compile_success,execution_success,output_correct,generation_time,compile_time,execution_time,timed_out,correctness_details,output_path
+deepseek-coder-1.3b-instruct,bfs,l1,1,True,True,False,,76.16985010600183,0.6042220020026434,0.16867367300437763,False,Execution failed,generated/deepseek-coder-1.3b-instruct/bfs/l1/run_1
+deepseek-coder-1.3b-instruct,bfs,l1,2,True,True,False,,73.8063414329954,0.30233243899419904,0.10165243301889859,False,Execution failed,generated/deepseek-coder-1.3b-instruct/bfs/l1/run_2
+deepseek-coder-1.3b-instruct,bfs,l1,3,True,True,True,False,79.34314622200327,0.2632931910047773,0.009401489980518818,False,"986 of 1000 distances differ. First mismatches: vertex 0: actual=-1, expected=4; vertex 1: actual=-1, expected=3; vertex 2: actual=-1, expected=3; vertex 3: actual=-1, expected=3; vertex 4: actual=-1, expected=3",generated/deepseek-coder-1.3b-instruct/bfs/l1/run_3
+deepseek-coder-1.3b-instruct,bfs,l1,4,True,True,False,,79.63663145600003,0.27126941800815985,0.13411192898638546,False,Execution failed,generated/deepseek-coder-1.3b-instruct/bfs/l1/run_4
+deepseek-coder-1.3b-instruct,bfs,l1,5,True,True,True,False,65.93205676300568,0.2644493429979775,0.0076531329832505435,False,"986 of 1000 distances differ. First mismatches: vertex 0: actual=-1, expected=4; vertex 1: actual=-1, expected=3; vertex 2: actual=-1, expected=3; vertex 3: actual=-1, expected=3; vertex 4: actual=-1, expected=3",generated/deepseek-coder-1.3b-instruct/bfs/l1/run_5
+deepseek-coder-1.3b-instruct,bfs,l2,1,True,True,False,,121.75869055499788,0.27309645200148225,0.11843155798851512,False,Execution failed,generated/deepseek-coder-1.3b-instruct/bfs/l2/run_1
+deepseek-coder-1.3b-instruct,bfs,l2,2,True,True,False,,145.49573545801104,0.29005531599977985,0.11839336800039746,False,Execution failed,generated/deepseek-coder-1.3b-instruct/bfs/l2/run_2
+deepseek-coder-1.3b-instruct,bfs,l2,3,True,True,False,,93.27248281100765,0.29083515898673795,0.12194454201380722,False,Execution failed,generated/deepseek-coder-1.3b-instruct/bfs/l2/run_3
+deepseek-coder-1.3b-instruct,bfs,l2,4,True,True,False,,78.49135773800663,0.3205414169933647,0.13179251298424788,False,Execution failed,generated/deepseek-coder-1.3b-instruct/bfs/l2/run_4
+deepseek-coder-1.3b-instruct,bfs,l2,5,True,True,False,,94.59919477401127,0.29338320999522693,0.11734257600619458,False,Execution failed,generated/deepseek-coder-1.3b-instruct/bfs/l2/run_5
+deepseek-coder-1.3b-instruct,bfs,l3,1,True,False,,,86.2014358650049,0.2892083009937778,,,,generated/deepseek-coder-1.3b-instruct/bfs/l3/run_1
+deepseek-coder-1.3b-instruct,bfs,l3,2,True,False,,,97.04689074699127,0.27222171300672926,,,,generated/deepseek-coder-1.3b-instruct/bfs/l3/run_2
+deepseek-coder-1.3b-instruct,bfs,l3,3,True,False,,,87.77801744500175,0.26385987299727276,,,,generated/deepseek-coder-1.3b-instruct/bfs/l3/run_3
+deepseek-coder-1.3b-instruct,bfs,l3,4,True,False,,,96.52068887698988,0.6414693599799648,,,,generated/deepseek-coder-1.3b-instruct/bfs/l3/run_4
+deepseek-coder-1.3b-instruct,bfs,l3,5,True,False,,,110.22058088199992,0.45956597197800875,,,,generated/deepseek-coder-1.3b-instruct/bfs/l3/run_5
+deepseek-coder-1.3b-instruct,sssp,l1,1,True,False,,,99.75278367800638,0.5800754049851093,,,,generated/deepseek-coder-1.3b-instruct/sssp/l1/run_1
+deepseek-coder-1.3b-instruct,sssp,l1,2,True,False,,,85.63651335700706,0.2555519820016343,,,,generated/deepseek-coder-1.3b-instruct/sssp/l1/run_2
+deepseek-coder-1.3b-instruct,sssp,l1,3,True,False,,,83.89001484699838,0.4824907220026944,,,,generated/deepseek-coder-1.3b-instruct/sssp/l1/run_3
+deepseek-coder-1.3b-instruct,sssp,l1,4,True,True,True,True,101.03254556600587,0.5744122650066856,0.041832832008367404,False,All 1000 distances match (tolerance=1e-06),generated/deepseek-coder-1.3b-instruct/sssp/l1/run_4
+deepseek-coder-1.3b-instruct,sssp,l1,5,True,False,,,97.78225757498876,0.22458248701877892,,,,generated/deepseek-coder-1.3b-instruct/sssp/l1/run_5
+deepseek-coder-1.3b-instruct,sssp,l2,1,True,False,,,72.45229353300238,0.5859974609920755,,,,generated/deepseek-coder-1.3b-instruct/sssp/l2/run_1
+deepseek-coder-1.3b-instruct,sssp,l2,2,True,False,,,75.6342656199995,0.24444534300710075,,,,generated/deepseek-coder-1.3b-instruct/sssp/l2/run_2
+deepseek-coder-1.3b-instruct,sssp,l2,3,True,False,,,102.27012655200087,0.5572878730017692,,,,generated/deepseek-coder-1.3b-instruct/sssp/l2/run_3
+deepseek-coder-1.3b-instruct,sssp,l2,4,True,True,True,False,104.0100982869917,0.5534961629891768,0.015307444002246484,False,"946 of 1000 distances differ. First mismatches: vertex 0: actual=1000000000.000000, expected=89.351601; vertex 1: actual=1000000000.000000, expected=89.408776; vertex 2: actual=1000000000.000000, expected=66.124540; vertex 3: actual=1000000000.000000, expected=73.845873; vertex 4: actual=1000000000.000000, expected=87.837672",generated/deepseek-coder-1.3b-instruct/sssp/l2/run_4
+deepseek-coder-1.3b-instruct,sssp,l2,5,True,False,,,102.15731518100074,0.766608587000519,,,,generated/deepseek-coder-1.3b-instruct/sssp/l2/run_5
+deepseek-coder-1.3b-instruct,sssp,l3,1,True,False,,,69.71118399499392,0.282560330000706,,,,generated/deepseek-coder-1.3b-instruct/sssp/l3/run_1
+deepseek-coder-1.3b-instruct,sssp,l3,2,True,False,,,57.97969337399991,0.24160873499931768,,,,generated/deepseek-coder-1.3b-instruct/sssp/l3/run_2
+deepseek-coder-1.3b-instruct,sssp,l3,3,True,True,True,True,93.66471786200418,0.450585084996419,0.015262212982634082,False,All 1000 distances match (tolerance=1e-06),generated/deepseek-coder-1.3b-instruct/sssp/l3/run_3
+deepseek-coder-1.3b-instruct,sssp,l3,4,True,True,True,False,80.3022350579995,0.44188636098988354,0.012556085013784468,False,"999 of 1000 distances differ. First mismatches: vertex 0: actual=inf, expected=89.351601; vertex 1: actual=inf, expected=89.408776; vertex 2: actual=inf, expected=66.124540; vertex 3: actual=inf, expected=73.845873; vertex 4: actual=inf, expected=87.837672",generated/deepseek-coder-1.3b-instruct/sssp/l3/run_4
+deepseek-coder-1.3b-instruct,sssp,l3,5,True,True,True,False,86.59911814599764,0.4544102399959229,0.036239098000805825,False,"999 of 1000 distances differ. First mismatches: vertex 0: actual=inf, expected=89.351601; vertex 1: actual=inf, expected=89.408776; vertex 2: actual=inf, expected=66.124540; vertex 3: actual=inf, expected=73.845873; vertex 4: actual=inf, expected=87.837672",generated/deepseek-coder-1.3b-instruct/sssp/l3/run_5
+deepseek-coder-1.3b-instruct,triangle_counting,l1,1,True,True,True,False,96.97770367299381,0.35653414501575753,0.06079914901056327,False,"Triangle count mismatch: actual=-166700, expected=144",generated/deepseek-coder-1.3b-instruct/triangle_counting/l1/run_1
+deepseek-coder-1.3b-instruct,triangle_counting,l1,2,True,True,False,,89.91338746499969,0.36726641200948507,0.14832580898655578,False,Execution failed,generated/deepseek-coder-1.3b-instruct/triangle_counting/l1/run_2
+deepseek-coder-1.3b-instruct,triangle_counting,l1,3,True,True,True,False,76.9434331030061,0.3485827319964301,0.007304956001462415,False,"Triangle count mismatch: actual=166700, expected=144",generated/deepseek-coder-1.3b-instruct/triangle_counting/l1/run_3
+deepseek-coder-1.3b-instruct,triangle_counting,l1,4,True,True,True,False,84.74021166100283,0.3460360640019644,0.020761113992193714,False,"Triangle count mismatch: actual=166700, expected=144",generated/deepseek-coder-1.3b-instruct/triangle_counting/l1/run_4
+deepseek-coder-1.3b-instruct,triangle_counting,l1,5,True,True,True,False,100.71151872200426,0.37588873200002126,0.027235490997554734,False,"Triangle count mismatch: actual=-36307, expected=144",generated/deepseek-coder-1.3b-instruct/triangle_counting/l1/run_5
+deepseek-coder-1.3b-instruct,triangle_counting,l2,1,True,True,True,False,119.24470522299816,0.3715417350176722,0.028311267989920452,False,"Triangle count mismatch: actual=631152, expected=144",generated/deepseek-coder-1.3b-instruct/triangle_counting/l2/run_1
+deepseek-coder-1.3b-instruct,triangle_counting,l2,2,True,True,True,False,117.72654018100002,0.3669658040162176,0.02223637100541964,False,"Triangle count mismatch: actual=-4744, expected=144",generated/deepseek-coder-1.3b-instruct/triangle_counting/l2/run_2
+deepseek-coder-1.3b-instruct,triangle_counting,l2,3,True,True,True,False,106.31955023200135,0.36854385398328304,0.026379340997664258,False,"Triangle count mismatch: actual=4542583, expected=144",generated/deepseek-coder-1.3b-instruct/triangle_counting/l2/run_3
+deepseek-coder-1.3b-instruct,triangle_counting,l2,4,True,True,True,False,119.6776085570018,0.42637219702010043,0.028334581991657615,False,"Triangle count mismatch: actual=0, expected=144",generated/deepseek-coder-1.3b-instruct/triangle_counting/l2/run_4
+deepseek-coder-1.3b-instruct,triangle_counting,l2,5,True,True,True,False,138.01760158198886,0.366267951001646,0.0077869080123491585,False,"Triangle count mismatch: actual=-142087971547, expected=144",generated/deepseek-coder-1.3b-instruct/triangle_counting/l2/run_5
+deepseek-coder-1.3b-instruct,triangle_counting,l3,1,True,True,True,False,64.82077365799341,0.22532174797379412,0.020730758988065645,False,"Triangle count mismatch: actual=8604, expected=144",generated/deepseek-coder-1.3b-instruct/triangle_counting/l3/run_1
+deepseek-coder-1.3b-instruct,triangle_counting,l3,2,True,True,True,False,71.99847855100234,0.22578024299582466,0.00750659397454001,False,"Triangle count mismatch: actual=0, expected=144",generated/deepseek-coder-1.3b-instruct/triangle_counting/l3/run_2
+deepseek-coder-1.3b-instruct,triangle_counting,l3,3,True,True,False,,118.44775069999741,0.37205385699053295,0.13921409400063567,False,Execution failed,generated/deepseek-coder-1.3b-instruct/triangle_counting/l3/run_3
+deepseek-coder-1.3b-instruct,triangle_counting,l3,4,True,True,True,False,81.4305569989956,0.33465910601080395,0.019573590019717813,False,"Triangle count mismatch: actual=0, expected=144",generated/deepseek-coder-1.3b-instruct/triangle_counting/l3/run_4
+deepseek-coder-1.3b-instruct,triangle_counting,l3,5,True,True,False,,128.57215085200733,0.45517582100001164,0.12610915102413855,False,Execution failed,generated/deepseek-coder-1.3b-instruct/triangle_counting/l3/run_5
+hpc-coder-v2-1.3b,bfs,l1,1,True,True,True,True,127.26314199900662,0.5030476799875032,0.013344688981305808,False,All 1000 distances match,generated/hpc-coder-v2-1.3b/bfs/l1/run_1
+hpc-coder-v2-1.3b,bfs,l1,2,True,True,True,False,113.79889077199914,0.5015407030005008,0.008296040003187954,False,"906 of 1000 distances differ. First mismatches: vertex 0: actual=-1, expected=4; vertex 1: actual=-1, expected=3; vertex 2: actual=-1, expected=3; vertex 3: actual=-1, expected=3; vertex 4: actual=-1, expected=3",generated/hpc-coder-v2-1.3b/bfs/l1/run_2
+hpc-coder-v2-1.3b,bfs,l1,3,True,True,True,False,110.19688522801152,0.501133805984864,0.012498202995629981,False,"918 of 1000 distances differ. First mismatches: vertex 0: actual=-1, expected=4; vertex 1: actual=-1, expected=3; vertex 2: actual=-1, expected=3; vertex 3: actual=-1, expected=3; vertex 4: actual=-1, expected=3",generated/hpc-coder-v2-1.3b/bfs/l1/run_3
+hpc-coder-v2-1.3b,bfs,l1,4,True,True,False,,134.56628612300847,0.4992224070010707,0.12292908498784527,False,Execution failed,generated/hpc-coder-v2-1.3b/bfs/l1/run_4
+hpc-coder-v2-1.3b,bfs,l1,5,True,True,True,False,117.52640865600551,0.5057848620053846,0.019879061001120135,False,"844 of 1000 distances differ. First mismatches: vertex 1: actual=-1, expected=3; vertex 2: actual=-1, expected=3; vertex 3: actual=4, expected=3; vertex 4: actual=-1, expected=3; vertex 5: actual=-1, expected=2",generated/hpc-coder-v2-1.3b/bfs/l1/run_5
+hpc-coder-v2-1.3b,bfs,l2,1,True,False,,,77.63321710700984,0.7576105009939056,,,,generated/hpc-coder-v2-1.3b/bfs/l2/run_1
+hpc-coder-v2-1.3b,bfs,l2,2,True,False,,,75.5369607610046,0.3717411530087702,,,,generated/hpc-coder-v2-1.3b/bfs/l2/run_2
+hpc-coder-v2-1.3b,bfs,l2,3,True,True,False,,90.17269098799443,0.5154393700067885,0.11930783998104744,False,Execution failed,generated/hpc-coder-v2-1.3b/bfs/l2/run_3
+hpc-coder-v2-1.3b,bfs,l2,4,True,False,,,89.81996055600757,0.8237112539936788,,,,generated/hpc-coder-v2-1.3b/bfs/l2/run_4
+hpc-coder-v2-1.3b,bfs,l2,5,True,True,False,,111.50729985701037,0.49890287101152353,0.13986979599576443,False,Execution failed,generated/hpc-coder-v2-1.3b/bfs/l2/run_5
+hpc-coder-v2-1.3b,bfs,l3,1,True,False,,,100.25281824999547,0.6150187639868818,,,,generated/hpc-coder-v2-1.3b/bfs/l3/run_1
+hpc-coder-v2-1.3b,bfs,l3,2,True,True,True,False,122.40754818099958,0.43247234798036516,0.014476684998953715,False,"999 of 1000 distances differ. First mismatches: vertex 0: actual=-1, expected=4; vertex 1: actual=-1, expected=3; vertex 2: actual=-1, expected=3; vertex 3: actual=-1, expected=3; vertex 4: actual=-1, expected=3",generated/hpc-coder-v2-1.3b/bfs/l3/run_2
+hpc-coder-v2-1.3b,bfs,l3,3,True,False,,,128.54692644400347,0.3461355099861976,,,,generated/hpc-coder-v2-1.3b/bfs/l3/run_3
+hpc-coder-v2-1.3b,bfs,l3,4,True,False,,,105.86428266300936,0.9150961840059608,,,,generated/hpc-coder-v2-1.3b/bfs/l3/run_4
+hpc-coder-v2-1.3b,bfs,l3,5,True,False,,,107.17752330799703,0.8818517100007739,,,,generated/hpc-coder-v2-1.3b/bfs/l3/run_5
+hpc-coder-v2-1.3b,sssp,l1,1,True,False,,,125.08926638099365,1.0470150939945597,,,,generated/hpc-coder-v2-1.3b/sssp/l1/run_1
+hpc-coder-v2-1.3b,sssp,l1,2,True,False,,,128.86151544800668,0.46989236000808887,,,,generated/hpc-coder-v2-1.3b/sssp/l1/run_2
+hpc-coder-v2-1.3b,sssp,l1,3,True,False,,,142.8764041789982,0.7596683750161901,,,,generated/hpc-coder-v2-1.3b/sssp/l1/run_3
+hpc-coder-v2-1.3b,sssp,l1,4,True,False,,,140.6129876969935,0.46887397702084854,,,,generated/hpc-coder-v2-1.3b/sssp/l1/run_4
+hpc-coder-v2-1.3b,sssp,l1,5,True,False,,,138.72481580499152,0.6249706910166424,,,,generated/hpc-coder-v2-1.3b/sssp/l1/run_5
+hpc-coder-v2-1.3b,sssp,l2,1,True,False,,,101.26319403499656,0.41983325898763724,,,,generated/hpc-coder-v2-1.3b/sssp/l2/run_1
+hpc-coder-v2-1.3b,sssp,l2,2,True,False,,,109.1494856569916,0.816028424014803,,,,generated/hpc-coder-v2-1.3b/sssp/l2/run_2
+hpc-coder-v2-1.3b,sssp,l2,3,True,False,,,64.1898244269978,0.6765346489846706,,,,generated/hpc-coder-v2-1.3b/sssp/l2/run_3
+hpc-coder-v2-1.3b,sssp,l2,4,True,False,,,64.63533033800195,0.8756817129906267,,,,generated/hpc-coder-v2-1.3b/sssp/l2/run_4
+hpc-coder-v2-1.3b,sssp,l2,5,True,False,,,66.2277882680064,0.9624809740053024,,,,generated/hpc-coder-v2-1.3b/sssp/l2/run_5
+hpc-coder-v2-1.3b,sssp,l3,1,True,False,,,102.42709480700432,1.1501656500040554,,,,generated/hpc-coder-v2-1.3b/sssp/l3/run_1
+hpc-coder-v2-1.3b,sssp,l3,2,True,False,,,66.78272391199425,0.8173806089907885,,,,generated/hpc-coder-v2-1.3b/sssp/l3/run_2
+hpc-coder-v2-1.3b,sssp,l3,3,True,False,,,92.06895969499601,0.43496993600274436,,,,generated/hpc-coder-v2-1.3b/sssp/l3/run_3
+hpc-coder-v2-1.3b,sssp,l3,4,True,False,,,60.617307541004266,0.5883859129971825,,,,generated/hpc-coder-v2-1.3b/sssp/l3/run_4
+hpc-coder-v2-1.3b,sssp,l3,5,True,False,,,99.47100872499868,0.500622204010142,,,,generated/hpc-coder-v2-1.3b/sssp/l3/run_5
+hpc-coder-v2-1.3b,triangle_counting,l1,1,True,True,True,False,98.96333097699971,0.5102199899847619,0.022153552999952808,False,"Triangle count mismatch: actual=49967, expected=144",generated/hpc-coder-v2-1.3b/triangle_counting/l1/run_1
+hpc-coder-v2-1.3b,triangle_counting,l1,2,True,True,True,False,106.5328592480073,0.5178763240110129,0.027019097993616015,False,"Triangle count mismatch: actual=49967, expected=144",generated/hpc-coder-v2-1.3b/triangle_counting/l1/run_2
+hpc-coder-v2-1.3b,triangle_counting,l1,3,True,True,True,False,106.64499313199485,0.4884244649729226,0.008113087998935953,False,"Triangle count mismatch: actual=166700, expected=144",generated/hpc-coder-v2-1.3b/triangle_counting/l1/run_3
+hpc-coder-v2-1.3b,triangle_counting,l1,4,True,True,True,False,101.5415797070018,0.5078784390061628,0.00746798500767909,False,"Triangle count mismatch: actual=49967, expected=144",generated/hpc-coder-v2-1.3b/triangle_counting/l1/run_4
+hpc-coder-v2-1.3b,triangle_counting,l1,5,True,True,True,False,100.36108208500082,0.507199068000773,0.007055338006466627,False,"Triangle count mismatch: actual=9000, expected=144",generated/hpc-coder-v2-1.3b/triangle_counting/l1/run_5
+hpc-coder-v2-1.3b,triangle_counting,l2,1,True,False,,,54.118600853995304,0.2135165549989324,,,,generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1
+hpc-coder-v2-1.3b,triangle_counting,l2,2,True,False,,,103.00814281299245,0.508594056009315,,,,generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_2
+hpc-coder-v2-1.3b,triangle_counting,l2,3,True,True,True,False,144.49890501899063,0.519373930990696,0.00846470901160501,False,"Triangle count mismatch: actual=0, expected=144",generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_3
+hpc-coder-v2-1.3b,triangle_counting,l2,4,True,False,,,131.5065004749922,0.20200243801809847,,,,generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_4
+hpc-coder-v2-1.3b,triangle_counting,l2,5,True,True,True,False,119.2620349439967,0.48560795502271503,0.04782424500444904,False,"Triangle count mismatch: actual=109934, expected=144",generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_5
+hpc-coder-v2-1.3b,triangle_counting,l3,1,True,True,True,False,81.13612844099407,0.504224008996971,0.02121165400603786,False,"Triangle count mismatch: actual=49967, expected=144",generated/hpc-coder-v2-1.3b/triangle_counting/l3/run_1
+hpc-coder-v2-1.3b,triangle_counting,l3,2,True,True,False,,108.41355463600485,0.5122660049819387,0.13282716198591515,False,Execution failed,generated/hpc-coder-v2-1.3b/triangle_counting/l3/run_2
+hpc-coder-v2-1.3b,triangle_counting,l3,3,True,True,False,,87.8340877550072,0.5149027970037423,0.13771432099747472,False,Execution failed,generated/hpc-coder-v2-1.3b/triangle_counting/l3/run_3
+hpc-coder-v2-1.3b,triangle_counting,l3,4,True,False,,,86.72346736201143,0.49619813199387863,,,,generated/hpc-coder-v2-1.3b/triangle_counting/l3/run_4
+hpc-coder-v2-1.3b,triangle_counting,l3,5,True,True,True,False,86.07223542800057,0.5019502500072122,0.026780776999657974,False,"Triangle count mismatch: actual=49967, expected=144",generated/hpc-coder-v2-1.3b/triangle_counting/l3/run_5
+llama-3.2-3b-instruct,bfs,l1,1,True,True,False,,160.49689330000547,0.5634332630143035,0.13190758400014602,False,Execution failed,generated/llama-3.2-3b-instruct/bfs/l1/run_1
+llama-3.2-3b-instruct,bfs,l1,2,True,True,False,,99.94931317999726,0.5394278989988379,120.10246934098541,True,Execution failed,generated/llama-3.2-3b-instruct/bfs/l1/run_2
+llama-3.2-3b-instruct,bfs,l1,3,True,True,False,,157.37996952499088,0.5656163069943432,0.15056683498551138,False,Execution failed,generated/llama-3.2-3b-instruct/bfs/l1/run_3
+llama-3.2-3b-instruct,bfs,l1,4,True,True,True,False,79.50434117901023,0.5189428769808728,0.018105763010680676,False,"310 of 1000 distances differ. First mismatches: vertex 0: actual=-1, expected=4; vertex 9: actual=-1, expected=4; vertex 11: actual=-1, expected=4; vertex 12: actual=-1, expected=4; vertex 13: actual=1, expected=4",generated/llama-3.2-3b-instruct/bfs/l1/run_4
+llama-3.2-3b-instruct,bfs,l1,5,True,False,,,157.89059671400173,1.1124038489942905,,,,generated/llama-3.2-3b-instruct/bfs/l1/run_5
+llama-3.2-3b-instruct,bfs,l2,1,True,False,,,229.7687694470078,0.39485131500987336,,,,generated/llama-3.2-3b-instruct/bfs/l2/run_1
+llama-3.2-3b-instruct,bfs,l2,2,True,False,,,138.40409257099964,0.4522551030095201,,,,generated/llama-3.2-3b-instruct/bfs/l2/run_2
+llama-3.2-3b-instruct,bfs,l2,3,True,False,,,119.47553279600106,0.49438024798291735,,,,generated/llama-3.2-3b-instruct/bfs/l2/run_3
+llama-3.2-3b-instruct,bfs,l2,4,True,True,False,,179.87159466798767,0.46857314501539804,0.12384958501206711,False,Execution failed,generated/llama-3.2-3b-instruct/bfs/l2/run_4
+llama-3.2-3b-instruct,bfs,l2,5,True,False,,,149.50180147500942,0.4929281430086121,,,,generated/llama-3.2-3b-instruct/bfs/l2/run_5
+llama-3.2-3b-instruct,bfs,l3,1,True,False,,,116.00156955199782,0.6288853249861859,,,,generated/llama-3.2-3b-instruct/bfs/l3/run_1
+llama-3.2-3b-instruct,bfs,l3,2,True,False,,,138.206130896986,0.4656327140110079,,,,generated/llama-3.2-3b-instruct/bfs/l3/run_2
+llama-3.2-3b-instruct,bfs,l3,3,True,False,,,88.43312370797503,0.5339277710008901,,,,generated/llama-3.2-3b-instruct/bfs/l3/run_3
+llama-3.2-3b-instruct,bfs,l3,4,True,False,,,136.30196932298713,0.3559118830016814,,,,generated/llama-3.2-3b-instruct/bfs/l3/run_4
+llama-3.2-3b-instruct,bfs,l3,5,True,False,,,101.67441799800145,0.5356982289813459,,,,generated/llama-3.2-3b-instruct/bfs/l3/run_5
+llama-3.2-3b-instruct,sssp,l1,1,True,True,True,True,123.08941259598942,0.625841622997541,0.04909744401811622,False,All 1000 distances match (tolerance=1e-06),generated/llama-3.2-3b-instruct/sssp/l1/run_1
+llama-3.2-3b-instruct,sssp,l1,2,True,True,True,True,86.61831476000953,0.6063310590106994,0.021088036010041833,False,All 1000 distances match (tolerance=1e-06),generated/llama-3.2-3b-instruct/sssp/l1/run_2
+llama-3.2-3b-instruct,sssp,l1,3,True,True,True,True,114.3174148130056,0.6199804510106333,0.02209685099660419,False,All 1000 distances match (tolerance=1e-06),generated/llama-3.2-3b-instruct/sssp/l1/run_3
+llama-3.2-3b-instruct,sssp,l1,4,True,True,False,,101.16406617200118,0.6302379969856702,0.03945565898902714,False,Execution failed,generated/llama-3.2-3b-instruct/sssp/l1/run_4
+llama-3.2-3b-instruct,sssp,l1,5,True,True,True,True,83.60836173500866,0.6276215109974146,0.038087793975137174,False,All 1000 distances match (tolerance=1e-06),generated/llama-3.2-3b-instruct/sssp/l1/run_5
+llama-3.2-3b-instruct,sssp,l2,1,True,False,,,287.74847834400134,0.824134159978712,,,,generated/llama-3.2-3b-instruct/sssp/l2/run_1
+llama-3.2-3b-instruct,sssp,l2,2,True,False,,,185.2293165580195,0.738199279003311,,,,generated/llama-3.2-3b-instruct/sssp/l2/run_2
+llama-3.2-3b-instruct,sssp,l2,3,True,False,,,187.7327196020051,0.7254640400060453,,,,generated/llama-3.2-3b-instruct/sssp/l2/run_3
+llama-3.2-3b-instruct,sssp,l2,4,True,False,,,327.01991593799903,0.6755724569957238,,,,generated/llama-3.2-3b-instruct/sssp/l2/run_4
+llama-3.2-3b-instruct,sssp,l2,5,True,False,,,224.3877090930182,0.8072991569933947,,,,generated/llama-3.2-3b-instruct/sssp/l2/run_5
+llama-3.2-3b-instruct,sssp,l3,1,True,False,,,123.6088141160144,0.5783530469925608,,,,generated/llama-3.2-3b-instruct/sssp/l3/run_1
+llama-3.2-3b-instruct,sssp,l3,2,True,False,,,171.85366537698428,0.6644134109956212,,,,generated/llama-3.2-3b-instruct/sssp/l3/run_2
+llama-3.2-3b-instruct,sssp,l3,3,True,False,,,123.5320977360243,0.46376298199174926,,,,generated/llama-3.2-3b-instruct/sssp/l3/run_3
+llama-3.2-3b-instruct,sssp,l3,4,True,False,,,118.27016242701211,0.5306910589861218,,,,generated/llama-3.2-3b-instruct/sssp/l3/run_4
+llama-3.2-3b-instruct,sssp,l3,5,True,False,,,136.4221495350066,0.4843900150153786,,,,generated/llama-3.2-3b-instruct/sssp/l3/run_5
+llama-3.2-3b-instruct,triangle_counting,l1,1,True,True,True,False,81.49261092400411,0.3642244120128453,0.01794746902305633,False,"Triangle count mismatch: actual=0, expected=144",generated/llama-3.2-3b-instruct/triangle_counting/l1/run_1
+llama-3.2-3b-instruct,triangle_counting,l1,2,True,True,True,False,78.19184007999138,0.36557179398369044,0.021425206010462716,False,"Triangle count mismatch: actual=16806, expected=144",generated/llama-3.2-3b-instruct/triangle_counting/l1/run_2
+llama-3.2-3b-instruct,triangle_counting,l1,3,True,True,True,False,79.22737586399307,0.36395418501342647,0.03035112499492243,False,"Triangle count mismatch: actual=16672, expected=144",generated/llama-3.2-3b-instruct/triangle_counting/l1/run_3
+llama-3.2-3b-instruct,triangle_counting,l1,4,True,True,False,,105.68203636200633,0.361354017019039,120.10486022301484,True,Execution failed,generated/llama-3.2-3b-instruct/triangle_counting/l1/run_4
+llama-3.2-3b-instruct,triangle_counting,l1,5,True,True,True,False,73.20398569098325,0.36365774300065823,0.007720063003944233,False,"Triangle count mismatch: actual=6752851, expected=144",generated/llama-3.2-3b-instruct/triangle_counting/l1/run_5
+llama-3.2-3b-instruct,triangle_counting,l2,1,True,False,,,157.39406813701498,0.4284633130009752,,,,generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1
+llama-3.2-3b-instruct,triangle_counting,l2,2,True,False,,,116.40745853001135,0.3158930370118469,,,,generated/llama-3.2-3b-instruct/triangle_counting/l2/run_2
+llama-3.2-3b-instruct,triangle_counting,l2,3,True,True,False,,156.48763694998343,0.48828631700598635,0.18028748501092196,False,Execution failed,generated/llama-3.2-3b-instruct/triangle_counting/l2/run_3
+llama-3.2-3b-instruct,triangle_counting,l2,4,True,True,False,,153.7679829679837,0.5074568559939507,0.11868291097925976,False,Execution failed,generated/llama-3.2-3b-instruct/triangle_counting/l2/run_4
+llama-3.2-3b-instruct,triangle_counting,l2,5,True,True,True,False,95.22819398198044,0.5060569870111067,0.019500110996887088,False,"Triangle count mismatch: actual=768, expected=144",generated/llama-3.2-3b-instruct/triangle_counting/l2/run_5
+llama-3.2-3b-instruct,triangle_counting,l3,1,True,False,,,86.88616596499924,0.18343041199841537,,,,generated/llama-3.2-3b-instruct/triangle_counting/l3/run_1
+llama-3.2-3b-instruct,triangle_counting,l3,2,True,True,True,False,87.97586574300658,0.39074165700003505,0.006843198993010446,False,"Triangle count mismatch: actual=408067, expected=144",generated/llama-3.2-3b-instruct/triangle_counting/l3/run_2
+llama-3.2-3b-instruct,triangle_counting,l3,3,True,True,True,False,94.06264759899932,0.37512534501729533,0.007340475014643744,False,"Triangle count mismatch: actual=342453, expected=144",generated/llama-3.2-3b-instruct/triangle_counting/l3/run_3
+llama-3.2-3b-instruct,triangle_counting,l3,4,True,False,,,149.63910901499912,0.11061047698603943,,,,generated/llama-3.2-3b-instruct/triangle_counting/l3/run_4
+llama-3.2-3b-instruct,triangle_counting,l3,5,True,True,True,False,130.5669497929921,0.36139882798306644,0.007195835991296917,False,"Triangle count mismatch: actual=0, expected=144",generated/llama-3.2-3b-instruct/triangle_counting/l3/run_5
+qwen2.5-1.5b-instruct,bfs,l1,1,True,False,,,82.1502531550068,0.22586001199670136,,,,generated/qwen2.5-1.5b-instruct/bfs/l1/run_1
+qwen2.5-1.5b-instruct,bfs,l1,2,True,False,,,81.19953972900112,0.1781933960155584,,,,generated/qwen2.5-1.5b-instruct/bfs/l1/run_2
+qwen2.5-1.5b-instruct,bfs,l1,3,True,False,,,77.07190973300021,0.23214847900089808,,,,generated/qwen2.5-1.5b-instruct/bfs/l1/run_3
+qwen2.5-1.5b-instruct,bfs,l1,4,True,False,,,80.02745779498946,0.17821327899582684,,,,generated/qwen2.5-1.5b-instruct/bfs/l1/run_4
+qwen2.5-1.5b-instruct,bfs,l1,5,True,False,,,85.15140433199122,0.37987023300956935,,,,generated/qwen2.5-1.5b-instruct/bfs/l1/run_5
+qwen2.5-1.5b-instruct,bfs,l2,1,True,False,,,99.25487335199432,0.22172515498823486,,,,generated/qwen2.5-1.5b-instruct/bfs/l2/run_1
+qwen2.5-1.5b-instruct,bfs,l2,2,True,False,,,95.07480820400815,0.1451433419715613,,,,generated/qwen2.5-1.5b-instruct/bfs/l2/run_2
+qwen2.5-1.5b-instruct,bfs,l2,3,True,False,,,102.02085588300542,0.2728714990080334,,,,generated/qwen2.5-1.5b-instruct/bfs/l2/run_3
+qwen2.5-1.5b-instruct,bfs,l2,4,True,False,,,84.521100183003,0.20362008700612932,,,,generated/qwen2.5-1.5b-instruct/bfs/l2/run_4
+qwen2.5-1.5b-instruct,bfs,l2,5,True,False,,,96.32475764000264,0.23120340600144118,,,,generated/qwen2.5-1.5b-instruct/bfs/l2/run_5
+qwen2.5-1.5b-instruct,bfs,l3,1,True,True,True,False,104.5409371679998,0.3476529649924487,0.009584287006873637,False,"999 of 1000 distances differ. First mismatches: vertex 0: actual=-1, expected=4; vertex 1: actual=-1, expected=3; vertex 2: actual=-1, expected=3; vertex 3: actual=-1, expected=3; vertex 4: actual=-1, expected=3",generated/qwen2.5-1.5b-instruct/bfs/l3/run_1
+qwen2.5-1.5b-instruct,bfs,l3,2,True,True,False,,122.3800137169892,0.28959441601182334,0.12410708100651391,False,Execution failed,generated/qwen2.5-1.5b-instruct/bfs/l3/run_2
+qwen2.5-1.5b-instruct,bfs,l3,3,True,False,,,125.76569304500299,0.2687234850018285,,,,generated/qwen2.5-1.5b-instruct/bfs/l3/run_3
+qwen2.5-1.5b-instruct,bfs,l3,4,True,False,,,115.86047237699677,0.21942664601374418,,,,generated/qwen2.5-1.5b-instruct/bfs/l3/run_4
+qwen2.5-1.5b-instruct,bfs,l3,5,True,False,,,115.4368876649969,0.15316807202179916,,,,generated/qwen2.5-1.5b-instruct/bfs/l3/run_5
+qwen2.5-1.5b-instruct,sssp,l1,1,True,False,,,65.56045653100591,0.2690219289797824,,,,generated/qwen2.5-1.5b-instruct/sssp/l1/run_1
+qwen2.5-1.5b-instruct,sssp,l1,2,True,False,,,113.7488128929981,0.3329326640232466,,,,generated/qwen2.5-1.5b-instruct/sssp/l1/run_2
+qwen2.5-1.5b-instruct,sssp,l1,3,True,False,,,104.89976673701312,0.5146527019969653,,,,generated/qwen2.5-1.5b-instruct/sssp/l1/run_3
+qwen2.5-1.5b-instruct,sssp,l1,4,True,False,,,63.17735651099065,0.3264926010160707,,,,generated/qwen2.5-1.5b-instruct/sssp/l1/run_4
+qwen2.5-1.5b-instruct,sssp,l1,5,True,False,,,67.03484877600567,0.2511582800070755,,,,generated/qwen2.5-1.5b-instruct/sssp/l1/run_5
+qwen2.5-1.5b-instruct,sssp,l2,1,True,False,,,82.93933656600711,0.36379812299855985,,,,generated/qwen2.5-1.5b-instruct/sssp/l2/run_1
+qwen2.5-1.5b-instruct,sssp,l2,2,True,False,,,91.12171472699265,0.4211646280018613,,,,generated/qwen2.5-1.5b-instruct/sssp/l2/run_2
+qwen2.5-1.5b-instruct,sssp,l2,3,True,False,,,117.49094510199211,0.33621535601560026,,,,generated/qwen2.5-1.5b-instruct/sssp/l2/run_3
+qwen2.5-1.5b-instruct,sssp,l2,4,True,False,,,80.62434489300358,0.36470275800093077,,,,generated/qwen2.5-1.5b-instruct/sssp/l2/run_4
+qwen2.5-1.5b-instruct,sssp,l2,5,True,False,,,141.2055018839892,0.35712209102348424,,,,generated/qwen2.5-1.5b-instruct/sssp/l2/run_5
+qwen2.5-1.5b-instruct,sssp,l3,1,True,False,,,68.78371262700239,0.2814660140138585,,,,generated/qwen2.5-1.5b-instruct/sssp/l3/run_1
+qwen2.5-1.5b-instruct,sssp,l3,2,True,False,,,56.160602557996754,0.3346206950081978,,,,generated/qwen2.5-1.5b-instruct/sssp/l3/run_2
+qwen2.5-1.5b-instruct,sssp,l3,3,True,False,,,64.14423313799489,0.34167816300760023,,,,generated/qwen2.5-1.5b-instruct/sssp/l3/run_3
+qwen2.5-1.5b-instruct,sssp,l3,4,True,False,,,65.70756948000053,0.286186629004078,,,,generated/qwen2.5-1.5b-instruct/sssp/l3/run_4
+qwen2.5-1.5b-instruct,sssp,l3,5,True,False,,,69.9095109290065,0.32628811700851656,,,,generated/qwen2.5-1.5b-instruct/sssp/l3/run_5
+qwen2.5-1.5b-instruct,triangle_counting,l1,1,True,True,True,False,83.57726047400502,0.3707949419913348,0.014107537019299343,False,"Triangle count mismatch: actual=11, expected=144",generated/qwen2.5-1.5b-instruct/triangle_counting/l1/run_1
+qwen2.5-1.5b-instruct,triangle_counting,l1,2,True,False,,,96.54852889799804,0.3091906750050839,,,,generated/qwen2.5-1.5b-instruct/triangle_counting/l1/run_2
+qwen2.5-1.5b-instruct,triangle_counting,l1,3,True,True,False,,87.4973184440023,0.3926285020133946,120.11065686200163,True,Execution failed,generated/qwen2.5-1.5b-instruct/triangle_counting/l1/run_3
+qwen2.5-1.5b-instruct,triangle_counting,l1,4,True,False,,,94.78900320600951,0.3047935260110535,,,,generated/qwen2.5-1.5b-instruct/triangle_counting/l1/run_4
+qwen2.5-1.5b-instruct,triangle_counting,l1,5,True,True,True,False,104.78549039000063,0.4135107310139574,0.009465495008043945,False,"Triangle count mismatch: actual=2289070, expected=144",generated/qwen2.5-1.5b-instruct/triangle_counting/l1/run_5
+qwen2.5-1.5b-instruct,triangle_counting,l2,1,True,True,True,False,90.4228092830017,0.3523511080129538,0.007490944000892341,False,"Triangle count mismatch: actual=-1101937, expected=144",generated/qwen2.5-1.5b-instruct/triangle_counting/l2/run_1
+qwen2.5-1.5b-instruct,triangle_counting,l2,2,True,False,,,90.23633291799342,0.11692857998423278,,,,generated/qwen2.5-1.5b-instruct/triangle_counting/l2/run_2
+qwen2.5-1.5b-instruct,triangle_counting,l2,3,True,False,,,111.78487133899762,0.24809794599423185,,,,generated/qwen2.5-1.5b-instruct/triangle_counting/l2/run_3
+qwen2.5-1.5b-instruct,triangle_counting,l2,4,True,False,,,81.60060011300084,0.26156716301920824,,,,generated/qwen2.5-1.5b-instruct/triangle_counting/l2/run_4
+qwen2.5-1.5b-instruct,triangle_counting,l2,5,True,False,,,106.06530729799124,0.2533060490095522,,,,generated/qwen2.5-1.5b-instruct/triangle_counting/l2/run_5
+qwen2.5-1.5b-instruct,triangle_counting,l3,1,True,True,True,False,59.88303090300178,0.23320749300182797,0.038201138988370076,False,"Triangle count mismatch: actual=86700144, expected=144",generated/qwen2.5-1.5b-instruct/triangle_counting/l3/run_1
+qwen2.5-1.5b-instruct,triangle_counting,l3,2,True,False,,,85.46664141899964,0.24789153499295935,,,,generated/qwen2.5-1.5b-instruct/triangle_counting/l3/run_2
+qwen2.5-1.5b-instruct,triangle_counting,l3,3,True,False,,,123.34731786999328,0.24581395601853728,,,,generated/qwen2.5-1.5b-instruct/triangle_counting/l3/run_3
+qwen2.5-1.5b-instruct,triangle_counting,l3,4,True,True,True,False,108.60963984699629,0.3895790659880731,0.19120979201397859,False,"Triangle count mismatch: actual=10403437638, expected=144",generated/qwen2.5-1.5b-instruct/triangle_counting/l3/run_4
+qwen2.5-1.5b-instruct,triangle_counting,l3,5,True,True,True,False,97.69982011899992,0.38543682999443263,0.1911552189849317,False,"Triangle count mismatch: actual=55704990, expected=144",generated/qwen2.5-1.5b-instruct/triangle_counting/l3/run_5
+qwen2.5-coder-1.5b-instruct,bfs,l1,1,True,True,True,False,63.90465188599774,0.42834036200656556,0.008860715985065326,False,"1000 of 1000 distances differ. First mismatches: vertex 0: actual=3, expected=4; vertex 1: actual=2, expected=3; vertex 2: actual=2, expected=3; vertex 3: actual=2, expected=3; vertex 4: actual=2, expected=3",generated/qwen2.5-coder-1.5b-instruct/bfs/l1/run_1
+qwen2.5-coder-1.5b-instruct,bfs,l1,2,True,True,True,False,64.32078654199722,0.467912898020586,0.03134960599709302,False,"1000 of 1000 distances differ. First mismatches: vertex 0: actual=1, expected=4; vertex 1: actual=2, expected=3; vertex 2: actual=2, expected=3; vertex 3: actual=2, expected=3; vertex 4: actual=2, expected=3",generated/qwen2.5-coder-1.5b-instruct/bfs/l1/run_2
+qwen2.5-coder-1.5b-instruct,bfs,l1,3,True,True,True,False,58.71412122900074,0.4394429000094533,0.02029602398397401,False,"1000 of 1000 distances differ. First mismatches: vertex 0: actual=-1, expected=4; vertex 1: actual=-1, expected=3; vertex 2: actual=-1, expected=3; vertex 3: actual=-1, expected=3; vertex 4: actual=-1, expected=3",generated/qwen2.5-coder-1.5b-instruct/bfs/l1/run_3
+qwen2.5-coder-1.5b-instruct,bfs,l1,4,True,False,,,52.76481332900585,0.3169461869983934,,,,generated/qwen2.5-coder-1.5b-instruct/bfs/l1/run_4
+qwen2.5-coder-1.5b-instruct,bfs,l1,5,True,True,True,False,56.65169875101128,0.45039496498066,0.007923789002234116,False,"1000 of 1000 distances differ. First mismatches: vertex 0: actual=3, expected=4; vertex 1: actual=2, expected=3; vertex 2: actual=2, expected=3; vertex 3: actual=2, expected=3; vertex 4: actual=2, expected=3",generated/qwen2.5-coder-1.5b-instruct/bfs/l1/run_5
+qwen2.5-coder-1.5b-instruct,bfs,l2,1,True,False,,,53.564174162005656,0.3374391690012999,,,,generated/qwen2.5-coder-1.5b-instruct/bfs/l2/run_1
+qwen2.5-coder-1.5b-instruct,bfs,l2,2,True,False,,,69.22509323700797,0.3146843379945494,,,,generated/qwen2.5-coder-1.5b-instruct/bfs/l2/run_2
+qwen2.5-coder-1.5b-instruct,bfs,l2,3,True,False,,,71.3037700829882,0.30864512600237504,,,,generated/qwen2.5-coder-1.5b-instruct/bfs/l2/run_3
+qwen2.5-coder-1.5b-instruct,bfs,l2,4,True,True,False,,64.19828625999799,0.4695897060155403,0.1638297839963343,False,Execution failed,generated/qwen2.5-coder-1.5b-instruct/bfs/l2/run_4
+qwen2.5-coder-1.5b-instruct,bfs,l2,5,True,True,True,False,61.957010422993335,0.4348547690024134,0.026843799016205594,False,"1000 of 1000 distances differ. First mismatches: vertex 0: actual=-1, expected=4; vertex 1: actual=-1, expected=3; vertex 2: actual=-1, expected=3; vertex 3: actual=-1, expected=3; vertex 4: actual=-1, expected=3",generated/qwen2.5-coder-1.5b-instruct/bfs/l2/run_5
+qwen2.5-coder-1.5b-instruct,bfs,l3,1,True,False,,,66.74006118999387,0.12412895500892773,,,,generated/qwen2.5-coder-1.5b-instruct/bfs/l3/run_1
+qwen2.5-coder-1.5b-instruct,bfs,l3,2,True,False,,,65.66415426100139,0.12041469500400126,,,,generated/qwen2.5-coder-1.5b-instruct/bfs/l3/run_2
+qwen2.5-coder-1.5b-instruct,bfs,l3,3,True,True,True,False,60.51684967400797,0.2725168580072932,0.06465999298961833,False,"720 of 1000 distances differ. First mismatches: vertex 0: actual=2, expected=4; vertex 1: actual=-1, expected=3; vertex 2: actual=-1, expected=3; vertex 5: actual=-1, expected=2; vertex 7: actual=6, expected=3",generated/qwen2.5-coder-1.5b-instruct/bfs/l3/run_3
+qwen2.5-coder-1.5b-instruct,bfs,l3,4,True,False,,,66.44734469099785,0.12965790898306295,,,,generated/qwen2.5-coder-1.5b-instruct/bfs/l3/run_4
+qwen2.5-coder-1.5b-instruct,bfs,l3,5,True,False,,,67.69062950499938,0.12376952401245944,,,,generated/qwen2.5-coder-1.5b-instruct/bfs/l3/run_5
+qwen2.5-coder-1.5b-instruct,sssp,l1,1,True,False,,,99.88388500800647,0.4071177029982209,,,,generated/qwen2.5-coder-1.5b-instruct/sssp/l1/run_1
+qwen2.5-coder-1.5b-instruct,sssp,l1,2,True,False,,,83.62083248900308,0.40908954400219955,,,,generated/qwen2.5-coder-1.5b-instruct/sssp/l1/run_2
+qwen2.5-coder-1.5b-instruct,sssp,l1,3,True,False,,,83.82153603000916,0.4087311489856802,,,,generated/qwen2.5-coder-1.5b-instruct/sssp/l1/run_3
+qwen2.5-coder-1.5b-instruct,sssp,l1,4,True,False,,,94.8857588289975,0.4070697090064641,,,,generated/qwen2.5-coder-1.5b-instruct/sssp/l1/run_4
+qwen2.5-coder-1.5b-instruct,sssp,l1,5,True,False,,,88.23157009400893,0.41024771000957116,,,,generated/qwen2.5-coder-1.5b-instruct/sssp/l1/run_5
+qwen2.5-coder-1.5b-instruct,sssp,l2,1,True,False,,,89.14525456099364,0.407651123998221,,,,generated/qwen2.5-coder-1.5b-instruct/sssp/l2/run_1
+qwen2.5-coder-1.5b-instruct,sssp,l2,2,True,False,,,101.24747899599606,0.41399948598700576,,,,generated/qwen2.5-coder-1.5b-instruct/sssp/l2/run_2
+qwen2.5-coder-1.5b-instruct,sssp,l2,3,True,False,,,74.58228888800659,0.5336942209978588,,,,generated/qwen2.5-coder-1.5b-instruct/sssp/l2/run_3
+qwen2.5-coder-1.5b-instruct,sssp,l2,4,True,False,,,75.95870339500834,0.5356094949820545,,,,generated/qwen2.5-coder-1.5b-instruct/sssp/l2/run_4
+qwen2.5-coder-1.5b-instruct,sssp,l2,5,True,False,,,89.08789048300241,0.40870299297966994,,,,generated/qwen2.5-coder-1.5b-instruct/sssp/l2/run_5
+qwen2.5-coder-1.5b-instruct,sssp,l3,1,True,False,,,79.55466880000313,0.23950374498963356,,,,generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_1
+qwen2.5-coder-1.5b-instruct,sssp,l3,2,True,False,,,78.30292125699634,0.24181391298770905,,,,generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_2
+qwen2.5-coder-1.5b-instruct,sssp,l3,3,True,False,,,80.14465020100761,0.24091795101412572,,,,generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_3
+qwen2.5-coder-1.5b-instruct,sssp,l3,4,True,False,,,71.21915461400931,0.3572967200016137,,,,generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_4
+qwen2.5-coder-1.5b-instruct,sssp,l3,5,True,False,,,69.15468137200514,0.24141734899603762,,,,generated/qwen2.5-coder-1.5b-instruct/sssp/l3/run_5
+qwen2.5-coder-1.5b-instruct,triangle_counting,l1,1,True,True,True,False,75.17188124801032,0.3772383969917428,0.06528101401636377,False,"Triangle count mismatch: actual=49967, expected=144",generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l1/run_1
+qwen2.5-coder-1.5b-instruct,triangle_counting,l1,2,True,True,True,False,79.4511955170019,0.28189133599516936,0.015401207987451926,False,"Triangle count mismatch: actual=0, expected=144",generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l1/run_2
+qwen2.5-coder-1.5b-instruct,triangle_counting,l1,3,True,True,True,False,65.72356783099531,0.3805642820079811,0.018643616989720613,False,"Triangle count mismatch: actual=49967, expected=144",generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l1/run_3
+qwen2.5-coder-1.5b-instruct,triangle_counting,l1,4,True,True,True,False,66.56276400299976,0.4066297560057137,0.03348920401185751,False,"Triangle count mismatch: actual=9125, expected=144",generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l1/run_4
+qwen2.5-coder-1.5b-instruct,triangle_counting,l1,5,True,True,True,False,58.21030923500075,0.38052170199807733,0.23127695501898415,False,"Triangle count mismatch: actual=50847273, expected=144",generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l1/run_5
+qwen2.5-coder-1.5b-instruct,triangle_counting,l2,1,True,True,True,False,105.80096132299514,0.596421635011211,0.024931284016929567,False,"Triangle count mismatch: actual=0, expected=144",generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l2/run_1
+qwen2.5-coder-1.5b-instruct,triangle_counting,l2,2,True,True,True,False,107.81381947499176,0.5866851210012101,0.013187647011363879,False,"Triangle count mismatch: actual=0, expected=144",generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l2/run_2
+qwen2.5-coder-1.5b-instruct,triangle_counting,l2,3,True,True,True,False,112.03478253100184,0.6193464690004475,0.030146246019285172,False,"Triangle count mismatch: actual=49967, expected=144",generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l2/run_3
+qwen2.5-coder-1.5b-instruct,triangle_counting,l2,4,True,False,,,101.8244028800109,0.44251265897764824,,,,generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l2/run_4
+qwen2.5-coder-1.5b-instruct,triangle_counting,l2,5,True,True,True,False,110.64923760399688,0.5481183179945219,0.025711630005389452,False,"Triangle count mismatch: actual=49967, expected=144",generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l2/run_5
+qwen2.5-coder-1.5b-instruct,triangle_counting,l3,1,True,False,,,71.69527766700776,0.11830551299499348,,,,generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l3/run_1
+qwen2.5-coder-1.5b-instruct,triangle_counting,l3,2,True,False,,,75.40857047100144,0.11616836799657904,,,,generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l3/run_2
+qwen2.5-coder-1.5b-instruct,triangle_counting,l3,3,True,False,,,87.15963822699268,0.11348960400209762,,,,generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l3/run_3
+qwen2.5-coder-1.5b-instruct,triangle_counting,l3,4,True,False,,,74.07278098700044,0.11702805999084376,,,,generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l3/run_4
+qwen2.5-coder-1.5b-instruct,triangle_counting,l3,5,True,False,,,77.7540641539963,0.12982966200797819,,,,generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l3/run_5

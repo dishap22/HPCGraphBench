@@ -1,0 +1,11 @@
+Binary: generated/deepseek-coder-1.3b-instruct/bfs/l2/run_2/binary
+Input: datasets/bfs/graph_1000.txt
+Return code: -11
+Execution time: 0.118s
+Timed out: False
+
+--- STDOUT ---
+
+
+--- STDERR ---
+

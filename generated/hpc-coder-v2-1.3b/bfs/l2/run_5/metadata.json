@@ -10,10 +10,11 @@
   "output_tokens": 644,
   "compile_success": true,
   "compile_time": 0.49890287101152353,
-  "execution_success": null,
-  "execution_time": null,
-  "timed_out": null,
+  "execution_success": false,
+  "execution_time": 0.13986979599576443,
+  "timed_out": false,
   "output_correct": null,
-  "correctness_details": null,
-  "compile_return_code": 0
+  "correctness_details": "Execution failed",
+  "compile_return_code": 0,
+  "graph_file": "datasets/bfs/graph_1000.txt"
 }

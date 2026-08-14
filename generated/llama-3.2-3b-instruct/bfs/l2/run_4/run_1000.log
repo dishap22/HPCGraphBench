@@ -1,0 +1,12 @@
+Binary: generated/llama-3.2-3b-instruct/bfs/l2/run_4/binary
+Input: datasets/bfs/graph_1000.txt
+Return code: -6
+Execution time: 0.124s
+Timed out: False
+
+--- STDOUT ---
+
+
+--- STDERR ---
+free(): double free detected in tcache 2
+
