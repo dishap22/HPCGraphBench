@@ -14,3 +14,7 @@ transformers>=4.43.0
 #   pip install torch --index-url https://download.pytorch.org/whl/cu118
 # Or for CPU-only model loading:
 #   pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# API model clients (optional — only needed if using API-based models)
+google-genai>=1.0.0    # Gemini API (gemini_api model type)
+openai>=1.0.0          # OpenAI-compatible APIs: Groq, DeepSeek, etc. (openai_api type)

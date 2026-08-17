@@ -82,3 +82,140 @@ models:
     seed: 42
 
     # NOTE: Requires HF_TOKEN environment variable for gated access.
+
+  - name: "qwen3.5-9b"
+    type: hf_local
+    model_path: "Qwen/Qwen3.5-9B"
+    model_class: AutoModelForCausalLM
+    tokenizer_class: AutoTokenizer
+    prompt_format: chat_template
+    trust_remote_code: false
+    torch_dtype: bfloat16
+    max_tokens: 2048
+    temperature: 0.2
+    top_p: 0.95
+    do_sample: true
+    seed: 42
+
+  - name: "incoder-32b"
+    type: hf_local
+    model_path: "Multilingual-Multimodal-NLP/IndustrialCoder"
+    model_class: AutoModelForCausalLM
+    tokenizer_class: AutoTokenizer
+    prompt_format: chat_template
+    trust_remote_code: true
+    torch_dtype: bfloat16
+    max_tokens: 2048
+    temperature: 0.2
+    top_p: 0.95
+    do_sample: true
+    seed: 42
+
+  - name: "origen"
+    type: hf_local
+    model_path: "henryen/OriGen"
+    model_class: AutoModelForCausalLM
+    tokenizer_class: AutoTokenizer
+    prompt_format: chat_template
+    trust_remote_code: true
+    torch_dtype: bfloat16
+    max_tokens: 2048
+    temperature: 0.2
+    top_p: 0.95
+    do_sample: true
+    seed: 42
+
+  - name: "verireason-7b"
+    type: hf_local
+    model_path: "Nellyw888/VeriReason-Qwen2.5-7b-SFT-Reasoning"
+    model_class: AutoModelForCausalLM
+    tokenizer_class: AutoTokenizer
+    prompt_format: chat_template
+    trust_remote_code: true
+    torch_dtype: bfloat16
+    max_tokens: 2048
+    temperature: 0.2
+    top_p: 0.95
+    do_sample: true
+    seed: 42
+
+  - name: "verireason-1.5b"
+    type: hf_local
+    model_path: "Nellyw888/VeriReason-Qwen2.5-1.5b-RTLCoder-Verilog-GRPO-reasoning-tb"
+    model_class: AutoModelForCausalLM
+    tokenizer_class: AutoTokenizer
+    prompt_format: chat_template
+    trust_remote_code: true
+    torch_dtype: bfloat16
+    max_tokens: 2048
+    temperature: 0.2
+    top_p: 0.95
+    do_sample: true
+    seed: 42
+
+  - name: "rtlcoder-ds-v1.1"
+    type: hf_local
+    model_path: "ishorn5/RTLCoder-Deepseek-v1.1"
+    model_class: AutoModelForCausalLM
+    tokenizer_class: AutoTokenizer
+    prompt_format: chat_template
+    trust_remote_code: true
+    torch_dtype: bfloat16
+    max_tokens: 2048
+    temperature: 0.2
+    top_p: 0.95
+    do_sample: true
+    seed: 42
+
+# ============================================================================
+# API-based Models — Free Tier (no credit card required)
+# ============================================================================
+# Set the relevant environment variable before running:
+#
+#   Google AI Studio (Gemini):
+#     export GOOGLE_API_KEY="<your key from https://aistudio.google.com/apikey>"
+#
+#   Groq (Qwen, Llama):
+#     export GROQ_API_KEY="<your key from https://console.groq.com/keys>"
+#
+# ----------------------------------------------------------------------------
+
+  # ── Google Gemini (Free Tier via Google AI Studio) ──────────────────────
+
+  - name: "gemini-3.7-flash"
+    type: gemini_api
+    model_path: "gemini-3.7-flash"      # Gemini 3 Flash — fast, free tier
+    api_key_env: GOOGLE_API_KEY
+    max_tokens: 2048
+    temperature: 0.2
+    top_p: 0.95
+
+  - name: "gemini-3.1-pro"
+    type: gemini_api
+    model_path: "gemini-3.1-pro"        # Gemini 3.1 Pro — free tier (rate-limited)
+    api_key_env: GOOGLE_API_KEY
+    max_tokens: 2048
+    temperature: 0.2
+    top_p: 0.95
+
+  # ── Groq (Free Tier — no credit card required) ───────────────────────────
+
+  - name: "qwen3.8-27b-groq"
+    type: openai_api
+    model_path: "qwen/qwen3.8-27b"      # Qwen 3.8 — coding + reasoning
+    api_base: "https://api.groq.com/openai/v1"
+    api_key_env: GROQ_API_KEY
+    prompt_format: chat_template        # informational only — API handles formatting
+    max_tokens: 2048
+    temperature: 0.2
+    top_p: 0.95
+
+  - name: "llama-4-scout-groq"
+    type: openai_api
+    model_path: "meta-llama/llama-4-scout-17b-16e-instruct"   # Llama 4 Scout on Groq
+    api_base: "https://api.groq.com/openai/v1"
+    api_key_env: GROQ_API_KEY
+    prompt_format: chat_template
+    max_tokens: 2048
+    temperature: 0.2
+    top_p: 0.95

@@ -1,0 +1,26 @@
+2026-08-17 20:43:10 | INFO     | benchmark.generate | ============================================================
+2026-08-17 20:43:10 | INFO     | benchmark.generate | Loading model (iterative mode): hpc-coder-v2-1.3b
+2026-08-17 20:43:10 | INFO     | benchmark.generate | ============================================================
+2026-08-17 20:43:13 | INFO     | benchmark.models.factory | Creating model 'hpc-coder-v2-1.3b' (type=hf_local, class=HFLocalModel)
+2026-08-17 20:43:20 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-08-17 20:43:21 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/hpcgroup/hpc-coder-v2-1.3b/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-17 20:43:21 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/hpcgroup/hpc-coder-v2-1.3b/9a6e2ee8f1efdffb6f9d2f2245d01ab05318270d/config.json "HTTP/1.1 200 OK"
+2026-08-17 20:43:22 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/hpcgroup/hpc-coder-v2-1.3b/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-17 20:43:23 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/hpcgroup/hpc-coder-v2-1.3b/9a6e2ee8f1efdffb6f9d2f2245d01ab05318270d/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-08-17 20:43:23 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/hpcgroup/hpc-coder-v2-1.3b/9a6e2ee8f1efdffb6f9d2f2245d01ab05318270d/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-08-17 20:43:24 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/hpcgroup/hpc-coder-v2-1.3b/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-17 20:43:24 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/hpcgroup/hpc-coder-v2-1.3b/9a6e2ee8f1efdffb6f9d2f2245d01ab05318270d/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-08-17 20:43:24 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/hpcgroup/hpc-coder-v2-1.3b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-08-17 20:43:24 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/hpcgroup/hpc-coder-v2-1.3b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-08-17 20:43:25 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/hpcgroup/hpc-coder-v2-1.3b/resolve/main/tokenizer.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-17 20:43:26 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/hpcgroup/hpc-coder-v2-1.3b/9a6e2ee8f1efdffb6f9d2f2245d01ab05318270d/tokenizer.json "HTTP/1.1 200 OK"
+2026-08-17 20:43:26 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/hpcgroup/hpc-coder-v2-1.3b/9a6e2ee8f1efdffb6f9d2f2245d01ab05318270d/tokenizer.json "HTTP/1.1 200 OK"
+2026-08-17 20:43:27 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/hpcgroup/hpc-coder-v2-1.3b/resolve/main/tokenizer.model "HTTP/1.1 404 Not Found"
+2026-08-17 20:43:29 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/hpcgroup/hpc-coder-v2-1.3b/resolve/main/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-08-17 20:43:29 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/hpcgroup/hpc-coder-v2-1.3b/resolve/main/special_tokens_map.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-17 20:43:30 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/hpcgroup/hpc-coder-v2-1.3b/9a6e2ee8f1efdffb6f9d2f2245d01ab05318270d/special_tokens_map.json "HTTP/1.1 200 OK"
+2026-08-17 20:43:31 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/hpcgroup/hpc-coder-v2-1.3b/9a6e2ee8f1efdffb6f9d2f2245d01ab05318270d/special_tokens_map.json "HTTP/1.1 200 OK"
+2026-08-17 20:43:31 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/hpcgroup/hpc-coder-v2-1.3b/resolve/main/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-08-17 20:43:32 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/hpcgroup/hpc-coder-v2-1.3b/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-17 20:43:32 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/hpcgroup/hpc-coder-v2-1.3b/9a6e2ee8f1efdffb6f9d2f2245d01ab05318270d/config.json "HTTP/1.1 200 OK"
+2026-08-17 20:43:33 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/hpcgroup/hpc-coder-v2-1.3b/resolve/main/model.safetensors "HTTP/1.1 302 Found"

@@ -45,11 +45,12 @@ CSV_COLUMNS = [
 ]
 
 
-def collect_results(output_dir: Path) -> List[Dict[str, Any]]:
+def collect_results(output_dir: Path, iterative_only: bool = False) -> List[Dict[str, Any]]:
     """Collect all metadata.json files from the output directory.
 
     Args:
         output_dir: Root of the generated/ directory tree.
+        iterative_only: If True, only include runs with mode=="iterative".
 
     Returns:
         List of metadata dictionaries, one per run.
@@ -83,6 +84,8 @@ def collect_results(output_dir: Path) -> List[Dict[str, Any]]:
                     try:
                         metadata = load_json(metadata_path)
                         metadata["output_path"] = str(run_dir)
+                        if iterative_only and metadata.get("mode") != "iterative":
+                            continue
                         results.append(metadata)
                     except Exception as e:
                         logger.warning(
@@ -194,16 +197,17 @@ def print_summary_table(results: List[Dict[str, Any]]) -> None:
     print("=" * 50 + "\n")
 
 
-def run_summarize(benchmark_config: dict) -> None:
+def run_summarize(benchmark_config: dict, iterative_only: bool = False) -> None:
     """Run result summarization.
 
     Args:
         benchmark_config: Parsed benchmark.yaml.
+        iterative_only: If True, only summarize iterative runs (ignore one-shot).
     """
     output_dir = Path(benchmark_config.get("output_dir", "generated"))
     results_dir = Path(benchmark_config.get("results_dir", "results"))
 
-    results = collect_results(output_dir)
+    results = collect_results(output_dir, iterative_only=iterative_only)
     logger.info("Collected %d results from %s", len(results), output_dir)
 
     if results:
@@ -218,12 +222,13 @@ def run_summarize(benchmark_config: dict) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Summarize benchmark results.")
     parser.add_argument("--config", default="configs/benchmark.yaml", help="Benchmark config.")
+    parser.add_argument("--iterative", action="store_true", help="Only summarize iterative feedback loops.")
     args = parser.parse_args()
 
     setup_logging(log_file=Path("logs/summarize.log"))
 
     benchmark_config = load_yaml(Path(args.config))
-    run_summarize(benchmark_config=benchmark_config)
+    run_summarize(benchmark_config=benchmark_config, iterative_only=args.iterative)
 
 
 if __name__ == "__main__":

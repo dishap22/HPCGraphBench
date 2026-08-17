@@ -8,9 +8,14 @@ Supports resumability — checks metadata.json for completed steps and
 skips them on re-run.
 
 Usage:
+    # One-shot (original):
     python scripts/benchmark.py --config configs/benchmark.yaml --models configs/models.yaml
     python scripts/benchmark.py --model hpc-coder-v2-1.3b
     python scripts/benchmark.py --dry-run
+
+    # Iterative feedback loop (L2 only, compile+execute inlined):
+    python scripts/benchmark.py --iterative
+    python scripts/benchmark.py --iterative --model hpc-coder-v2-1.3b --problem bfs
 """
 
 import argparse
@@ -38,25 +43,32 @@ def run_benchmark(
     skip_generate: bool = False,
     skip_compile: bool = False,
     skip_execute: bool = False,
+    iterative: bool = False,
 ) -> None:
     """Run the full benchmark pipeline.
 
-    Steps:
+    One-shot steps:
         1. Generate code from models (scripts/generate.py logic)
         2. Compile all generated code (scripts/compile.py logic)
         3. Execute and evaluate (scripts/execute.py logic)
         4. Summarize results (scripts/summarize.py logic)
+
+    Iterative steps (when iterative=True):
+        1. Generate + compile + execute in a feedback loop (L2 prompts only)
+        2. Summarize results
 
     Args:
         benchmark_config: Parsed benchmark.yaml.
         models_config: Parsed models.yaml.
         model_filter: If set, only process this model.
         problem_filter: If set, only process this problem.
-        level_filter: If set, only process this prompt level.
+        level_filter: If set, only process this prompt level (one-shot only).
         dry_run: If True, log what would be done without executing.
-        skip_generate: Skip the generation step.
-        skip_compile: Skip the compilation step.
-        skip_execute: Skip the execution step.
+        skip_generate: Skip the generation step (one-shot only).
+        skip_compile: Skip the compilation step (one-shot only).
+        skip_execute: Skip the execution step (one-shot only).
+        iterative: If True, run the 10-iteration compile+execute feedback loop
+                   using L2 prompts only. Overrides skip_compile / skip_execute.
     """
     problems = benchmark_config["problems"]
     levels = benchmark_config["prompt_levels"]
@@ -95,6 +107,35 @@ def run_benchmark(
         logger.info("Total: %d combinations (dry run, nothing executed)", total_combinations)
         return
 
+    # ── Iterative mode ────────────────────────────────────────────────────────
+    if iterative:
+        logger.info("")
+        logger.info("=" * 60)
+        logger.info("STEP 1: ITERATIVE CODE GENERATION (L2, compile+execute inlined)")
+        logger.info("=" * 60)
+        from scripts.generate import run_iterative_generation
+        run_iterative_generation(
+            models_config=models_config,
+            benchmark_config=benchmark_config,
+            model_filter=model_filter,
+            problem_filter=problem_filter,
+            skip_existing=True,
+        )
+        # Compile and execute are already inlined — jump straight to summarize.
+        logger.info("")
+        logger.info("=" * 60)
+        logger.info("STEP 2: SUMMARIZE RESULTS")
+        logger.info("=" * 60)
+        from scripts.summarize import run_summarize
+        run_summarize(benchmark_config=benchmark_config)
+
+        logger.info("")
+        logger.info("=" * 60)
+        logger.info("BENCHMARK COMPLETE (iterative mode)")
+        logger.info("=" * 60)
+        return
+
+    # ── One-shot mode ─────────────────────────────────────────────────────────
     # Step 1: Generation.
     if not skip_generate:
         logger.info("")
@@ -163,11 +204,18 @@ def main() -> None:
     parser.add_argument("--models", default="configs/models.yaml", help="Models config.")
     parser.add_argument("--model", default=None, help="Run only this model.")
     parser.add_argument("--problem", default=None, help="Run only this problem.")
-    parser.add_argument("--level", default=None, help="Run only this prompt level.")
+    parser.add_argument("--level", default=None, help="Run only this prompt level (one-shot mode only).")
     parser.add_argument("--dry-run", action="store_true", help="List combinations without executing.")
-    parser.add_argument("--skip-generate", action="store_true", help="Skip code generation.")
-    parser.add_argument("--skip-compile", action="store_true", help="Skip compilation.")
-    parser.add_argument("--skip-execute", action="store_true", help="Skip execution.")
+    parser.add_argument("--skip-generate", action="store_true", help="Skip code generation (one-shot mode).")
+    parser.add_argument("--skip-compile", action="store_true", help="Skip compilation (one-shot mode).")
+    parser.add_argument("--skip-execute", action="store_true", help="Skip execution (one-shot mode).")
+    parser.add_argument(
+        "--iterative", action="store_true",
+        help=(
+            "Enable 10-iteration compile+execute feedback loop (L2 prompts only). "
+            "Overrides --skip-compile and --skip-execute."
+        ),
+    )
     args = parser.parse_args()
 
     setup_logging(log_file=Path("logs/benchmark.log"))
@@ -185,6 +233,7 @@ def main() -> None:
         skip_generate=args.skip_generate,
         skip_compile=args.skip_compile,
         skip_execute=args.skip_execute,
+        iterative=args.iterative,
     )
 
 

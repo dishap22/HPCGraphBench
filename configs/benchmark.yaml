@@ -72,3 +72,10 @@ slurm:
   modules:
     - "u18/gcc/9.4.0"
     - "u18/python/3.11.2"
+
+# ------------------------------------
+# Iterative feedback loop settings
+# ------------------------------------
+iterative:
+  max_iterations: 10         # maximum compile+execute retry cycles
+  prompt_level: "l2"         # only L2 prompts are used in iterative mode

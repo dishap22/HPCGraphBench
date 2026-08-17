@@ -17,7 +17,12 @@ logger = logging.getLogger("benchmark.models.factory")
 # Classes are imported lazily to avoid importing heavy dependencies
 # (torch, transformers) when they are not needed.
 _MODEL_REGISTRY: Dict[str, str] = {
-    "hf_local": "src.models.hf_local.HFLocalModel",
+    # Local HuggingFace inference (GPU required).
+    "hf_local":    "src.models.hf_local.HFLocalModel",
+    # Google Gemini API (free tier via Google AI Studio).
+    "gemini_api":  "src.models.gemini_api.GeminiAPIModel",
+    # Any OpenAI-compatible API: Groq (free), DeepSeek, OpenRouter, etc.
+    "openai_api":  "src.models.openai_api.OpenAIAPIModel",
 }
 
 

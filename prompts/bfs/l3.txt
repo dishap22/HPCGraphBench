@@ -1,27 +1,45 @@
-Implement the following parallel frontier-based BFS algorithm in C++ using OpenMP. Translate the pseudocode directly; do not substitute a different algorithm.
+Implement the following parallel frontier-based BFS algorithm in C++ using OpenMP.
+Translate the pseudocode directly; do not substitute a different algorithm.
 
 Graph: CSR format, row_offsets[] (size n+1), col_indices[] (size = num edges).
 
 Pseudocode:
-  dist[v] = -1 for all v; dist[source] = 0
+  # Initialization (runs once, before the main loop, sequentially or with a
+  # simple parallel for — every one of the n entries must be set)
+  for v = 0 to n - 1:
+      dist[v] = -1
+  dist[source] = 0
+
   frontier = [source]
   level = 0
   while frontier is not empty:
       next_frontier = empty (global, shared collection)
       parallel for each u in frontier:
-          local_next_frontier = empty (private to this thread)
+          local_next_frontier = empty (private to this thread, declared
+            inside the parallel region so each thread gets its own copy —
+            do NOT rely on an OpenMP `private()` clause applied to a
+            variable that already exists outside the region, since that
+            discards its contents on exit without merging)
           for each neighbor v of u (via row_offsets/col_indices):
               if dist[v] == -1:
-                  atomically set dist[v] = level + 1
-                    (only if the update wins the race — do not double-add v)
-                  add v to local_next_frontier
-          # each thread accumulates its own discoveries privately, then
-          # merges them into the shared next_frontier once, at the end of
-          # its share of the parallel loop, rather than contending on a
-          # single shared frontier for every discovered vertex
-          append local_next_frontier to next_frontier (synchronized append,
-            e.g. under a critical section or lock — this happens once per
-            thread per level, not once per vertex)
+                  # use an atomic compare-and-swap, not a mutex/lock, for
+                  # this check-and-set — it happens once per edge, so a
+                  # lock here would serialize almost all of the work
+                  atomically compare-and-swap dist[v] from -1 to level + 1
+                  if the CAS succeeded:
+                      add v to local_next_frontier
+          # REQUIRED: every thread must merge its local_next_frontier into
+          # the shared next_frontier before the parallel region ends. This
+          # merge happens once per thread per level (cheap), guarded by a
+          # critical section or lock — this is different from, and much
+          # cheaper than, locking on every vertex above.
+          # A thread that discovers vertices but never performs this merge
+          # step produces a next_frontier that is silently missing results
+          # (or entirely empty), so BFS terminates too early or immediately.
+          critical section:
+              append all of local_next_frontier's contents to next_frontier
+      # by this point next_frontier must contain the union of every
+      # thread's local_next_frontier from this level
       frontier = next_frontier
       level = level + 1
 
