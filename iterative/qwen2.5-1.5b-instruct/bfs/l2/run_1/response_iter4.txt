@@ -1,0 +1,33 @@
+```cpp
+#include <omp.h>
+#include <algorithm>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    const int MAX_LEVEL = 100;
+    int level[MAX_LEVEL];
+    std::fill(level, level + MAX_LEVEL, -1);
+
+    // Initialize level 0 with the source node
+    level[0] = source;
+
+    #pragma omp parallel for schedule(dynamic)
+    for (int i = 0; i < MAX_LEVEL && level[i] >= 0; ++i) {
+        int current_level_size = 0;
+        for (int j = level[i]; j < row_offsets[i + 1]; ++j) {
+            int neighbor = col_indices[j];
+            if (neighbor != source && dist[neighbor] == -1) {
+                dist[neighbor] = i + 1;
+                level[current_level_size++] = neighbor;
+            }
+        }
+
+        // Barrier to ensure all threads have finished processing this level before moving to the next one
+        #pragma omp barrier
+
+        // Update the next level
+        for (int k = 0; k < current_level_size; ++k) {
+            level[k] = -1;
+        }
+    }
+}
+```

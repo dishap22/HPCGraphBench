@@ -1,0 +1,36 @@
+Here is the corrected C++ function:
+
+```cpp
+#include <vector>
+#include <algorithm>
+#include <omp.h>
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    std::vector<int> row_offsets_vec(row_offsets, row_offsets + n + 1);
+    std::vector<int> col_indices_vec(col_indices, col_indices + n);
+    long long total_triangles = 0;
+
+    #pragma omp parallel for reduction(+:total_triangles)
+    for (int u = 0; u < n; ++u) {
+        int row_offset_u = row_offsets_vec[u];
+        int row_offset_w = row_offsets_vec[u + 1];
+
+        for (int w = row_offset_u; w < row_offset_w; ++w) {
+            int v = col_indices_vec[w];
+
+            if (v > u) {
+                int num_neighbors_w = row_offsets_vec[v + 1] - row_offset_w;
+                int num_neighbors_u = row_offsets_vec[u] - row_offset_u;
+
+                int common_neighbors = std::lower_bound(row_offsets_vec.begin() + row_offset_w, row_offsets_vec.begin() + v, row_offsets_vec[u]) - row_offsets_vec.begin();
+
+                total_triangles += common_neighbors - num_neighbors_w;
+            }
+        }
+    }
+
+    return total_triangles;
+}
+```
+
+This function uses OpenMP to parallelize the computation of the number of triangles. The `#pragma omp parallel for` directive tells OpenMP to parallelize the loop over the vertices. The `reduction(+:total_triangles)` directive tells OpenMP to add the result of each thread to the `total_triangles` variable. The `for` loop in the parallel region is independent of the sequential region, so it can be run concurrently by different threads. The `std::lower_bound` function is used to find the number of common neighbors between the two lists of neighbors of each vertex.

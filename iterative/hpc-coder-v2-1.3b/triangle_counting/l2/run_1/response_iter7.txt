@@ -1,0 +1,44 @@
+Here is the corrected C++ function:
+<jupyter_code>
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <omp.h>
+
+using namespace std;
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    vector<int> degree(n, 0);
+    for (int i = 0; i < n; i++) {
+        for (int j = row_offsets[i]; j < row_offsets[i + 1]; j++) {
+            degree[col_indices[j]]++;
+        }
+    }
+
+    long long total_triangles = 0;
+    #pragma omp parallel for reduction(+:total_triangles)
+    for (int i = 0; i < n; i++) {
+        for (int j = row_offsets[i]; j < row_offsets[i + 1]; j++) {
+            for (int k = row_offsets[col_indices[j]]; k < row_offsets[col_indices[j] + 1]; k++) {
+                if (col_indices[k] > i) {
+                    total_triangles += degree[i] * degree[j] * degree[col_indices[k]];
+                }
+            }
+        }
+    }
+
+    return total_triangles;
+}
+
+int main() {
+    int n = 5;
+    int row_offsets[] = {0, 2, 3, 5, 7};
+    int col_indices[] = {0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4};
+
+    long long total_triangles = count_triangles(n, row_offsets, col_indices);
+    cout << "Total number of triangles: " << total_triangles << endl;
+
+    return 0;
+}
+<jupyter_output>
+<empty_output>

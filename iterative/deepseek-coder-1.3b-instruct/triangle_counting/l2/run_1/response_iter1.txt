@@ -1,0 +1,37 @@
+Here is a parallel implementation of triangle counting using OpenMP in C++. This implementation assumes that the graph is stored in CSR format.
+
+```cpp
+#include <vector>
+#include <algorithm>
+#include <omp.h>
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    std::vector<int> row_offsets_vec(row_offsets, row_offsets + n + 1);
+    std::vector<int> col_indices_vec(col_indices, col_indices + n);
+
+    long long total_triangles = 0;
+
+    #pragma omp parallel for reduction(+:total_triangles)
+    for (int u = 0; u < n; u++) {
+        int u_offset = row_offsets_vec[u];
+        int u_limit = row_offsets_vec[u + 1];
+
+        for (int v = u_offset; v < u_limit; v++) {
+            int w = col_indices_vec[v];
+
+            // Find common neighbours of u and w
+            std::vector<int> common_neighbors;
+            std::set_intersection(row_offsets_vec.begin() + u_offset, row_offsets_vec.begin() + u_limit,
+                                 col_indices_vec.begin() + w, col_indices_vec.begin() + w,
+                                 std::back_inserter(common_neighbors));
+
+            // Count triangles
+            total_triangles += common_neighbors.size() - (u_limit - u_offset);
+        }
+    }
+
+    return total_triangles;
+}
+```
+
+This code uses OpenMP to parallelize the computation of the triangles. The outer loop iterates over each vertex, and for each vertex, it finds the common neighbors of the vertex and the vertex itself. The number of common neighbors is then subtracted from the total number of triangles to account for the fact that each triangle is counted exactly once. The reduction operation (`reduction(+:total_triangles)`) ensures that the total triangles are updated atomically across all threads.

@@ -1,0 +1,43 @@
+```cpp
+#include <omp.h>
+#include <vector>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    // Initialize distances array with -1 indicating unreachable
+    std::fill(dist, dist + n, -1);
+
+    // Initialize queue with source node
+    std::vector<int> q;
+    q.push_back(source);
+    dist[source] = 0;
+
+    #pragma omp parallel for schedule(dynamic)
+    for (int i = 0; i < n; ++i) {
+        while (!q.empty()) {
+            int u = q.front();
+            q.pop_front();
+
+            // Process all neighbors of u
+            for (int j = row_offsets[u]; j < row_offsets[u + 1]; ++j) {
+                int v = col_indices[j];
+                if (dist[v] == -1) { // If v hasn't been visited yet
+                    q.push_back(v); // Add v to the queue
+                    dist[v] = dist[u] + 1; // Update distance
+                }
+            }
+        }
+
+        // Barrier to ensure all threads have finished processing one level
+        #pragma omp barrier
+
+        // Move to the next level
+        for (int i = 0; i < n; ++i) {
+            if (dist[i] != -1) { // Only process nodes reachable from source
+                break;
+            }
+        }
+    }
+}
+```
+
+This code implements BFS using OpenMP to allow multiple threads to explore different parts of the graph simultaneously. It uses `#pragma omp parallel for` to distribute the work across threads, and `#pragma omp barrier` to synchronize the threads after each level of BFS. The `schedule(dynamic)` clause allows the compiler to choose an optimal scheduling policy based on the workload distribution among threads.

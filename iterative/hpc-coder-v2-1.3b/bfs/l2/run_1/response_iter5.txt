@@ -1,0 +1,38 @@
+The BFS function in C++ using OpenMP is as follows:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <omp.h>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    std::vector<bool> visited(n, false);
+    std::queue<int> q;
+    q.push(source);
+    visited[source] = true;
+    dist[source] = 0;
+
+    #pragma omp parallel
+    {
+        #pragma omp single
+        {
+            while (!q.empty()) {
+                int current = q.front();
+                q.pop();
+                #pragma omp for
+                for (int i = row_offsets[current]; i < row_offsets[current + 1]; i++) {
+                    int neighbour = col_indices[i];
+                    if (!visited[neighbour]) {
+                        q.push(neighbour);
+                        visited[neighbour] = true;
+                        dist[neighbour] = dist[current] + 1;
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+This function takes in the number of vertices, the row offsets, the column indices, the source vertex, and the distance array. It uses OpenMP to parallelize the BFS algorithm, where each thread processes a different vertex. The visited array is used to keep track of which vertices have been visited, and the dist array is used to store the BFS distance from the source vertex. The function uses a queue to keep track of the vertices to be processed, and a loop to iterate over the neighbours of the current vertex. If a neighbour has not been visited, it is added to the queue and marked as visited. The distance is updated accordingly. The function uses a single thread to process the queue, and multiple threads to process the queue. This ensures that each vertex is processed concurrently, and the visited/distance update is handled safely to avoid vertex being added to the next frontier more than once.

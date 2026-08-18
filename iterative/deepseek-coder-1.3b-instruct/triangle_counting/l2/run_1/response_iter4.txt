@@ -1,0 +1,47 @@
+Here is the corrected C++ function:
+
+```cpp
+#include <vector>
+#include <algorithm>
+#include <omp.h>
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    std::vector<int> row_offsets_vec(row_offsets, row_offsets + n + 1);
+    std::vector<int> col_indices_vec(col_indices, col_indices + n);
+
+    long long triangle_count = 0;
+
+    #pragma omp parallel for reduction(+:triangle_count)
+    for (int u = 0; u < n; ++u) {
+        int row_start = row_offsets_vec[u];
+        int row_end = row_offsets_vec[u + 1];
+
+        for (int v = row_start; v < row_end; ++v) {
+            int w_start = row_offsets_vec[col_indices_vec[v]];
+            int w_end = row_offsets_vec[u + 1];
+
+            std::vector<int> w_indices(w_start, w_end);
+
+            std::sort(w_indices.begin(), w_indices.end());
+
+            int common_neighbors = 0;
+            int left = 0, right = w_indices.size() - 1;
+
+            while (left < right) {
+                if (w_indices[left] < w_indices[right]) {
+                    common_neighbors += right - (left + 1);
+                    ++left;
+                } else {
+                    --right;
+                }
+            }
+
+            triangle_count += common_neighbors;
+        }
+    }
+
+    return triangle_count;
+}
+```
+
+This function uses OpenMP to parallelize the computation of the triangle count. The outer loop iterates over each vertex, and for each vertex, the inner loop iterates over its neighbors. For each pair of neighbors, it calculates the number of common neighbors and adds this to the total triangle count. The `reduction(+:triangle_count)` clause ensures that the total triangle count is updated correctly by all threads.

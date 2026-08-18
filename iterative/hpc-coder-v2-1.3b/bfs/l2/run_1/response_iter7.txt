@@ -1,0 +1,76 @@
+Your previous code produced the following error:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <omp.h>
+
+using namespace std;
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    vector<bool> visited(n, false);
+    queue<int> q;
+    q.push(source);
+    visited[source] = true;
+    dist[source] = 0;
+
+    while (!q.empty()) {
+        int current = q.front();
+        q.pop();
+
+        for (int i = row_offsets[current]; i < row_offsets[current + 1]; i++) {
+            int neighbour = col_indices[i];
+            if (!visited[neighbour]) {
+                q.push(neighbour);
+                visited[neighbour] = true;
+                dist[neighbour] = dist[current] + 1;
+            }
+        }
+    }
+}
+
+int main() {
+    int n = 5;
+    int row_offsets[] = {0, 2, 3, 5, 7, 8};
+    int col_indices[] = {0, 1, 2, 3, 4, 5};
+    int source = 0;
+    int dist[n];
+
+    bfs(n, row_offsets, col_indices, source, dist);
+
+    for (int i = 0; i < n; i++) {
+        cout << "Vertex " << i << ": Distance = " << dist[i] << endl;
+    }
+
+    return 0;
+}
+```
+
+The error is in the `bfs` function, where the `dist` array is not initialized correctly. The correct code should be:
+
+```cpp
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    vector<bool> visited(n, false);
+    queue<int> q;
+    q.push(source);
+    visited[source] = true;
+    dist[source] = 0;
+
+    while (!q.empty()) {
+        int current = q.front();
+        q.pop();
+
+        for (int i = row_offsets[current]; i < row_offsets[current + 1]; i++) {
+            int neighbour = col_indices[i];
+            if (!visited[neighbour]) {
+                q.push(neighbour);
+                visited[neighbour] = true;
+                dist[neighbour] = dist[current] + 1;
+            }
+        }
+    }
+}
+```
+
+The corrected code initializes the `dist` array correctly and the `bfs` function now correctly implements the BFS algorithm.

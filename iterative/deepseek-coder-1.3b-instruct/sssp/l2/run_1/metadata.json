@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder-1.3b-instruct",
+  "problem": "sssp",
+  "prompt_level": "l2",
+  "run": 1,
+  "timestamp": "2026-08-18T15:06:56.096287+00:00",
+  "mode": "iterative",
+  "max_iterations": 10,
+  "iterations_used": 10,
+  "compile_success_iteration": null,
+  "total_generation_time": 809.3343546600008,
+  "total_prompt_tokens": 6993,
+  "total_output_tokens": 4075,
+  "code_extracted": true,
+  "compile_success": true,
+  "compile_time": 0.3009081399995921,
+  "compile_return_code": 1,
+  "execution_success": true,
+  "output_correct": false,
+  "correctness_details": "Graph size 1000: Output incorrect. 957 of 1000 distances differ. First mismatches: vertex 0: actual=inf, expected=89.351601; vertex 1: actual=inf, expected=89.408776; vertex 2: actual=inf, expected=66.124540; vertex 3: actual=inf, expected=73.845873; vertex 4: actual=inf, expected=87.837672\nGraph size 10000: Output incorrect. 9891 of 10000 distances differ. First mismatches: vertex 0: actual=inf, expected=74.944559; vertex 1: actual=inf, expected=99.448247; vertex 2: actual=inf, expected=66.252270; vertex 3: actual=inf, expected=126.724694; vertex 4: actual=inf, expected=55.049833\nGraph size 100000: Output incorrect. 99848 of 100000 distances differ. First mismatches: vertex 0: actual=inf, expected=116.719245; vertex 1: actual=inf, expected=123.454131; vertex 2: actual=inf, expected=123.387252; vertex 3: actual=inf, expected=122.374440; vertex 4: actual=inf, expected=125.043062",
+  "timed_out": null
+}

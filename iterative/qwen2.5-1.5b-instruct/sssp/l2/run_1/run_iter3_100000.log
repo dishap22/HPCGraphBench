@@ -1,0 +1,13 @@
+Binary: generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/binary
+Input: datasets/sssp/graph_100000.txt
+Return code: 1
+Execution time: 1.771s
+Timed out: False
+
+--- STDOUT ---
+
+
+--- STDERR ---
+
+libgomp: Thread creation failed: Resource temporarily unavailable
+

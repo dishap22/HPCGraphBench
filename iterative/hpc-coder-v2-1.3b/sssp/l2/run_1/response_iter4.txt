@@ -1,0 +1,50 @@
+The corrected C++ function is as follows:
+<?php
+#include <iostream>
+#include <vector>
+#include <omp.h>
+#include <limits.h>
+
+using namespace std;
+
+void relax(int u, int v, double w, double& dist, double& dist_new) {
+    if (dist_new > dist + w) {
+        dist_new = dist + w;
+    }
+}
+
+void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    #pragma omp parallel for
+    for (int i = 0; i < m; i++) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+        double dist_new = dist[v];
+        relax(u, v, w, dist[u], dist_new);
+        dist[v] = dist_new;
+    }
+}
+
+int main() {
+    int n = 5;
+    int m = 6;
+    int src[m] = {0, 1, 2, 2, 3, 4};
+    int dst[m] = {1, 2, 3, 4, 4, 0};
+    double weight[m] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+    int source = 0;
+    double dist[n];
+
+    for (int i = 0; i < n; i++) {
+        dist[i] = INT_MAX;
+    }
+    dist[source] = 0;
+
+    ssp(n, m, src, dst, weight, source, dist);
+
+    for (int i = 0; i < n; i++) {
+        cout << "Dist[" << i << "] = " << dist[i] << endl;
+    }
+
+    return 0;
+}
+?>

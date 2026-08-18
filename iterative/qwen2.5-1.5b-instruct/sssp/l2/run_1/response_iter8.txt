@@ -1,0 +1,38 @@
+```cpp
+#include <omp.h>
+#include <vector>
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    const int max_passes = n - 1;
+    int num_threads = omp_get_max_threads();
+    
+    // Initialize distances with infinity except for the source node
+    for (int i = 0; i < n; ++i) {
+        dist[i] = std::numeric_limits<double>::infinity();
+        dist[source] = *weight[src[0]];
+    }
+    
+    while (true) {
+        bool has_changes = false;
+        
+        // Relax all edges in parallel
+        #pragma omp parallel for reduction(min : dist)
+        for (int j = 0; j < m; ++j) {
+            int u = src[j];
+            int v = dst[j];
+            double weight = weight[j];
+            
+            if (dist[u] != std::numeric_limits<double>::infinity() && dist[u] + weight < dist[v]) {
+                dist[v] = dist[u] + weight;
+                has_changes = true;
+            }
+        }
+        
+        // Check for convergence
+        if (!has_changes || max_passes == 0) break;
+        
+        // Decrement max_passes after each iteration
+        --max_passes;
+    }
+}
+```

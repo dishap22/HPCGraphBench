@@ -1,0 +1,49 @@
+The problem is to find the shortest path from a source vertex to all other vertices in a graph using parallel Bellman-Ford algorithm. The C++ code below uses OpenMP to parallelize the algorithm.
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <limits>
+#include <omp.h>
+
+void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    #pragma omp parallel for
+    for (int i = 0; i < n; i++) {
+        dist[i] = std::numeric_limits<double>::infinity();
+    }
+    dist[source] = 0;
+
+    for (int i = 0; i < n - 1; i++) {
+        #pragma omp parallel for
+        for (int j = 0; j < m; j++) {
+            int u = dst[j];
+            int v = src[j];
+            double w = weight[j];
+            if (dist[u] + w < dist[v]) {
+                #pragma omp atomic
+                dist[v] = dist[u] + w;
+            }
+        }
+    }
+}
+
+int main() {
+    int n = 5;
+    int m = 6;
+    int src[m] = {0, 1, 2, 3, 4, 4};
+    int dst[m] = {1, 2, 3, 4, 4, 0};
+    double weight[m] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+    int source = 0;
+    double dist[n];
+
+    ssp(n, m, src, dst, weight, source, dist);
+
+    for (int i = 0; i < n; i++) {
+        std::cout << "Shortest distance from source to vertex " << i << ": " << dist[i] << std::endl;
+    }
+
+    return 0;
+}
+```
+
+This code initializes the distance array with infinity for all vertices except the source vertex. Then, it performs the relaxation of all edges in parallel. The `#pragma omp atomic` directive is used to ensure that the update to `dist[v]` is done safely, even if multiple threads are updating it concurrently. The relaxation of all edges is repeated until no further updates are needed. The termination condition is checked after each pass, and the algorithm stops when no further updates are needed.

@@ -1,0 +1,246 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/binary generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp
+Return code: 1
+Compile time: 0.227s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:31:101: error: stray ‘`’ in program
+   31 | The corrected code uses OpenMP to parallelize the computation of the total number of triangles. The `#pragma omp parallel for` directive is used to parallelize the outer loop over vertices. The `reduction(+:total_triangles)` clause is used to ensure that the total_triangles variable is correctly updated by each thread. The `std::set_intersection` function is used to find the common neighbors of each pair of vertices. The common neighbors are stored in the `common_neighbors` vector, which is then added to the `total_triangles` variable. The final result is returned as the output.
+      |                                                                                                     ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:31:102: error: stray ‘#’ in program
+   31 | The corrected code uses OpenMP to parallelize the computation of the total number of triangles. The `#pragma omp parallel for` directive is used to parallelize the outer loop over vertices. The `reduction(+:total_triangles)` clause is used to ensure that the total_triangles variable is correctly updated by each thread. The `std::set_intersection` function is used to find the common neighbors of each pair of vertices. The common neighbors are stored in the `common_neighbors` vector, which is then added to the `total_triangles` variable. The final result is returned as the output.
+      |                                                                                                      ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:31:126: error: stray ‘`’ in program
+   31 | The corrected code uses OpenMP to parallelize the computation of the total number of triangles. The `#pragma omp parallel for` directive is used to parallelize the outer loop over vertices. The `reduction(+:total_triangles)` clause is used to ensure that the total_triangles variable is correctly updated by each thread. The `std::set_intersection` function is used to find the common neighbors of each pair of vertices. The common neighbors are stored in the `common_neighbors` vector, which is then added to the `total_triangles` variable. The final result is returned as the output.
+      |                                                                                                                              ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:31:195: error: stray ‘`’ in program
+   31 | The corrected code uses OpenMP to parallelize the computation of the total number of triangles. The `#pragma omp parallel for` directive is used to parallelize the outer loop over vertices. The `reduction(+:total_triangles)` clause is used to ensure that the total_triangles variable is correctly updated by each thread. The `std::set_intersection` function is used to find the common neighbors of each pair of vertices. The common neighbors are stored in the `common_neighbors` vector, which is then added to the `total_triangles` variable. The final result is returned as the output.
+      |                                                                                                                                                                                                   ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:31:224: error: stray ‘`’ in program
+   31 | The corrected code uses OpenMP to parallelize the computation of the total number of triangles. The `#pragma omp parallel for` directive is used to parallelize the outer loop over vertices. The `reduction(+:total_triangles)` clause is used to ensure that the total_triangles variable is correctly updated by each thread. The `std::set_intersection` function is used to find the common neighbors of each pair of vertices. The common neighbors are stored in the `common_neighbors` vector, which is then added to the `total_triangles` variable. The final result is returned as the output.
+      |                                                                                                                                                                                                                                ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:31:326: error: stray ‘`’ in program
+   31 | The corrected code uses OpenMP to parallelize the computation of the total number of triangles. The `#pragma omp parallel for` directive is used to parallelize the outer loop over vertices. The `reduction(+:total_triangles)` clause is used to ensure that the total_triangles variable is correctly updated by each thread. The `std::set_intersection` function is used to find the common neighbors of each pair of vertices. The common neighbors are stored in the `common_neighbors` vector, which is then added to the `total_triangles` variable. The final result is returned as the output.
+      |                                                                                                                                                                                                                                                                                                                                      ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:31:348: error: stray ‘`’ in program
+   31 | The corrected code uses OpenMP to parallelize the computation of the total number of triangles. The `#pragma omp parallel for` directive is used to parallelize the outer loop over vertices. The `reduction(+:total_triangles)` clause is used to ensure that the total_triangles variable is correctly updated by each thread. The `std::set_intersection` function is used to find the common neighbors of each pair of vertices. The common neighbors are stored in the `common_neighbors` vector, which is then added to the `total_triangles` variable. The final result is returned as the output.
+      |                                                                                                                                                                                                                                                                                                                                                            ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:31:461: error: stray ‘`’ in program
+   31 | The corrected code uses OpenMP to parallelize the computation of the total number of triangles. The `#pragma omp parallel for` directive is used to parallelize the outer loop over vertices. The `reduction(+:total_triangles)` clause is used to ensure that the total_triangles variable is correctly updated by each thread. The `std::set_intersection` function is used to find the common neighbors of each pair of vertices. The common neighbors are stored in the `common_neighbors` vector, which is then added to the `total_triangles` variable. The final result is returned as the output.
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:31:478: error: stray ‘`’ in program
+   31 | The corrected code uses OpenMP to parallelize the computation of the total number of triangles. The `#pragma omp parallel for` directive is used to parallelize the outer loop over vertices. The `reduction(+:total_triangles)` clause is used to ensure that the total_triangles variable is correctly updated by each thread. The `std::set_intersection` function is used to find the common neighbors of each pair of vertices. The common neighbors are stored in the `common_neighbors` vector, which is then added to the `total_triangles` variable. The final result is returned as the output.
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:31:515: error: stray ‘`’ in program
+   31 | The corrected code uses OpenMP to parallelize the computation of the total number of triangles. The `#pragma omp parallel for` directive is used to parallelize the outer loop over vertices. The `reduction(+:total_triangles)` clause is used to ensure that the total_triangles variable is correctly updated by each thread. The `std::set_intersection` function is used to find the common neighbors of each pair of vertices. The common neighbors are stored in the `common_neighbors` vector, which is then added to the `total_triangles` variable. The final result is returned as the output.
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:31:531: error: stray ‘`’ in program
+   31 | The corrected code uses OpenMP to parallelize the computation of the total number of triangles. The `#pragma omp parallel for` directive is used to parallelize the outer loop over vertices. The `reduction(+:total_triangles)` clause is used to ensure that the total_triangles variable is correctly updated by each thread. The `std::set_intersection` function is used to find the common neighbors of each pair of vertices. The common neighbors are stored in the `common_neighbors` vector, which is then added to the `total_triangles` variable. The final result is returned as the output.
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:29:1: error: expected unqualified-id before ‘?’ token
+   29 | ?>
+      | ^
+In file included from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:53:
+/usr/include/c++/11/cstdio:98:11: error: ‘FILE’ has not been declared in ‘::’
+   98 |   using ::FILE;
+      |           ^~~~
+/usr/include/c++/11/cstdio:99:11: error: ‘fpos_t’ has not been declared in ‘::’
+   99 |   using ::fpos_t;
+      |           ^~~~~~
+/usr/include/c++/11/cstdio:101:11: error: ‘clearerr’ has not been declared in ‘::’
+  101 |   using ::clearerr;
+      |           ^~~~~~~~
+/usr/include/c++/11/cstdio:102:11: error: ‘fclose’ has not been declared in ‘::’
+  102 |   using ::fclose;
+      |           ^~~~~~
+/usr/include/c++/11/cstdio:103:11: error: ‘feof’ has not been declared in ‘::’
+  103 |   using ::feof;
+      |           ^~~~
+/usr/include/c++/11/cstdio:104:11: error: ‘ferror’ has not been declared in ‘::’
+  104 |   using ::ferror;
+      |           ^~~~~~
+/usr/include/c++/11/cstdio:105:11: error: ‘fflush’ has not been declared in ‘::’
+  105 |   using ::fflush;
+      |           ^~~~~~
+/usr/include/c++/11/cstdio:106:11: error: ‘fgetc’ has not been declared in ‘::’
+  106 |   using ::fgetc;
+      |           ^~~~~
+/usr/include/c++/11/cstdio:107:11: error: ‘fgetpos’ has not been declared in ‘::’
+  107 |   using ::fgetpos;
+      |           ^~~~~~~
+/usr/include/c++/11/cstdio:108:11: error: ‘fgets’ has not been declared in ‘::’
+  108 |   using ::fgets;
+      |           ^~~~~
+/usr/include/c++/11/cstdio:109:11: error: ‘fopen’ has not been declared in ‘::’
+  109 |   using ::fopen;
+      |           ^~~~~
+/usr/include/c++/11/cstdio:110:11: error: ‘fprintf’ has not been declared in ‘::’
+  110 |   using ::fprintf;
+      |           ^~~~~~~
+/usr/include/c++/11/cstdio:111:11: error: ‘fputc’ has not been declared in ‘::’
+  111 |   using ::fputc;
+      |           ^~~~~
+/usr/include/c++/11/cstdio:112:11: error: ‘fputs’ has not been declared in ‘::’
+  112 |   using ::fputs;
+      |           ^~~~~
+/usr/include/c++/11/cstdio:113:11: error: ‘fread’ has not been declared in ‘::’
+  113 |   using ::fread;
+      |           ^~~~~
+/usr/include/c++/11/cstdio:114:11: error: ‘freopen’ has not been declared in ‘::’
+  114 |   using ::freopen;
+      |           ^~~~~~~
+/usr/include/c++/11/cstdio:115:11: error: ‘fscanf’ has not been declared in ‘::’
+  115 |   using ::fscanf;
+      |           ^~~~~~
+/usr/include/c++/11/cstdio:116:11: error: ‘fseek’ has not been declared in ‘::’
+  116 |   using ::fseek;
+      |           ^~~~~
+/usr/include/c++/11/cstdio:117:11: error: ‘fsetpos’ has not been declared in ‘::’
+  117 |   using ::fsetpos;
+      |           ^~~~~~~
+/usr/include/c++/11/cstdio:118:11: error: ‘ftell’ has not been declared in ‘::’
+  118 |   using ::ftell;
+      |           ^~~~~
+/usr/include/c++/11/cstdio:119:11: error: ‘fwrite’ has not been declared in ‘::’
+  119 |   using ::fwrite;
+      |           ^~~~~~
+/usr/include/c++/11/cstdio:120:11: error: ‘getc’ has not been declared in ‘::’
+  120 |   using ::getc;
+      |           ^~~~
+/usr/include/c++/11/cstdio:121:11: error: ‘getchar’ has not been declared in ‘::’
+  121 |   using ::getchar;
+      |           ^~~~~~~
+/usr/include/c++/11/cstdio:126:11: error: ‘perror’ has not been declared in ‘::’
+  126 |   using ::perror;
+      |           ^~~~~~
+/usr/include/c++/11/cstdio:127:11: error: ‘printf’ has not been declared in ‘::’
+  127 |   using ::printf;
+      |           ^~~~~~
+/usr/include/c++/11/cstdio:128:11: error: ‘putc’ has not been declared in ‘::’
+  128 |   using ::putc;
+      |           ^~~~
+/usr/include/c++/11/cstdio:129:11: error: ‘putchar’ has not been declared in ‘::’
+  129 |   using ::putchar;
+      |           ^~~~~~~
+/usr/include/c++/11/cstdio:130:11: error: ‘puts’ has not been declared in ‘::’
+  130 |   using ::puts;
+      |           ^~~~
+/usr/include/c++/11/cstdio:131:11: error: ‘remove’ has not been declared in ‘::’
+  131 |   using ::remove;
+      |           ^~~~~~
+/usr/include/c++/11/cstdio:132:11: error: ‘rename’ has not been declared in ‘::’
+  132 |   using ::rename;
+      |           ^~~~~~
+/usr/include/c++/11/cstdio:133:11: error: ‘rewind’ has not been declared in ‘::’
+  133 |   using ::rewind;
+      |           ^~~~~~
+/usr/include/c++/11/cstdio:134:11: error: ‘scanf’ has not been declared in ‘::’
+  134 |   using ::scanf;
+      |           ^~~~~
+/usr/include/c++/11/cstdio:135:11: error: ‘setbuf’ has not been declared in ‘::’
+  135 |   using ::setbuf;
+      |           ^~~~~~
+/usr/include/c++/11/cstdio:136:11: error: ‘setvbuf’ has not been declared in ‘::’
+  136 |   using ::setvbuf;
+      |           ^~~~~~~
+/usr/include/c++/11/cstdio:137:11: error: ‘sprintf’ has not been declared in ‘::’
+  137 |   using ::sprintf;
+      |           ^~~~~~~
+/usr/include/c++/11/cstdio:138:11: error: ‘sscanf’ has not been declared in ‘::’
+  138 |   using ::sscanf;
+      |           ^~~~~~
+/usr/include/c++/11/cstdio:139:11: error: ‘tmpfile’ has not been declared in ‘::’
+  139 |   using ::tmpfile;
+      |           ^~~~~~~
+/usr/include/c++/11/cstdio:141:11: error: ‘tmpnam’ has not been declared in ‘::’
+  141 |   using ::tmpnam;
+      |           ^~~~~~
+/usr/include/c++/11/cstdio:143:11: error: ‘ungetc’ has not been declared in ‘::’
+  143 |   using ::ungetc;
+      |           ^~~~~~
+/usr/include/c++/11/cstdio:144:11: error: ‘vfprintf’ has not been declared in ‘::’
+  144 |   using ::vfprintf;
+      |           ^~~~~~~~
+/usr/include/c++/11/cstdio:145:11: error: ‘vprintf’ has not been declared in ‘::’
+  145 |   using ::vprintf;
+      |           ^~~~~~~
+/usr/include/c++/11/cstdio:146:11: error: ‘vsprintf’ has not been declared in ‘::’
+  146 |   using ::vsprintf;
+      |           ^~~~~~~~
+/usr/include/c++/11/cstdio:175:11: error: ‘snprintf’ has not been declared in ‘::’
+  175 |   using ::snprintf;
+      |           ^~~~~~~~
+/usr/include/c++/11/cstdio:176:11: error: ‘vfscanf’ has not been declared in ‘::’
+  176 |   using ::vfscanf;
+      |           ^~~~~~~
+/usr/include/c++/11/cstdio:177:11: error: ‘vscanf’ has not been declared in ‘::’
+  177 |   using ::vscanf;
+      |           ^~~~~~
+/usr/include/c++/11/cstdio:178:11: error: ‘vsnprintf’ has not been declared in ‘::’
+  178 |   using ::vsnprintf;
+      |           ^~~~~~~~~
+/usr/include/c++/11/cstdio:179:11: error: ‘vsscanf’ has not been declared in ‘::’
+  179 |   using ::vsscanf;
+      |           ^~~~~~~
+/usr/include/c++/11/cstdio:185:22: error: ‘snprintf’ has not been declared in ‘__gnu_cxx’
+  185 |   using ::__gnu_cxx::snprintf;
+      |                      ^~~~~~~~
+/usr/include/c++/11/cstdio:186:22: error: ‘vfscanf’ has not been declared in ‘__gnu_cxx’
+  186 |   using ::__gnu_cxx::vfscanf;
+      |                      ^~~~~~~
+/usr/include/c++/11/cstdio:187:22: error: ‘vscanf’ has not been declared in ‘__gnu_cxx’
+  187 |   using ::__gnu_cxx::vscanf;
+      |                      ^~~~~~
+/usr/include/c++/11/cstdio:188:22: error: ‘vsnprintf’ has not been declared in ‘__gnu_cxx’
+  188 |   using ::__gnu_cxx::vsnprintf;
+      |                      ^~~~~~~~~
+/usr/include/c++/11/cstdio:189:22: error: ‘vsscanf’ has not been declared in ‘__gnu_cxx’
+  189 |   using ::__gnu_cxx::vsscanf;
+      |                      ^~~~~~~
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp: In function ‘int main()’:
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:60:9: error: ‘scanf’ was not declared in this scope
+   60 |     if (scanf("%d %d", &n, &m) != 2) {
+      |         ^~~~~
+In file included from /usr/include/c++/11/cstdio:42,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:53:
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:61:17: error: ‘stderr’ was not declared in this scope
+   61 |         fprintf(stderr, "ERROR: failed to read n, m\n");
+      |                 ^~~~~~
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:55:1: note: ‘stderr’ is defined in header ‘<cstdio>’; did you forget to ‘#include <cstdio>’?
+   54 | #include <cstdlib>
+  +++ |+#include <cstdio>
+   55 | #include <vector>
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:61:9: error: ‘fprintf’ was not declared in this scope
+   61 |         fprintf(stderr, "ERROR: failed to read n, m\n");
+      |         ^~~~~~~
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:67:13: error: ‘scanf’ was not declared in this scope
+   67 |         if (scanf("%d", &row_offsets[i]) != 1) {
+      |             ^~~~~
+In file included from /usr/include/c++/11/cstdio:42,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:53:
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:68:21: error: ‘stderr’ was not declared in this scope
+   68 |             fprintf(stderr, "ERROR: failed to read row_offsets[%d]\n", i);
+      |                     ^~~~~~
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:68:21: note: ‘stderr’ is defined in header ‘<cstdio>’; did you forget to ‘#include <cstdio>’?
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:68:13: error: ‘fprintf’ was not declared in this scope
+   68 |             fprintf(stderr, "ERROR: failed to read row_offsets[%d]\n", i);
+      |             ^~~~~~~
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:75:13: error: ‘scanf’ was not declared in this scope
+   75 |         if (scanf("%d", &col_indices[i]) != 1) {
+      |             ^~~~~
+In file included from /usr/include/c++/11/cstdio:42,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:53:
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:76:21: error: ‘stderr’ was not declared in this scope
+   76 |             fprintf(stderr, "ERROR: failed to read col_indices[%d]\n", i);
+      |                     ^~~~~~
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:76:21: note: ‘stderr’ is defined in header ‘<cstdio>’; did you forget to ‘#include <cstdio>’?
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:76:13: error: ‘fprintf’ was not declared in this scope
+   76 |             fprintf(stderr, "ERROR: failed to read col_indices[%d]\n", i);
+      |             ^~~~~~~
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:82:5: error: ‘printf’ was not declared in this scope
+   82 |     printf("%lld\n", count);
+      |     ^~~~~~
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter10.cpp:82:5: note: ‘printf’ is defined in header ‘<cstdio>’; did you forget to ‘#include <cstdio>’?
+

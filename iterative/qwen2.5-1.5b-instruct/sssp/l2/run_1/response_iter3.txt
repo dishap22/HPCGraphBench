@@ -1,0 +1,34 @@
+```cpp
+#include <omp.h>
+#include <vector>
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    const int max_passes = n - 1;
+    for (int passes = 0; passes <= max_passes; ++passes) {
+        bool has_changes = false;
+        #pragma omp parallel for num_threads(n)
+        for (int i = 0; i < m; ++i) {
+            if (src[i] != -1 && dst[i] != -1 && weight[i] > 0) {
+                double new_dist = dist[src[i]] + weight[i];
+                if (new_dist < dist[dst[i]]) {
+                    dist[dst[i]] = new_dist;
+                    has_changes = true;
+                }
+            }
+        }
+        // Check for convergence
+        bool converged = true;
+        for (int i = 0; i < m; ++i) {
+            if (src[i] != -1 && dst[i] != -1 && weight[i] > 0) {
+                if (dist[src[i]] + weight[i] < dist[dst[i]]) {
+                    converged = false;
+                    break;
+                }
+            }
+        }
+        if (!has_changes || !converged) {
+            return;
+        }
+    }
+}
+```

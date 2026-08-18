@@ -1,0 +1,32 @@
+Here is a parallel single-source shortest paths implementation in C++ using OpenMP. This implementation uses iterative edge relaxation.
+
+```cpp
+#include <omp.h>
+#include <vector>
+#include <limits>
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    for (int i = 0; i < n; i++) {
+        dist[i] = std::numeric_limits<double>::infinity();
+    }
+    dist[source] = 0.0;
+
+    #pragma omp parallel for schedule(static)
+    for (int i = 0; i < m; i++) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+
+        #pragma omp critical
+        {
+            if (dist[u] != std::numeric_limits<double>::infinity() && dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+            }
+        }
+    }
+}
+```
+
+This code first initializes the distance from the source to all other vertices to infinity. Then, for each edge, it relaxes the edge and updates the distance if necessary. The critical section is used to ensure that the distance is updated atomically. The schedule(static) clause ensures that all edges are relaxed concurrently in each pass.
+
+Please note that the code assumes that the graph is connected and that the source vertex is reachable from all other vertices. If the graph is not connected, the code may not terminate.

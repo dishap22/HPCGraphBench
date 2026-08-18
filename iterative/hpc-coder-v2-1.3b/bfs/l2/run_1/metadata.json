@@ -1,0 +1,22 @@
+{
+  "model": "hpc-coder-v2-1.3b",
+  "problem": "bfs",
+  "prompt_level": "l2",
+  "run": 1,
+  "timestamp": "2026-08-18T13:09:00.429028+00:00",
+  "mode": "iterative",
+  "max_iterations": 10,
+  "iterations_used": 7,
+  "compile_success_iteration": 7,
+  "total_generation_time": 1064.7850014769983,
+  "total_prompt_tokens": 3300,
+  "total_output_tokens": 5429,
+  "code_extracted": true,
+  "compile_success": true,
+  "compile_time": 0.47425179700076114,
+  "compile_return_code": 0,
+  "execution_success": true,
+  "output_correct": true,
+  "correctness_details": "All test cases passed.",
+  "timed_out": null
+}

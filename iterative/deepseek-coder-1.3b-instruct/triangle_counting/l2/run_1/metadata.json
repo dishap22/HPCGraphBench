@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder-1.3b-instruct",
+  "problem": "triangle_counting",
+  "prompt_level": "l2",
+  "run": 1,
+  "timestamp": "2026-08-18T15:32:26.345634+00:00",
+  "mode": "iterative",
+  "max_iterations": 10,
+  "iterations_used": 10,
+  "compile_success_iteration": null,
+  "total_generation_time": 1454.7433746829993,
+  "total_prompt_tokens": 6398,
+  "total_output_tokens": 7217,
+  "code_extracted": true,
+  "compile_success": true,
+  "compile_time": 0.2187335750022612,
+  "compile_return_code": 1,
+  "execution_success": true,
+  "output_correct": false,
+  "correctness_details": "Graph size 1000: Output incorrect. Triangle count mismatch: actual=0, expected=144\nGraph size 10000: Runtime error (exit code -11).\nStderr: \nGraph size 100000: Output incorrect. Triangle count mismatch: actual=0, expected=168",
+  "timed_out": null
+}

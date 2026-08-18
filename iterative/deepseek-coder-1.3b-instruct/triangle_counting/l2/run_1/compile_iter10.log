@@ -1,0 +1,19 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/deepseek-coder-1.3b-instruct/triangle_counting/l2/run_1/binary generated/deepseek-coder-1.3b-instruct/triangle_counting/l2/run_1/assembled_iter10.cpp
+Return code: 1
+Compile time: 0.219s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+In file included from /usr/include/c++/11/bits/stl_algobase.h:71,
+                 from /usr/include/c++/11/vector:60,
+                 from generated/deepseek-coder-1.3b-instruct/triangle_counting/l2/run_1/assembled_iter10.cpp:1:
+/usr/include/c++/11/bits/predefined_ops.h: In instantiation of ‘bool __gnu_cxx::__ops::_Val_comp_iter<_Compare>::operator()(_Value&, _Iterator) [with _Value = const int; _Iterator = __gnu_cxx::__normal_iterator<int*, std::vector<int> >; _Compare = int]’:
+/usr/include/c++/11/bits/stl_algo.h:2041:14:   required from ‘_ForwardIterator std::__upper_bound(_ForwardIterator, _ForwardIterator, const _Tp&, _Compare) [with _ForwardIterator = __gnu_cxx::__normal_iterator<int*, std::vector<int> >; _Tp = int; _Compare = __gnu_cxx::__ops::_Val_comp_iter<int>]’
+/usr/include/c++/11/bits/stl_algo.h:2108:32:   required from ‘_FIter std::upper_bound(_FIter, _FIter, const _Tp&, _Compare) [with _FIter = __gnu_cxx::__normal_iterator<int*, std::vector<int> >; _Tp = int; _Compare = int]’
+generated/deepseek-coder-1.3b-instruct/triangle_counting/l2/run_1/assembled_iter10.cpp:27:55:   required from here
+/usr/include/c++/11/bits/predefined_ops.h:240:30: error: expression cannot be used as a function
+  240 |         { return bool(_M_comp(__val, *__it)); }
+      |                       ~~~~~~~^~~~~~~~~~~~~~
+

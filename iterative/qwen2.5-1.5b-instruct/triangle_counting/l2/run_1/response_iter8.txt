@@ -1,0 +1,62 @@
+```cpp
+#include <omp.h>
+#include <algorithm>
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    // Initialize variables
+    long long total_triangles = 0;
+    std::vector<std::set<int>> adj(n);
+
+    #pragma omp parallel for reduction(+:total_triangles)
+    for (int i = 0; i < n; ++i) {
+        if (row_offsets[i + 1] != row_offsets[i] + 1) continue;
+
+        // Find common neighbors between u and v
+        auto it_u = lower_bound(col_indices + row_offsets[i], col_indices + row_offsets[i + 1], i);
+        auto it_v = lower_bound(col_indices + row_offsets[i], col_indices + row_offsets[i + 1], i);
+        while (it_u != it_v && *it_u == i) {
+            ++it_u;
+        }
+        if (it_u == it_v) continue;
+
+        // Extract common neighbors as sets
+        std::set<int> common_neighbors;
+        while (it_u != it_v) {
+            common_neighbors.insert(*it_u++);
+        }
+
+        // Count triangles involving vertex i
+        for (auto j : common_neighbors) {
+            if (j > i) {
+                auto it_j = lower_bound(col_indices + row_offsets[j], col_indices + row_offsets[j + 1], i);
+                auto it_k = lower_bound(col_indices + row_offsets[j], col_indices + row_offsets[j + 1], j);
+                while (it_j != it_k && *it_j == j) {
+                    ++it_j;
+                }
+                if (it_j == it_k) continue;
+
+                // Extract common neighbors as sets
+                std::set<int> common_neighbors_jk;
+                while (it_j != it_k) {
+                    common_neighbors_jk.insert(*it_j++);
+                }
+
+                // Check if there exists a neighbor k with common neighbors
+                bool has_common_neighbors = false;
+                for (auto l : common_neighbors_jk) {
+                    if (adj[l].find(j) != adj[l].end()) {
+                        has_common_neighbors = true;
+                        break;
+                    }
+                }
+
+                if (has_common_neighbors) {
+                    total_triangles += 3LL;
+                }
+            }
+        }
+    }
+
+    return total_triangles;
+}
+```

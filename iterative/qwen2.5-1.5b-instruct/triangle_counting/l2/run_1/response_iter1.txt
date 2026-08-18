@@ -1,0 +1,37 @@
+```cpp
+#include <omp.h>
+#include <vector>
+
+// Function to count triangles in an undirected graph using OpenMP
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    // Initialize variables
+    std::vector<int> common_neighbors(n + 1, 0); // Common neighbors array per vertex
+    long long total_triangles = 0;
+
+    #pragma omp parallel for reduction(+:total_triangles)
+    for (int i = 0; i <= n; ++i) {
+        if (common_neighbors[i] == 0) continue; // Skip if no common neighbors
+
+        // Find common neighbors between current vertex and its neighbors
+        auto it1 = std::lower_bound(col_indices + row_offsets[i], col_indices + row_offsets[i + 1], i);
+        auto it2 = std::lower_bound(col_indices + row_offsets[i], col_indices + row_offsets[i + 1], *it1);
+
+        while (it1 != col_indices + row_offsets[i + 1]) {
+            if (*it1 > *it2) break;
+            if (*it1 == *it2) {
+                common_neighbors[*it1]++;
+                common_neighbors[*it2]++;
+                total_triangles += common_neighbors[*it1];
+                ++it1;
+                ++it2;
+            } else {
+                ++it1;
+            }
+        }
+    }
+
+    return total_triangles;
+}
+```
+
+This code snippet defines a parallel version of the `count_triangles` function using OpenMP. It counts the number of triangles in an undirected graph represented in CSR format. The function iterates over each vertex, finds its common neighbors with its neighbors, and accumulates the count of triangles formed by these common neighbors. The use of OpenMP ensures that the computation is distributed across multiple threads, making efficient use of CPU cores.

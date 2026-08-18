@@ -1,0 +1,47 @@
+Here's the corrected C++ function for the parallel Bellman-Ford algorithm using OpenMP:
+<jupyter_code>
+#include <iostream>
+#include <vector>
+#include <limits>
+#include <cmath>
+#include <omp.h>
+
+void relax(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    #pragma omp parallel for
+    for (int i = 0; i < m; i++) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+        if (dist[u] + w < dist[v]) {
+            #pragma omp atomic
+            dist[v] = dist[u] + w;
+        }
+    }
+}
+
+void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    for (int i = 0; i < n; i++) {
+        dist[i] = std::numeric_limits<double>::infinity();
+    }
+    dist[source] = 0;
+    for (int i = 0; i < n - 1; i++) {
+        relax(n, m, src, dst, weight, source, dist);
+    }
+}
+
+int main() {
+    int n = 5;
+    int m = 6;
+    int src[m] = {0, 1, 2, 2, 3, 4};
+    int dst[m] = {1, 2, 3, 4, 4, 0};
+    double weight[m] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+    int source = 0;
+    double dist[n];
+    ssp(n, m, src, dst, weight, source, dist);
+    for (int i = 0; i < n; i++) {
+        std::cout << "Shortest distance from source to vertex " << i << ": " << dist[i] << std::endl;
+    }
+    return 0;
+}
+<jupyter_output>
+<empty_output>

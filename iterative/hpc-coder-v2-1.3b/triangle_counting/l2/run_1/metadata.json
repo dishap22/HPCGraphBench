@@ -1,0 +1,22 @@
+{
+  "model": "hpc-coder-v2-1.3b",
+  "problem": "triangle_counting",
+  "prompt_level": "l2",
+  "run": 1,
+  "timestamp": "2026-08-18T13:58:54.324240+00:00",
+  "mode": "iterative",
+  "max_iterations": 10,
+  "iterations_used": 10,
+  "compile_success_iteration": null,
+  "total_generation_time": 1485.6205383409979,
+  "total_prompt_tokens": 7764,
+  "total_output_tokens": 7129,
+  "code_extracted": true,
+  "compile_success": true,
+  "compile_time": 0.22705726900130685,
+  "compile_return_code": 1,
+  "execution_success": true,
+  "output_correct": false,
+  "correctness_details": "Graph size 1000: Output incorrect. Triangle count mismatch: actual=120824, expected=144\nGraph size 10000: Runtime error (exit code -11).\nStderr: \nGraph size 100000: Output incorrect. Triangle count mismatch: actual=12799532, expected=168",
+  "timed_out": null
+}

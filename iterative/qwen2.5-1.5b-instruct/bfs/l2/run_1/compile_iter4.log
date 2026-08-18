@@ -1,0 +1,13 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/binary generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter4.cpp
+Return code: 1
+Compile time: 0.215s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter4.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter4.cpp:13:5: error: invalid controlling predicate
+   13 |     for (int i = 0; i < MAX_LEVEL && level[i] >= 0; ++i) {
+      |     ^~~
+

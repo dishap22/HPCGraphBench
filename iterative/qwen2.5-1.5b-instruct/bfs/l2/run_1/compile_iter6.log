@@ -1,0 +1,22 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/binary generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter6.cpp
+Return code: 1
+Compile time: 0.101s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter6.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter6.cpp:18:41: error: request for member ‘empty’ in ‘current_frontier.std::vector<int>::operator[](((std::vector<int>::size_type)i))’, which is of non-class type ‘__gnu_cxx::__alloc_traits<std::allocator<int>, int>::value_type’ {aka ‘int’}
+   18 |             while (!current_frontier[i].empty()) {
+      |                                         ^~~~~
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter6.cpp:19:46: error: request for member ‘begin’ in ‘current_frontier.std::vector<int>::operator[](((std::vector<int>::size_type)i))’, which is of non-class type ‘__gnu_cxx::__alloc_traits<std::allocator<int>, int>::value_type’ {aka ‘int’}
+   19 |                 int u = *current_frontier[i].begin();
+      |                                              ^~~~~
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter6.cpp:20:37: error: request for member ‘erase’ in ‘current_frontier.std::vector<int>::operator[](((std::vector<int>::size_type)i))’, which is of non-class type ‘__gnu_cxx::__alloc_traits<std::allocator<int>, int>::value_type’ {aka ‘int’}
+   20 |                 current_frontier[i].erase(current_frontier[i].begin());
+      |                                     ^~~~~
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter6.cpp:20:63: error: request for member ‘begin’ in ‘current_frontier.std::vector<int>::operator[](((std::vector<int>::size_type)i))’, which is of non-class type ‘__gnu_cxx::__alloc_traits<std::allocator<int>, int>::value_type’ {aka ‘int’}
+   20 |                 current_frontier[i].erase(current_frontier[i].begin());
+      |                                                               ^~~~~
+

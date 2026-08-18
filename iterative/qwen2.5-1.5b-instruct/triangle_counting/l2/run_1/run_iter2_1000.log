@@ -1,0 +1,12 @@
+Binary: generated/qwen2.5-1.5b-instruct/triangle_counting/l2/run_1/binary
+Input: datasets/triangle_counting/graph_1000.txt
+Return code: 0
+Execution time: 0.007s
+Timed out: False
+
+--- STDOUT ---
+0
+
+
+--- STDERR ---
+

@@ -1,0 +1,61 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+// Function to perform BFS using OpenMP
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    vector<vector<int>> adjList(n + 1);
+    for (int i = 0; i < n; ++i) {
+        adjList[row_offsets[i]].push_back(col_indices[i]);
+    }
+
+    vector<bool> visited(n + 1, false);
+    vector<int> currentFrontier;
+    vector<int> nextFrontier;
+
+    // Initialize the first level
+    currentFrontier.push_back(source);
+    visited[source] = true;
+    dist[source] = 0;
+
+    while (!currentFrontier.empty()) {
+        nextFrontier.clear();
+        for (int u : currentFrontier) {
+            for (int neighbor : adjList[u]) {
+                if (!visited[neighbor]) {
+                    nextFrontier.push_back(neighbor);
+                    visited[neighbor] = true;
+                    dist[neighbor] = dist[u] + 1;
+                }
+            }
+        }
+        swap(currentFrontier, nextFrontier);
+    }
+}
+
+// Example usage
+int main() {
+    int n = 10;
+    int row_offsets[n + 1];
+    int col_indices[n * 2];
+
+    // Populate row_offsets and col_indices with data...
+
+    int source = 0;
+    int* dist = new int[n + 1];
+
+    bfs(n, row_offsets, col_indices, source, dist);
+
+    // Print distances...
+    for (int i = 0; i <= n; ++i) {
+        cout << "Distance from " << source << " to " << i << ": " << dist[i] << endl;
+    }
+
+    delete[] dist;
+
+    return 0;
+}
+```

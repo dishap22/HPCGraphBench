@@ -1,0 +1,41 @@
+The error in the code is caused by the use of the #pragma atomic before the dist[v]=dist[u]+w; line. This is not allowed in C++. The correct code should be:
+<jupyter_code>
+#include <iostream>
+#include <vector>
+#include <omp.h>
+
+void relax_edge(int u, int v, double w, double* dist) {
+    if (dist[u] + w < dist[v]) {
+        #pragma omp atomic
+        dist[v] = dist[u] + w;
+    }
+}
+
+void ssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    #pragma omp parallel for
+    for (int i = 0; i < m; i++) {
+        relax_edge(src[i], dst[i], weight[i], dist);
+    }
+}
+
+int main() {
+    int n = 5;
+    int m = 6;
+    int src[m] = {0, 1, 2, 3, 4, 4};
+    int dst[m] = {1, 2, 3, 4, 5, 5};
+    double weight[m] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+    int source = 0;
+    double dist[n];
+    for (int i = 0; i < n; i++) {
+        dist[i] = INFINITY;
+    }
+    dist[source] = 0.0;
+    ssp(n, m, src, dst, weight, source, dist);
+    for (int i = 0; i < n; i++) {
+        std::cout << dist[i] << " ";
+    }
+    std::cout << std::endl;
+    return 0;
+}
+<jupyter_output>
+<empty_output>

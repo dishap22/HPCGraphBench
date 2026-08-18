@@ -1,0 +1,42 @@
+Your previous code compiled successfully but failed on the test graphs: Graph size 1000: Output incorrect. Triangle count mismatch: actual=178882, expected=144 Graph size 10000: Output incorrect. Triangle count mismatch: actual=17252472, expected=167 Graph size 100000: Output incorrect. Triangle count mismatch: actual=1753255478, expected=168 Please fix the code and output ONLY the corrected C++ function, enclosed in a single ```cpp...``` block.
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <omp.h>
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    long long total_triangles = 0;
+    std::vector<int> adj_list(n);
+    for (int i = 0; i < n; i++) {
+        for (int j = row_offsets[i]; j < row_offsets[i + 1]; j++) {
+            int v = col_indices[j];
+            adj_list[i] = v;
+        }
+    }
+
+    #pragma omp parallel for reduction(+:total_triangles)
+    for (int u = 0; u < n; u++) {
+        for (int v = row_offsets[u]; v < row_offsets[u + 1]; v++) {
+            int w = col_indices[v];
+            int common_neighbours = 0;
+            int start = std::lower_bound(adj_list.begin() + row_offsets[u], adj_list.begin() + row_offsets[u + 1], w) - adj_list.begin();
+            int end = std::upper_bound(adj_list.begin() + row_offsets[u], adj_list.begin() + row_offsets[u + 1], w) - adj_list.begin();
+            common_neighbours = end - start;
+            total_triangles += common_neighbours * (n - common_neighbours);
+        }
+    }
+
+    return total_triangles;
+}
+
+int main() {
+    int n = 1000;
+    int row_offsets[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    int col_indices[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    long long result = count_triangles(n, row_offsets, col_indices);
+    std::cout << "Total number of triangles: " << result << std::endl;
+    return 0;
+}
+```

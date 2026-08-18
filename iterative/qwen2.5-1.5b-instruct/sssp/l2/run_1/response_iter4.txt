@@ -1,0 +1,51 @@
+```cpp
+#include <omp.h>
+#include <iostream>
+
+double dist[100000];
+
+void relax(int u, int v, double weight, int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    if (weight + dist[source] < dist[v]) {
+        dist[v] = weight + dist[source];
+    }
+}
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    const int num_threads = omp_get_max_threads();
+    #pragma omp parallel default(none) shared(dist, src, dst, weight, source, n, m)
+    {
+        int tid = omp_get_thread_num();
+        int start = tid * (m / num_threads);
+        int end = (tid == num_threads - 1) ? m : (start + (m / num_threads));
+        
+        #pragma omp for schedule(static)
+        for (int i = start; i < end; ++i) {
+            int u = src[i];
+            int v = dst[i];
+            double weight = weight[i];
+            
+            #pragma omp critical
+            {
+                relax(u, v, weight, n, m, src, dst, weight, source, dist);
+            }
+        }
+    }
+
+    // Check for convergence
+    bool converged = true;
+    for (int i = 0; i < m && converged; ++i) {
+        int u = src[i];
+        int v = dst[i];
+        double weight = weight[i];
+        if (dist[u] + weight != dist[v]) {
+            converged = false;
+        }
+    }
+    
+    if (!converged) {
+        std::cout << "Not converged after " << m << " iterations." << std::endl;
+    } else {
+        std::cout << "Converged after " << m << " iterations." << std::endl;
+    }
+}
+```

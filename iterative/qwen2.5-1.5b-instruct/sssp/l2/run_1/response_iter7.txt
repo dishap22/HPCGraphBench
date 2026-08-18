@@ -1,0 +1,42 @@
+```cpp
+#include <omp.h>
+#include <limits>
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    const int max_passes = 100;
+    bool converged = false;
+
+    while (!converged && max_passes > 0) {
+        max_passes--;
+        dist[source] = 0.0; // Distance to source is always zero
+
+        #pragma omp parallel for reduction(min : dist)
+        for (int i = 0; i < n; ++i) {
+            if (src[i] == -1 || dst[i] == -1) continue; // Skip unreachable nodes
+
+            double min_weight = std::numeric_limits<double>::infinity();
+
+            for (int j = 0; j < m; ++j) {
+                if (dst[j] == i) { // Relaxation step
+                    double weight = weight[j];
+
+                    if (weight >= 0 && dist[src[j]] != std::numeric_limits<double>::infinity() && dist[src[j]] + weight < dist[i]) {
+                        dist[i] = dist[src[j]] + weight;
+                    }
+                }
+            }
+
+            // Update minimum weight
+            if (min_weight != dist[i]) {
+                dist[i] = min_weight;
+                converged = true;
+            }
+        }
+    }
+
+    // Ensure distances do not go negative
+    for (int i = 0; i < n; ++i) {
+        if (dist[i] < 0) dist[i] = std::numeric_limits<double>::infinity();
+    }
+}
+```

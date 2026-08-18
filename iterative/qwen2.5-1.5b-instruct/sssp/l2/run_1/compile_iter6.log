@@ -1,0 +1,42 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/binary generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter6.cpp
+Return code: 1
+Compile time: 0.297s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter6.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter6.cpp:8:24: error: ‘numeric_limits’ is not a member of ‘std’
+    8 |         dist[i] = std::numeric_limits<double>::infinity();
+      |                        ^~~~~~~~~~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter6.cpp:8:39: error: expected primary-expression before ‘double’
+    8 |         dist[i] = std::numeric_limits<double>::infinity();
+      |                                       ^~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter6.cpp:14:50: error: user defined reduction not found for ‘dist’
+   14 |         #pragma omp parallel for reduction(min : dist)
+      |                                                  ^~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter6.cpp:18:35: error: invalid types ‘double[int]’ for array subscript
+   18 |             double weight = weight[i];
+      |                                   ^
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter6.cpp:21:33: error: ‘numeric_limits’ is not a member of ‘std’
+   21 |             if (dist[u] != std::numeric_limits<double>::infinity() && dist[u] + weight < dist[v]) {
+      |                                 ^~~~~~~~~~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter6.cpp:21:48: error: expected primary-expression before ‘double’
+   21 |             if (dist[u] != std::numeric_limits<double>::infinity() && dist[u] + weight < dist[v]) {
+      |                                                ^~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter6.cpp:21:48: error: expected ‘)’ before ‘double’
+   21 |             if (dist[u] != std::numeric_limits<double>::infinity() && dist[u] + weight < dist[v]) {
+      |                ~                               ^~~~~~
+      |                                                )
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter6.cpp:29:33: error: ‘numeric_limits’ is not a member of ‘std’
+   29 |             if (dist[i] == std::numeric_limits<double>::infinity()) {
+      |                                 ^~~~~~~~~~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter6.cpp:29:48: error: expected primary-expression before ‘double’
+   29 |             if (dist[i] == std::numeric_limits<double>::infinity()) {
+      |                                                ^~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter6.cpp:29:48: error: expected ‘)’ before ‘double’
+   29 |             if (dist[i] == std::numeric_limits<double>::infinity()) {
+      |                ~                               ^~~~~~
+      |                                                )
+

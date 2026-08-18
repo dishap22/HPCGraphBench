@@ -1,0 +1,45 @@
+Here is the corrected C++ function:
+
+```cpp
+#include <vector>
+#include <omp.h>
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    std::vector<double> distCopy(dist, dist + n);
+
+    #pragma omp parallel for schedule(static)
+    for (int i = 0; i < m; i++) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+
+        double oldDist = distCopy[v];
+        double newDist = distCopy[u] + w;
+
+        #pragma omp critical
+        {
+            if (newDist < oldDist) {
+                distCopy[v] = newDist;
+            }
+        }
+    }
+
+    #pragma omp barrier
+
+    #pragma omp single
+    {
+        for (int i = 0; i < n; i++) {
+            if (distCopy[i] == INFINITY) {
+                distCopy[i] = INFINITY;
+            }
+        }
+    }
+
+    // Copy the result back to the original array
+    for (int i = 0; i < n; i++) {
+        dist[i] = distCopy[i];
+    }
+}
+```
+
+This function uses OpenMP to parallelize the Bellman-Ford algorithm. The critical section is used to prevent data races when updating the distance array. The barrier is used to synchronize the threads before the final update of the distance array. The single clause is used to ensure that the final update of the distance array is done after all threads have finished their work.

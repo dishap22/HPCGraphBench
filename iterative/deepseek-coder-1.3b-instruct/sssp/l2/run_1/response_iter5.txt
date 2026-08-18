@@ -1,0 +1,32 @@
+Here is the corrected C++ function:
+
+```cpp
+#include <vector>
+#include <omp.h>
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    std::vector<double> dist_vec(n, INFINITY);
+    dist_vec[source] = 0.0;
+
+    #pragma omp parallel for schedule(static)
+    for (int i = 0; i < m; i++) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+
+        double old_dist = dist_vec[v];
+        double new_dist = dist_vec[u] + w;
+
+        if (new_dist < old_dist) {
+            #pragma omp atomic
+            dist_vec[v] = new_dist;
+        }
+    }
+
+    for (int i = 0; i < n; i++) {
+        dist[i] = dist_vec[i];
+    }
+}
+```
+
+This function uses OpenMP to parallelize the Bellman-Ford algorithm. The `#pragma omp parallel for` directive tells OpenMP to run the loop in parallel. The `schedule(static)` argument tells OpenMP to run each iteration of the loop sequentially. The `#pragma omp atomic` directive ensures that the update to `dist_vec[v]` is done atomically, preventing race conditions. The `dist` array is then copied from `dist_vec` to the output array.

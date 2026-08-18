@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder-1.3b-instruct",
+  "problem": "bfs",
+  "prompt_level": "l2",
+  "run": 1,
+  "timestamp": "2026-08-18T14:53:23.325509+00:00",
+  "mode": "iterative",
+  "max_iterations": 10,
+  "iterations_used": 2,
+  "compile_success_iteration": 2,
+  "total_generation_time": 175.09427280099953,
+  "total_prompt_tokens": 1000,
+  "total_output_tokens": 936,
+  "code_extracted": true,
+  "compile_success": true,
+  "compile_time": 0.31915092500094033,
+  "compile_return_code": 0,
+  "execution_success": true,
+  "output_correct": true,
+  "correctness_details": "All test cases passed.",
+  "timed_out": null
+}

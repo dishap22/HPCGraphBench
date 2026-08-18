@@ -1,0 +1,62 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+// Function to count the number of triangles in an undirected graph represented in CSR format
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    vector<vector<int>> adj(n); // Adjacency list representation
+    
+    // Build the adjacency list
+    for (int i = 0; i < n; ++i) {
+        for (int j = row_offsets[i]; j < row_offsets[i + 1]; ++j) {
+            adj[col_indices[j]].push_back(i);
+        }
+    }
+
+    long long total_triangles = 0;
+    
+    // Parallel loop over each vertex
+    #pragma omp parallel for reduction(+:total_triangles)
+    for (int i = 0; i < n; ++i) {
+        sort(adj[i].begin(), adj[i].end()); // Sort the neighbors of vertex i
+        
+        for (auto& neighbor : adj[i]) {
+            if (neighbor > i) { // Skip self-loops
+                auto it_v = lower_bound(col_indices + row_offsets[neighbor], col_indices + row_offsets[neighbor + 1], i);
+                
+                while (it_v != col_indices + row_offsets[neighbor + 1] && *it_v == i) {
+                    ++it_v;
+                }
+                
+                if (it_v != col_indices + row_offsets[neighbor + 1]) {
+                    auto it_w = lower_bound(col_indices + row_offsets[*it_v], col_indices + row_offsets[*it_v + 1], neighbor);
+                    
+                    while (it_w != col_indices + row_offsets[*it_v + 1] && *it_w == neighbor) {
+                        ++it_w;
+                    }
+                    
+                    if (it_w != col_indices + row_offsets[*it_v + 1]) {
+                        total_triangles += min(it_v - col_indices, it_w - col_indices);
+                    }
+                }
+            }
+        }
+    }
+    
+    return total_triangles;
+}
+
+int main() {
+    // Example usage
+    int n = 10;
+    int row_offsets[] = {0, 3, 5, 7};
+    int col_indices[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+
+    cout << "Total number of triangles: " << count_triangles(n, row_offsets, col_indices) << endl;
+
+    return 0;
+}
+```

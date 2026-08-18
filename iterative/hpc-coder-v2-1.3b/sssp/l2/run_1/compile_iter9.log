@@ -1,0 +1,17 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/hpc-coder-v2-1.3b/sssp/l2/run_1/binary generated/hpc-coder-v2-1.3b/sssp/l2/run_1/assembled_iter9.cpp
+Return code: 1
+Compile time: 0.374s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/hpc-coder-v2-1.3b/sssp/l2/run_1/assembled_iter9.cpp: In function ‘void relax(int, int, int*, int*, double*, int, double*)’:
+generated/hpc-coder-v2-1.3b/sssp/l2/run_1/assembled_iter9.cpp:15:23: error: invalid form of ‘#pragma omp atomic’ before ‘dist’
+   15 |             dist[v] = dist[u] + w;
+      |                       ^~~~
+generated/hpc-coder-v2-1.3b/sssp/l2/run_1/assembled_iter9.cpp: At global scope:
+generated/hpc-coder-v2-1.3b/sssp/l2/run_1/assembled_iter9.cpp:29:1: error: expected unqualified-id before ‘<’ token
+   29 | <jupyter_output>
+      | ^
+

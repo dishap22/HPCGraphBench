@@ -1,0 +1,30 @@
+```cpp
+#include <omp.h>
+#include <vector>
+#include <set>
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    long long total_triangles = 0;
+    
+    // Initialize neighbor lists
+    std::vector<std::set<int>> neighbor_lists(n);
+    
+    // Populate neighbor lists
+    for (int i = 0; i < n; ++i) {
+        for (int j = row_offsets[i]; j < row_offsets[i + 1]; ++j) {
+            neighbor_lists[col_indices[j]].insert(i);
+        }
+    }
+    
+    // Count triangles
+    #pragma omp parallel for reduction(+ : total_triangles)
+    for (int i = 0; i < n; ++i) {
+        for (int j = i + 1; j < n; ++j) {
+            auto common_neighbors = neighbor_lists[i].intersection(neighbor_lists[j]);
+            total_triangles += static_cast<long long>(common_neighbors.size());
+        }
+    }
+    
+    return total_triangles / 6; // Divide by 6 because each triangle is counted twice
+}
+```

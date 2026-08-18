@@ -1,0 +1,59 @@
+The Breadth-First Search (BFS) algorithm is a graph traversal algorithm that uses a queue data structure. It is used to find the shortest path between two nodes in a graph. The BFS algorithm works by starting at the source node and exploring all of its unvisited neighbors before moving to the next level of the search tree.
+
+Here is a C++ implementation of BFS using OpenMP:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <omp.h>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    std::vector<bool> visited(n, false);
+    std::queue<int> q;
+
+    q.push(source);
+    visited[source] = true;
+    dist[source] = 0;
+
+    while (!q.empty()) {
+        int current = q.front();
+        q.pop();
+
+        #pragma omp parallel for
+        for (int i = row_offsets[current]; i < row_offsets[current + 1]; i++) {
+            int neighbor = col_indices[i];
+            if (!visited[neighbor]) {
+                q.push(neighbor);
+                visited[neighbor] = true;
+                dist[neighbor] = dist[current] + 1;
+            }
+        }
+    }
+}
+
+int main() {
+    int n = 1000;
+    int* row_offsets = new int[n + 1];
+    int* col_indices = new int[n * 2];
+    int source = 0;
+    int* dist = new int[n];
+
+    // Initialize row_offsets and col_indices arrays
+
+    bfs(n, row_offsets, col_indices, source, dist);
+
+    // Print the BFS distances from source
+    for (int i = 0; i < n; i++) {
+        std::cout << "Distance from source to vertex " << i << ": " << dist[i] << std::endl;
+    }
+
+    delete[] row_offsets;
+    delete[] col_indices;
+    delete[] dist;
+
+    return 0;
+}
+```
+
+This code initializes the row_offsets and col_indices arrays, and then calls the bfs function to perform the BFS traversal. The bfs function uses an OpenMP parallel for loop to explore all of the unvisited neighbors of each vertex in parallel. The visited and dist arrays are used to keep track of which vertices have been visited and their distances from the source, respectively. The bfs function returns the BFS distances from the source to all other vertices in the graph.

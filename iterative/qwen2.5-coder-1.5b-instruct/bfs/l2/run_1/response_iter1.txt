@@ -1,0 +1,36 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <omp.h>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    std::vector<bool> visited(n, false);
+    std::vector<int> current_frontier(1), next_frontier;
+    current_frontier.push_back(source);
+
+    while (!current_frontier.empty()) {
+        // Process all vertices in the current frontier
+        for (int i = 0; i < current_frontier.size(); ++i) {
+            int u = current_frontier[i];
+            visited[u] = true;
+
+            // Explore all neighbors of u
+            for (int j = row_offsets[u]; j < row_offsets[u + 1]; ++j) {
+                int v = col_indices[j];
+                if (!visited[v]) {
+                    next_frontier.push_back(v);
+                    dist[v] = dist[u] + 1;
+                }
+            }
+        }
+
+        // Barrier to ensure all vertices in the current frontier have been processed before advancing to the next level
+        #pragma omp barrier
+
+        // Swap current frontier with next frontier
+        std::swap(current_frontier, next_frontier);
+    }
+}
+```
+
+This solution uses OpenMP to parallelize the BFS algorithm. The `bfs` function takes the number of vertices `n`, pointers to the row offsets and column indices of the CSR graph, the source vertex, and an array to store the BFS distances. It initializes two vectors, `current_frontier` and `next_frontier`, to keep track of the vertices currently being processed and those to be processed next. The main loop processes all vertices in the current frontier, updates their distances, and then advances to the next frontier. The `#pragma omp barrier` ensures that all vertices in the current frontier have been processed before moving on to the next level. Finally, it swaps the current frontier with the next frontier to prepare for the next iteration.

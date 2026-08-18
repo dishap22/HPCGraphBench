@@ -1,0 +1,16 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/deepseek-coder-1.3b-instruct/bfs/l2/run_1/binary generated/deepseek-coder-1.3b-instruct/bfs/l2/run_1/assembled_iter1.cpp
+Return code: 1
+Compile time: 0.138s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/deepseek-coder-1.3b-instruct/bfs/l2/run_1/assembled_iter1.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/deepseek-coder-1.3b-instruct/bfs/l2/run_1/assembled_iter1.cpp:25:35: error: ‘dist’ not specified in enclosing ‘parallel’
+   25 |                     dist[neighbour] = level + 1;
+      |                                   ^
+generated/deepseek-coder-1.3b-instruct/bfs/l2/run_1/assembled_iter1.cpp:18:17: note: enclosing ‘parallel’
+   18 |         #pragma omp parallel for default(none) shared(frontier, visited, row_offsets, col_indices, next_frontier, level)
+      |                 ^~~
+

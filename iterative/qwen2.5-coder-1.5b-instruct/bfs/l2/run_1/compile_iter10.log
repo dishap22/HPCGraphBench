@@ -1,0 +1,13 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-coder-1.5b-instruct/bfs/l2/run_1/binary generated/qwen2.5-coder-1.5b-instruct/bfs/l2/run_1/assembled_iter10.cpp
+Return code: 1
+Compile time: 0.274s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-coder-1.5b-instruct/bfs/l2/run_1/assembled_iter10.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/qwen2.5-coder-1.5b-instruct/bfs/l2/run_1/assembled_iter10.cpp:12:46: error: user defined reduction not found for ‘next_frontier’
+   12 |         #pragma omp parallel for reduction(+:next_frontier)
+      |                                              ^~~~~~~~~~~~~
+

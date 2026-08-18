@@ -1,0 +1,11 @@
+Binary: generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/binary
+Input: datasets/bfs/graph_100000.txt
+Return code: -11
+Execution time: 0.195s
+Timed out: False
+
+--- STDOUT ---
+
+
+--- STDERR ---
+

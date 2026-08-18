@@ -1,0 +1,39 @@
+```cpp
+#include <omp.h>
+#include <algorithm>
+
+// Function to count triangles in an undirected graph represented as CSR format
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    // Initialize variables
+    long long num_triangles = 0;
+    
+    #pragma omp parallel for reduction(+:num_triangles)
+    for (int i = 0; i <= n; ++i) {
+        if (col_indices[i] != i + 1) continue; // Skip self-loops
+        
+        int j = i + 1;
+        while (j < col_indices[i]) {
+            int k = j + 1;
+            
+            // Find common neighbors between u and v
+            std::set<int> common_neighbors_u_v;
+            while (k < col_indices[j]) {
+                if (col_indices[k] == j + 1) break;
+                common_neighbors_u_v.insert(col_indices[k]);
+                k++;
+            }
+            
+            // Count triangles involving u, v, and any neighbor of v greater than v
+            for (int l = j + 1; l < col_indices[i]; ++l) {
+                if (common_neighbors_u_v.find(col_indices[l]) != common_neighbors_u_v.end()) {
+                    num_triangles += 2; // Two triangles per pair (u, v), (v, w)
+                }
+            }
+            
+            j = k;
+        }
+    }
+    
+    return num_triangles;
+}
+```

@@ -1,0 +1,22 @@
+{
+  "model": "qwen2.5-1.5b-instruct",
+  "problem": "triangle_counting",
+  "prompt_level": "l2",
+  "run": 1,
+  "timestamp": "2026-08-18T16:11:04.876117+00:00",
+  "mode": "iterative",
+  "max_iterations": 10,
+  "iterations_used": 10,
+  "compile_success_iteration": null,
+  "total_generation_time": 777.9596609500077,
+  "total_prompt_tokens": 5602,
+  "total_output_tokens": 3668,
+  "code_extracted": true,
+  "compile_success": true,
+  "compile_time": 0.26857658399967477,
+  "compile_return_code": 1,
+  "execution_success": true,
+  "output_correct": false,
+  "correctness_details": "Graph size 1000: Output incorrect. Triangle count mismatch: actual=15475176, expected=144\nGraph size 10000: Output incorrect. Triangle count mismatch: actual=1544936522, expected=167\nGraph size 100000: Output incorrect. Triangle count mismatch: actual=154359974609, expected=168",
+  "timed_out": null
+}

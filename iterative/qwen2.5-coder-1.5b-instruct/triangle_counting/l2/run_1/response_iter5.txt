@@ -1,0 +1,35 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <set>
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    std::vector<std::set<int>> neighbor_lists(n + 1);
+    
+    // Populate neighbor_lists with the indices of neighboring vertices
+    for (int i = 0; i < n; ++i) {
+        for (int j = row_offsets[i]; j < row_offsets[i + 1]; ++j) {
+            neighbor_lists[col_indices[j]].insert(i);
+        }
+    }
+    
+    long long triangle_count = 0;
+    
+    // Count triangles using parallel processing
+#pragma omp parallel for reduction(+ : triangle_count)
+    for (int i = 0; i < n; ++i) {
+        for (int j = i + 1; j < n; ++j) {
+            for (int k = j + 1; k < n; ++k) {
+                if (neighbor_lists[i].find(j) != neighbor_lists[i].end() &&
+                    neighbor_lists[j].find(k) != neighbor_lists[j].end() &&
+                    neighbor_lists[k].find(i) != neighbor_lists[k].end()) {
+                    triangle_count++;
+                }
+            }
+        }
+    }
+    
+    return triangle_count;
+}
+```

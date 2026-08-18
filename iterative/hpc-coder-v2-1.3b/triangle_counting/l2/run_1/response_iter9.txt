@@ -1,0 +1,68 @@
+The error is caused by the inclusion of the `<cstddef>` header file. The `<cstddef>` header file is used to define the `size_t` type, which is used in the `operator new` function. However, the `<cstddef>` header file is not allowed in C++ standard. To fix this error, you can use the `<cstddef>` header file as follows:
+<jupyter_code>
+#include <cstddef>
+
+// ...
+<jupyter_output>
+<empty_output>
+<jupyter_text>
+However, this solution is not recommended because it can lead to potential issues with the code. The `<cstddef>` header file is not part of the C++ standard and may not be available in all compilers. Therefore, it is better to use the `std::size_t` type instead. The corrected code is as follows:
+<jupyter_code>
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <numeric>
+
+using namespace std;
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    vector<int> degree(n);
+    for (int i = 0; i < n; i++) {
+        degree[i] = row_offsets[i + 1] - row_offsets[i];
+    }
+
+    vector<int> common_neighbors(n);
+    for (int i = 0; i < n; i++) {
+        int start = row_offsets[i];
+        int end = row_offsets[i + 1];
+        int count = 0;
+        for (int j = start; j < end; j++) {
+            int v = col_indices[j];
+            int start_v = row_offsets[v];
+            int end_v = row_offsets[v + 1];
+            for (int k = start_v; k < end_v; k++) {
+                int w = col_indices[k];
+                if (v < w) {
+                    count++;
+                }
+            }
+        }
+        common_neighbors[i] = count;
+    }
+
+    long long total_triangles = 0;
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            for (int k = j + 1; k < n; k++) {
+                if (common_neighbors[i] >= common_neighbors[j] && common_neighbors[j] >= common_neighbors[k]) {
+                    total_triangles++;
+                }
+            }
+        }
+    }
+
+    return total_triangles;
+}
+
+int main() {
+    int n = 5;
+    int row_offsets[] = {0, 2, 4, 6, 8, 10};
+    int col_indices[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
+
+    long long total_triangles = count_triangles(n, row_offsets, col_indices);
+    cout << "Total triangles: " << total_triangles << endl;
+
+    return 0;
+}
+<jupyter_output>
+<empty_output>

@@ -1,0 +1,28 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <omp.h>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    std::vector<int> frontier(n, -1); // Initialize distances with -1
+    frontier[source] = 0; // Set the source distance to 0
+
+    while (!frontier.empty()) {
+        std::vector<int> next_frontier;
+        #pragma omp parallel for reduction(+:next_frontier)
+        for (int i : frontier) {
+            if (i == -1) continue; // Skip already processed vertices
+            for (int j = row_offsets[i]; j < row_offsets[i + 1]; ++j) {
+                int neighbor = col_indices[j];
+                if (dist[neighbor] == -1) { // If neighbor is not visited
+                    dist[neighbor] = i + 1; // Update distance
+                    next_frontier.push_back(neighbor); // Add to next frontier
+                }
+            }
+        }
+        frontier.swap(next_frontier); // Swap frontiers
+    }
+}
+```
+
+This solution uses OpenMP to parallelize the BFS process. Each thread processes a subset of the frontier, ensuring that multiple threads can explore different parts of the graph simultaneously without interfering with each other. The `reduction` clause ensures that all threads correctly update the `dist` array.

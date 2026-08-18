@@ -1,0 +1,46 @@
+The error is caused by the use of the `#pragma omp atomic` directive in the `relax` function. This directive is used to ensure that the update of the `dist[v]` variable is done atomically, i.e., that only one thread can update it at a time. However, the `dist[v]` variable is updated in the `relax` function, which is not atomic. To fix this, we need to make the `dist[v]` variable atomic. Here is the corrected code:
+<jupyter_code>
+#include <iostream>
+#include <vector>
+#include <limits>
+#include <omp.h>
+
+using namespace std;
+
+void relax(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    #pragma omp parallel for
+    for (int i = 0; i < m; i++) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+        if (dist[u] + w < dist[v]) {
+            #pragma omp atomic
+            dist[v] = dist[u] + w;
+        }
+    }
+}
+
+int main() {
+    int n = 5;
+    int m = 6;
+    int src[m] = {0, 1, 2, 2, 3, 4};
+    int dst[m] = {1, 2, 3, 4, 5, 4};
+    double weight[m] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+    int source = 0;
+    double dist[n];
+    for (int i = 0; i < n; i++) {
+        dist[i] = numeric_limits<double>::infinity();
+    }
+    dist[source] = 0.0;
+
+    relax(n, m, src, dst, weight, source, dist);
+
+    for (int i = 0; i < n; i++) {
+        cout << dist[i] << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
+<jupyter_output>
+<empty_output>

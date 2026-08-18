@@ -1,0 +1,1317 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/binary generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp
+Return code: 1
+Compile time: 0.362s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:7:102: error: stray ‘`’ in program
+    7 | However, this solution is not recommended because it can lead to potential issues with the code. The `<cstddef>` header file is not part of the C++ standard and may not be available in all compilers. Therefore, it is better to use the `std::size_t` type instead. The corrected code is as follows:
+      |                                                                                                      ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:7:112: error: stray ‘`’ in program
+    7 | However, this solution is not recommended because it can lead to potential issues with the code. The `<cstddef>` header file is not part of the C++ standard and may not be available in all compilers. Therefore, it is better to use the `std::size_t` type instead. The corrected code is as follows:
+      |                                                                                                                ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:7:236: error: stray ‘`’ in program
+    7 | However, this solution is not recommended because it can lead to potential issues with the code. The `<cstddef>` header file is not part of the C++ standard and may not be available in all compilers. Therefore, it is better to use the `std::size_t` type instead. The corrected code is as follows:
+      |                                                                                                                                                                                                                                            ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:7:248: error: stray ‘`’ in program
+    7 | However, this solution is not recommended because it can lead to potential issues with the code. The `<cstddef>` header file is not part of the C++ standard and may not be available in all compilers. Therefore, it is better to use the `std::size_t` type instead. The corrected code is as follows:
+      |                                                                                                                                                                                                                                                        ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:4:1: error: expected unqualified-id before ‘<’ token
+    4 | <jupyter_output>
+      | ^
+In file included from /usr/include/c++/11/iosfwd:39,
+                 from /usr/include/c++/11/ios:38,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/stringfwd.h:73:30: error: ‘allocator’ does not name a type; did you mean ‘alloca’?
+   73 |            typename _Alloc = allocator<_CharT> >
+      |                              ^~~~~~~~~
+      |                              alloca
+/usr/include/c++/11/bits/stringfwd.h:73:39: error: expected ‘>’ before ‘<’ token
+   73 |            typename _Alloc = allocator<_CharT> >
+      |                                       ^
+/usr/include/c++/11/bits/stringfwd.h:79:28: error: template argument 3 is invalid
+   79 |   typedef basic_string<char>    string;
+      |                            ^
+/usr/include/c++/11/bits/stringfwd.h:83:31: error: template argument 3 is invalid
+   83 |   typedef basic_string<wchar_t> wstring;
+      |                               ^
+/usr/include/c++/11/bits/stringfwd.h:93:32: error: template argument 3 is invalid
+   93 |   typedef basic_string<char16_t> u16string;
+      |                                ^
+/usr/include/c++/11/bits/stringfwd.h:96:32: error: template argument 3 is invalid
+   96 |   typedef basic_string<char32_t> u32string;
+      |                                ^
+In file included from /usr/include/c++/11/ios:38,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/iosfwd:95:31: error: ‘allocator’ does not name a type; did you mean ‘alloca’?
+   95 |             typename _Alloc = allocator<_CharT> >
+      |                               ^~~~~~~~~
+      |                               alloca
+/usr/include/c++/11/iosfwd:95:40: error: expected ‘>’ before ‘<’ token
+   95 |             typename _Alloc = allocator<_CharT> >
+      |                                        ^
+/usr/include/c++/11/iosfwd:99:30: error: ‘allocator’ does not name a type; did you mean ‘alloca’?
+   99 |            typename _Alloc = allocator<_CharT> >
+      |                              ^~~~~~~~~
+      |                              alloca
+/usr/include/c++/11/iosfwd:99:39: error: expected ‘>’ before ‘<’ token
+   99 |            typename _Alloc = allocator<_CharT> >
+      |                                       ^
+/usr/include/c++/11/iosfwd:103:30: error: ‘allocator’ does not name a type; did you mean ‘alloca’?
+  103 |            typename _Alloc = allocator<_CharT> >
+      |                              ^~~~~~~~~
+      |                              alloca
+/usr/include/c++/11/iosfwd:103:39: error: expected ‘>’ before ‘<’ token
+  103 |            typename _Alloc = allocator<_CharT> >
+      |                                       ^
+/usr/include/c++/11/iosfwd:107:30: error: ‘allocator’ does not name a type; did you mean ‘alloca’?
+  107 |            typename _Alloc = allocator<_CharT> >
+      |                              ^~~~~~~~~
+      |                              alloca
+/usr/include/c++/11/iosfwd:107:39: error: expected ‘>’ before ‘<’ token
+  107 |            typename _Alloc = allocator<_CharT> >
+      |                                       ^
+/usr/include/c++/11/iosfwd:147:31: error: template argument 3 is invalid
+  147 |   typedef basic_stringbuf<char>         stringbuf;
+      |                               ^
+/usr/include/c++/11/iosfwd:150:35: error: template argument 3 is invalid
+  150 |   typedef basic_istringstream<char>     istringstream;
+      |                                   ^
+/usr/include/c++/11/iosfwd:153:35: error: template argument 3 is invalid
+  153 |   typedef basic_ostringstream<char>     ostringstream;
+      |                                   ^
+/usr/include/c++/11/iosfwd:156:34: error: template argument 3 is invalid
+  156 |   typedef basic_stringstream<char>      stringstream;
+      |                                  ^
+/usr/include/c++/11/iosfwd:187:34: error: template argument 3 is invalid
+  187 |   typedef basic_stringbuf<wchar_t>      wstringbuf;
+      |                                  ^
+/usr/include/c++/11/iosfwd:190:38: error: template argument 3 is invalid
+  190 |   typedef basic_istringstream<wchar_t>  wistringstream;
+      |                                      ^
+/usr/include/c++/11/iosfwd:193:38: error: template argument 3 is invalid
+  193 |   typedef basic_ostringstream<wchar_t>  wostringstream;
+      |                                      ^
+/usr/include/c++/11/iosfwd:196:37: error: template argument 3 is invalid
+  196 |   typedef basic_stringstream<wchar_t>   wstringstream;
+      |                                     ^
+In file included from /usr/include/c++/11/string:41,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/allocator.h:72:11: error: ‘allocator’ is not a class template
+   72 |     class allocator<void>
+      |           ^~~~~~~~~
+/usr/include/c++/11/bits/allocator.h:73:5: error: explicit specialization of non-template ‘std::allocator’
+   73 |     {
+      |     ^
+/usr/include/c++/11/bits/allocator.h:86:19: error: ‘std::allocator’ is not a template
+   86 |         { typedef allocator<_Tp1> other; };
+      |                   ^~~~~~~~~
+/usr/include/c++/11/bits/allocator.h:124:11: error: ‘std::allocator’ is not a template
+  124 |     class allocator : public __allocator_base<_Tp>
+      |           ^~~~~~~~~
+/usr/include/c++/11/bits/allocator.h:72:11: note: previous declaration here
+   72 |     class allocator<void>
+      |           ^~~~~~~~~
+/usr/include/c++/11/bits/allocator.h:218:22: error: ‘std::allocator’ is not a template
+  218 |     operator==(const allocator<_T1>&, const allocator<_T2>&)
+      |                      ^~~~~~~~~
+/usr/include/c++/11/bits/allocator.h:218:45: error: ‘std::allocator’ is not a template
+  218 |     operator==(const allocator<_T1>&, const allocator<_T2>&)
+      |                                             ^~~~~~~~~
+/usr/include/c++/11/bits/allocator.h:225:22: error: ‘std::allocator’ is not a template
+  225 |     operator!=(const allocator<_T1>&, const allocator<_T2>&)
+      |                      ^~~~~~~~~
+/usr/include/c++/11/bits/allocator.h:225:45: error: ‘std::allocator’ is not a template
+  225 |     operator!=(const allocator<_T1>&, const allocator<_T2>&)
+      |                                             ^~~~~~~~~
+/usr/include/c++/11/bits/allocator.h:233:11: error: ‘allocator’ is not a class template
+  233 |     class allocator<const _Tp>
+      |           ^~~~~~~~~
+/usr/include/c++/11/bits/allocator.h:233:30: error: ‘std::allocator’ is not a template
+  233 |     class allocator<const _Tp>
+      |                              ^
+/usr/include/c++/11/bits/allocator.h:72:11: note: previous declaration here
+   72 |     class allocator<void>
+      |           ^~~~~~~~~
+/usr/include/c++/11/bits/allocator.h:241:11: error: ‘allocator’ is not a class template
+  241 |     class allocator<volatile _Tp>
+      |           ^~~~~~~~~
+/usr/include/c++/11/bits/allocator.h:241:33: error: ‘std::allocator’ is not a template
+  241 |     class allocator<volatile _Tp>
+      |                                 ^
+/usr/include/c++/11/bits/allocator.h:72:11: note: previous declaration here
+   72 |     class allocator<void>
+      |           ^~~~~~~~~
+/usr/include/c++/11/bits/allocator.h:249:11: error: ‘allocator’ is not a class template
+  249 |     class allocator<const volatile _Tp>
+      |           ^~~~~~~~~
+/usr/include/c++/11/bits/allocator.h:249:39: error: ‘std::allocator’ is not a template
+  249 |     class allocator<const volatile _Tp>
+      |                                       ^
+/usr/include/c++/11/bits/allocator.h:72:11: note: previous declaration here
+   72 |     class allocator<void>
+      |           ^~~~~~~~~
+/usr/include/c++/11/bits/allocator.h:261:25: error: ‘allocator’ is not a class template
+  261 |   extern template class allocator<char>;
+      |                         ^~~~~~~~~
+/usr/include/c++/11/bits/allocator.h:261:25: error: explicit instantiation of non-template type ‘std::allocator’
+/usr/include/c++/11/bits/allocator.h:262:25: error: ‘allocator’ is not a class template
+  262 |   extern template class allocator<wchar_t>;
+      |                         ^~~~~~~~~
+/usr/include/c++/11/bits/allocator.h:262:25: error: explicit instantiation of non-template type ‘std::allocator’
+In file included from /usr/include/c++/11/ext/alloc_traits.h:34,
+                 from /usr/include/c++/11/bits/basic_string.h:40,
+                 from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/alloc_traits.h:411:29: error: ‘std::allocator’ is not a template
+  411 |     struct allocator_traits<allocator<_Tp>>
+      |                             ^~~~~~~~~
+/usr/include/c++/11/bits/alloc_traits.h:411:12: error: template parameters not deducible in partial specialization:
+  411 |     struct allocator_traits<allocator<_Tp>>
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/alloc_traits.h:411:12: note:         ‘_Tp’
+/usr/include/c++/11/bits/alloc_traits.h:568:29: error: ‘std::allocator’ is not a template
+  568 |     struct allocator_traits<allocator<void>>
+      |                             ^~~~~~~~~
+/usr/include/c++/11/bits/alloc_traits.h:571:30: error: ‘std::allocator’ is not a template
+  571 |       using allocator_type = allocator<void>;
+      |                              ^~~~~~~~~
+/usr/include/c++/11/bits/alloc_traits.h:607:30: error: ‘std::allocator’ is not a template
+  607 |         using rebind_alloc = allocator<_Up>;
+      |                              ^~~~~~~~~
+/usr/include/c++/11/bits/alloc_traits.h:610:48: error: ‘std::allocator’ is not a template
+  610 |         using rebind_traits = allocator_traits<allocator<_Up>>;
+      |                                                ^~~~~~~~~
+/usr/include/c++/11/bits/alloc_traits.h:778:33: error: ‘std::allocator’ is not a template
+  778 |     struct __is_copy_insertable<allocator<_Tp>>
+      |                                 ^~~~~~~~~
+/usr/include/c++/11/bits/alloc_traits.h:778:12: error: template parameters not deducible in partial specialization:
+  778 |     struct __is_copy_insertable<allocator<_Tp>>
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/alloc_traits.h:778:12: note:         ‘_Tp’
+/usr/include/c++/11/bits/alloc_traits.h:792:33: error: ‘std::allocator’ is not a template
+  792 |     struct __is_move_insertable<allocator<_Tp>>
+      |                                 ^~~~~~~~~
+/usr/include/c++/11/bits/alloc_traits.h:792:12: error: template parameters not deducible in partial specialization:
+  792 |     struct __is_move_insertable<allocator<_Tp>>
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/alloc_traits.h:792:12: note:         ‘_Tp’
+/usr/include/c++/11/bits/alloc_traits.h:846:14: error: ‘std::allocator’ is not a template
+  846 |              allocator<_Tp>&)
+      |              ^~~~~~~~~
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.h:6061:34: error: ‘std::allocator’ is not a template
+ 6061 |            typename _Allocator = allocator<_CharT>,
+      |                                  ^~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6070:34: error: ‘std::allocator’ is not a template
+ 6070 |            typename _Allocator = allocator<_CharT>,
+      |                                  ^~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6076:34: error: ‘std::allocator’ is not a template
+ 6076 |            typename _Allocator = allocator<_CharT>,
+      |                                  ^~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6234:41: error: template argument 3 is invalid
+ 6234 |     operator==(const basic_string<_CharT>& __lhs,
+      |                                         ^
+/usr/include/c++/11/bits/basic_string.h:6235:41: error: template argument 3 is invalid
+ 6235 |                const basic_string<_CharT>& __rhs) _GLIBCXX_NOEXCEPT
+      |                                         ^
+/usr/include/c++/11/bits/basic_string.h:6234:5: error: ‘typename __gnu_cxx::__enable_if<std::__is_char<_Tp>::__value, bool>::__type std::operator==(const int&, const int&)’ must have an argument of class or enumerated type
+ 6234 |     operator==(const basic_string<_CharT>& __lhs,
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6518:60: error: template argument 3 is invalid
+ 6518 |     operator>>(basic_istream<char>& __is, basic_string<char>& __str);
+      |                                                            ^
+/usr/include/c++/11/bits/basic_string.h:6518:5: error: template-id ‘operator>><>’ for ‘std::basic_istream<char>& std::operator>>(std::basic_istream<char>&, int&)’ does not match any template declaration
+ 6518 |     operator>>(basic_istream<char>& __is, basic_string<char>& __str);
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6513:5: note: candidates are: ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::operator>>(std::basic_istream<_CharT, _Traits>&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&)’
+ 6513 |     operator>>(basic_istream<_CharT, _Traits>& __is,
+      |     ^~~~~~~~
+In file included from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:1:
+/usr/include/c++/11/cstddef:132:5: note:                 ‘template<class _IntegerType> constexpr std::__byte_op_t<_IntegerType> std::operator>>(std::byte, _IntegerType)’
+  132 |     operator>>(byte __b, _IntegerType __shift) noexcept
+      |     ^~~~~~~~
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.h:6593:57: error: template argument 3 is invalid
+ 6593 |     getline(basic_istream<char>& __in, basic_string<char>& __str,
+      |                                                         ^
+/usr/include/c++/11/bits/basic_string.h:6593:5: error: template-id ‘getline<>’ for ‘std::basic_istream<char>& std::getline(std::basic_istream<char>&, int&, char)’ does not match any template declaration
+ 6593 |     getline(basic_istream<char>& __in, basic_string<char>& __str,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6586:5: note: candidates are: ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&)’
+ 6586 |     getline(basic_istream<_CharT, _Traits>&& __is,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6579:5: note:                 ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&, _CharT)’
+ 6579 |     getline(basic_istream<_CharT, _Traits>&& __is,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6571:5: note:                 ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&)’
+ 6571 |     getline(basic_istream<_CharT, _Traits>& __is,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6554:5: note:                 ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&, _CharT)’
+ 6554 |     getline(basic_istream<_CharT, _Traits>& __is,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6599:63: error: template argument 3 is invalid
+ 6599 |     getline(basic_istream<wchar_t>& __in, basic_string<wchar_t>& __str,
+      |                                                               ^
+/usr/include/c++/11/bits/basic_string.h:6599:5: error: template-id ‘getline<>’ for ‘std::basic_istream<wchar_t>& std::getline(std::basic_istream<wchar_t>&, int&, wchar_t)’ does not match any template declaration
+ 6599 |     getline(basic_istream<wchar_t>& __in, basic_string<wchar_t>& __str,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6586:5: note: candidates are: ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&)’
+ 6586 |     getline(basic_istream<_CharT, _Traits>&& __is,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6579:5: note:                 ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&, _CharT)’
+ 6579 |     getline(basic_istream<_CharT, _Traits>&& __is,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6571:5: note:                 ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&)’
+ 6571 |     getline(basic_istream<_CharT, _Traits>& __is,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6554:5: note:                 ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&, _CharT)’
+ 6554 |     getline(basic_istream<_CharT, _Traits>& __is,
+      |     ^~~~~~~
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.h: In function ‘int std::__cxx11::stoi(const string&, std::size_t*, int)’:
+/usr/include/c++/11/bits/basic_string.h:6620:69: error: request for member ‘c_str’ in ‘__str’, which is of non-class type ‘const string’ {aka ‘const int’}
+ 6620 |   { return __gnu_cxx::__stoa<long, int>(&std::strtol, "stoi", __str.c_str(),
+      |                                                                     ^~~~~
+/usr/include/c++/11/bits/basic_string.h: In function ‘long int std::__cxx11::stol(const string&, std::size_t*, int)’:
+/usr/include/c++/11/bits/basic_string.h:6625:58: error: request for member ‘c_str’ in ‘__str’, which is of non-class type ‘const string’ {aka ‘const int’}
+ 6625 |   { return __gnu_cxx::__stoa(&std::strtol, "stol", __str.c_str(),
+      |                                                          ^~~~~
+/usr/include/c++/11/bits/basic_string.h: In function ‘long unsigned int std::__cxx11::stoul(const string&, std::size_t*, int)’:
+/usr/include/c++/11/bits/basic_string.h:6630:60: error: request for member ‘c_str’ in ‘__str’, which is of non-class type ‘const string’ {aka ‘const int’}
+ 6630 |   { return __gnu_cxx::__stoa(&std::strtoul, "stoul", __str.c_str(),
+      |                                                            ^~~~~
+/usr/include/c++/11/bits/basic_string.h: In function ‘long long int std::__cxx11::stoll(const string&, std::size_t*, int)’:
+/usr/include/c++/11/bits/basic_string.h:6635:60: error: request for member ‘c_str’ in ‘__str’, which is of non-class type ‘const string’ {aka ‘const int’}
+ 6635 |   { return __gnu_cxx::__stoa(&std::strtoll, "stoll", __str.c_str(),
+      |                                                            ^~~~~
+/usr/include/c++/11/bits/basic_string.h: In function ‘long long unsigned int std::__cxx11::stoull(const string&, std::size_t*, int)’:
+/usr/include/c++/11/bits/basic_string.h:6640:62: error: request for member ‘c_str’ in ‘__str’, which is of non-class type ‘const string’ {aka ‘const int’}
+ 6640 |   { return __gnu_cxx::__stoa(&std::strtoull, "stoull", __str.c_str(),
+      |                                                              ^~~~~
+/usr/include/c++/11/bits/basic_string.h: In function ‘float std::__cxx11::stof(const string&, std::size_t*)’:
+/usr/include/c++/11/bits/basic_string.h:6646:58: error: request for member ‘c_str’ in ‘__str’, which is of non-class type ‘const string’ {aka ‘const int’}
+ 6646 |   { return __gnu_cxx::__stoa(&std::strtof, "stof", __str.c_str(), __idx); }
+      |                                                          ^~~~~
+/usr/include/c++/11/bits/basic_string.h: In function ‘double std::__cxx11::stod(const string&, std::size_t*)’:
+/usr/include/c++/11/bits/basic_string.h:6650:58: error: request for member ‘c_str’ in ‘__str’, which is of non-class type ‘const string’ {aka ‘const int’}
+ 6650 |   { return __gnu_cxx::__stoa(&std::strtod, "stod", __str.c_str(), __idx); }
+      |                                                          ^~~~~
+/usr/include/c++/11/bits/basic_string.h: In function ‘long double std::__cxx11::stold(const string&, std::size_t*)’:
+/usr/include/c++/11/bits/basic_string.h:6654:60: error: request for member ‘c_str’ in ‘__str’, which is of non-class type ‘const string’ {aka ‘const int’}
+ 6654 |   { return __gnu_cxx::__stoa(&std::strtold, "stold", __str.c_str(), __idx); }
+      |                                                            ^~~~~
+/usr/include/c++/11/bits/basic_string.h: In function ‘std::string std::__cxx11::to_string(int)’:
+/usr/include/c++/11/bits/basic_string.h:6665:36: error: expression list treated as compound expression in initializer [-fpermissive]
+ 6665 |     string __str(__neg + __len, '-');
+      |                                    ^
+/usr/include/c++/11/bits/basic_string.h:6666:40: error: invalid types ‘std::string {aka int}[const bool]’ for array subscript
+ 6666 |     __detail::__to_chars_10_impl(&__str[__neg], __len, __uval);
+      |                                        ^
+/usr/include/c++/11/bits/basic_string.h: In function ‘std::string std::__cxx11::to_string(unsigned int)’:
+/usr/include/c++/11/bits/basic_string.h:6673:55: error: expression list treated as compound expression in initializer [-fpermissive]
+ 6673 |     string __str(__detail::__to_chars_len(__val), '\0');
+      |                                                       ^
+/usr/include/c++/11/bits/basic_string.h:6674:40: error: invalid types ‘std::string {aka int}[int]’ for array subscript
+ 6674 |     __detail::__to_chars_10_impl(&__str[0], __str.size(), __val);
+      |                                        ^
+/usr/include/c++/11/bits/basic_string.h:6674:51: error: request for member ‘size’ in ‘__str’, which is of non-class type ‘std::string’ {aka ‘int’}
+ 6674 |     __detail::__to_chars_10_impl(&__str[0], __str.size(), __val);
+      |                                                   ^~~~
+/usr/include/c++/11/bits/basic_string.h: In function ‘std::string std::__cxx11::to_string(long int)’:
+/usr/include/c++/11/bits/basic_string.h:6684:36: error: expression list treated as compound expression in initializer [-fpermissive]
+ 6684 |     string __str(__neg + __len, '-');
+      |                                    ^
+/usr/include/c++/11/bits/basic_string.h:6685:40: error: invalid types ‘std::string {aka int}[const bool]’ for array subscript
+ 6685 |     __detail::__to_chars_10_impl(&__str[__neg], __len, __uval);
+      |                                        ^
+/usr/include/c++/11/bits/basic_string.h: In function ‘std::string std::__cxx11::to_string(long unsigned int)’:
+/usr/include/c++/11/bits/basic_string.h:6692:55: error: expression list treated as compound expression in initializer [-fpermissive]
+ 6692 |     string __str(__detail::__to_chars_len(__val), '\0');
+      |                                                       ^
+/usr/include/c++/11/bits/basic_string.h:6693:40: error: invalid types ‘std::string {aka int}[int]’ for array subscript
+ 6693 |     __detail::__to_chars_10_impl(&__str[0], __str.size(), __val);
+      |                                        ^
+/usr/include/c++/11/bits/basic_string.h:6693:51: error: request for member ‘size’ in ‘__str’, which is of non-class type ‘std::string’ {aka ‘int’}
+ 6693 |     __detail::__to_chars_10_impl(&__str[0], __str.size(), __val);
+      |                                                   ^~~~
+/usr/include/c++/11/bits/basic_string.h: In function ‘std::string std::__cxx11::to_string(long long int)’:
+/usr/include/c++/11/bits/basic_string.h:6704:36: error: expression list treated as compound expression in initializer [-fpermissive]
+ 6704 |     string __str(__neg + __len, '-');
+      |                                    ^
+/usr/include/c++/11/bits/basic_string.h:6705:40: error: invalid types ‘std::string {aka int}[const bool]’ for array subscript
+ 6705 |     __detail::__to_chars_10_impl(&__str[__neg], __len, __uval);
+      |                                        ^
+/usr/include/c++/11/bits/basic_string.h: In function ‘std::string std::__cxx11::to_string(long long unsigned int)’:
+/usr/include/c++/11/bits/basic_string.h:6712:55: error: expression list treated as compound expression in initializer [-fpermissive]
+ 6712 |     string __str(__detail::__to_chars_len(__val), '\0');
+      |                                                       ^
+/usr/include/c++/11/bits/basic_string.h:6713:40: error: invalid types ‘std::string {aka int}[int]’ for array subscript
+ 6713 |     __detail::__to_chars_10_impl(&__str[0], __str.size(), __val);
+      |                                        ^
+/usr/include/c++/11/bits/basic_string.h:6713:51: error: request for member ‘size’ in ‘__str’, which is of non-class type ‘std::string’ {aka ‘int’}
+ 6713 |     __detail::__to_chars_10_impl(&__str[0], __str.size(), __val);
+      |                                                   ^~~~
+/usr/include/c++/11/bits/basic_string.h: At global scope:
+/usr/include/c++/11/bits/basic_string.h:6750:3: error: redefinition of ‘int std::__cxx11::stoi(const wstring&, std::size_t*, int)’
+ 6750 |   stoi(const wstring& __str, size_t* __idx = 0, int __base = 10)
+      |   ^~~~
+/usr/include/c++/11/bits/basic_string.h:6619:3: note: ‘int std::__cxx11::stoi(const string&, std::size_t*, int)’ previously defined here
+ 6619 |   stoi(const string& __str, size_t* __idx = 0, int __base = 10)
+      |   ^~~~
+/usr/include/c++/11/bits/basic_string.h: In function ‘int std::__cxx11::stoi(const wstring&, std::size_t*, int)’:
+/usr/include/c++/11/bits/basic_string.h:6751:69: error: request for member ‘c_str’ in ‘__str’, which is of non-class type ‘const wstring’ {aka ‘const int’}
+ 6751 |   { return __gnu_cxx::__stoa<long, int>(&std::wcstol, "stoi", __str.c_str(),
+      |                                                                     ^~~~~
+/usr/include/c++/11/bits/basic_string.h: At global scope:
+/usr/include/c++/11/bits/basic_string.h:6755:3: error: redefinition of ‘long int std::__cxx11::stol(const wstring&, std::size_t*, int)’
+ 6755 |   stol(const wstring& __str, size_t* __idx = 0, int __base = 10)
+      |   ^~~~
+/usr/include/c++/11/bits/basic_string.h:6624:3: note: ‘long int std::__cxx11::stol(const string&, std::size_t*, int)’ previously defined here
+ 6624 |   stol(const string& __str, size_t* __idx = 0, int __base = 10)
+      |   ^~~~
+/usr/include/c++/11/bits/basic_string.h: In function ‘long int std::__cxx11::stol(const wstring&, std::size_t*, int)’:
+/usr/include/c++/11/bits/basic_string.h:6756:58: error: request for member ‘c_str’ in ‘__str’, which is of non-class type ‘const wstring’ {aka ‘const int’}
+ 6756 |   { return __gnu_cxx::__stoa(&std::wcstol, "stol", __str.c_str(),
+      |                                                          ^~~~~
+/usr/include/c++/11/bits/basic_string.h: At global scope:
+/usr/include/c++/11/bits/basic_string.h:6760:3: error: redefinition of ‘long unsigned int std::__cxx11::stoul(const wstring&, std::size_t*, int)’
+ 6760 |   stoul(const wstring& __str, size_t* __idx = 0, int __base = 10)
+      |   ^~~~~
+/usr/include/c++/11/bits/basic_string.h:6629:3: note: ‘long unsigned int std::__cxx11::stoul(const string&, std::size_t*, int)’ previously defined here
+ 6629 |   stoul(const string& __str, size_t* __idx = 0, int __base = 10)
+      |   ^~~~~
+/usr/include/c++/11/bits/basic_string.h: In function ‘long unsigned int std::__cxx11::stoul(const wstring&, std::size_t*, int)’:
+/usr/include/c++/11/bits/basic_string.h:6761:60: error: request for member ‘c_str’ in ‘__str’, which is of non-class type ‘const wstring’ {aka ‘const int’}
+ 6761 |   { return __gnu_cxx::__stoa(&std::wcstoul, "stoul", __str.c_str(),
+      |                                                            ^~~~~
+/usr/include/c++/11/bits/basic_string.h: At global scope:
+/usr/include/c++/11/bits/basic_string.h:6765:3: error: redefinition of ‘long long int std::__cxx11::stoll(const wstring&, std::size_t*, int)’
+ 6765 |   stoll(const wstring& __str, size_t* __idx = 0, int __base = 10)
+      |   ^~~~~
+/usr/include/c++/11/bits/basic_string.h:6634:3: note: ‘long long int std::__cxx11::stoll(const string&, std::size_t*, int)’ previously defined here
+ 6634 |   stoll(const string& __str, size_t* __idx = 0, int __base = 10)
+      |   ^~~~~
+/usr/include/c++/11/bits/basic_string.h: In function ‘long long int std::__cxx11::stoll(const wstring&, std::size_t*, int)’:
+/usr/include/c++/11/bits/basic_string.h:6766:60: error: request for member ‘c_str’ in ‘__str’, which is of non-class type ‘const wstring’ {aka ‘const int’}
+ 6766 |   { return __gnu_cxx::__stoa(&std::wcstoll, "stoll", __str.c_str(),
+      |                                                            ^~~~~
+/usr/include/c++/11/bits/basic_string.h: At global scope:
+/usr/include/c++/11/bits/basic_string.h:6770:3: error: redefinition of ‘long long unsigned int std::__cxx11::stoull(const wstring&, std::size_t*, int)’
+ 6770 |   stoull(const wstring& __str, size_t* __idx = 0, int __base = 10)
+      |   ^~~~~~
+/usr/include/c++/11/bits/basic_string.h:6639:3: note: ‘long long unsigned int std::__cxx11::stoull(const string&, std::size_t*, int)’ previously defined here
+ 6639 |   stoull(const string& __str, size_t* __idx = 0, int __base = 10)
+      |   ^~~~~~
+/usr/include/c++/11/bits/basic_string.h: In function ‘long long unsigned int std::__cxx11::stoull(const wstring&, std::size_t*, int)’:
+/usr/include/c++/11/bits/basic_string.h:6771:62: error: request for member ‘c_str’ in ‘__str’, which is of non-class type ‘const wstring’ {aka ‘const int’}
+ 6771 |   { return __gnu_cxx::__stoa(&std::wcstoull, "stoull", __str.c_str(),
+      |                                                              ^~~~~
+/usr/include/c++/11/bits/basic_string.h: At global scope:
+/usr/include/c++/11/bits/basic_string.h:6776:3: error: redefinition of ‘float std::__cxx11::stof(const wstring&, std::size_t*)’
+ 6776 |   stof(const wstring& __str, size_t* __idx = 0)
+      |   ^~~~
+/usr/include/c++/11/bits/basic_string.h:6645:3: note: ‘float std::__cxx11::stof(const string&, std::size_t*)’ previously defined here
+ 6645 |   stof(const string& __str, size_t* __idx = 0)
+      |   ^~~~
+/usr/include/c++/11/bits/basic_string.h: In function ‘float std::__cxx11::stof(const wstring&, std::size_t*)’:
+/usr/include/c++/11/bits/basic_string.h:6777:58: error: request for member ‘c_str’ in ‘__str’, which is of non-class type ‘const wstring’ {aka ‘const int’}
+ 6777 |   { return __gnu_cxx::__stoa(&std::wcstof, "stof", __str.c_str(), __idx); }
+      |                                                          ^~~~~
+/usr/include/c++/11/bits/basic_string.h: At global scope:
+/usr/include/c++/11/bits/basic_string.h:6780:3: error: redefinition of ‘double std::__cxx11::stod(const wstring&, std::size_t*)’
+ 6780 |   stod(const wstring& __str, size_t* __idx = 0)
+      |   ^~~~
+/usr/include/c++/11/bits/basic_string.h:6649:3: note: ‘double std::__cxx11::stod(const string&, std::size_t*)’ previously defined here
+ 6649 |   stod(const string& __str, size_t* __idx = 0)
+      |   ^~~~
+/usr/include/c++/11/bits/basic_string.h: In function ‘double std::__cxx11::stod(const wstring&, std::size_t*)’:
+/usr/include/c++/11/bits/basic_string.h:6781:58: error: request for member ‘c_str’ in ‘__str’, which is of non-class type ‘const wstring’ {aka ‘const int’}
+ 6781 |   { return __gnu_cxx::__stoa(&std::wcstod, "stod", __str.c_str(), __idx); }
+      |                                                          ^~~~~
+/usr/include/c++/11/bits/basic_string.h: At global scope:
+/usr/include/c++/11/bits/basic_string.h:6784:3: error: redefinition of ‘long double std::__cxx11::stold(const wstring&, std::size_t*)’
+ 6784 |   stold(const wstring& __str, size_t* __idx = 0)
+      |   ^~~~~
+/usr/include/c++/11/bits/basic_string.h:6653:3: note: ‘long double std::__cxx11::stold(const string&, std::size_t*)’ previously defined here
+ 6653 |   stold(const string& __str, size_t* __idx = 0)
+      |   ^~~~~
+/usr/include/c++/11/bits/basic_string.h: In function ‘long double std::__cxx11::stold(const wstring&, std::size_t*)’:
+/usr/include/c++/11/bits/basic_string.h:6785:60: error: request for member ‘c_str’ in ‘__str’, which is of non-class type ‘const wstring’ {aka ‘const int’}
+ 6785 |   { return __gnu_cxx::__stoa(&std::wcstold, "stold", __str.c_str(), __idx); }
+      |                                                            ^~~~~
+/usr/include/c++/11/bits/basic_string.h: At global scope:
+/usr/include/c++/11/bits/basic_string.h:6871:12: error: redefinition of ‘struct std::hash<int>’
+ 6871 |     struct hash<string>
+      |            ^~~~~~~~~~~~
+In file included from /usr/include/c++/11/string_view:42,
+                 from /usr/include/c++/11/bits/basic_string.h:48,
+                 from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/functional_hash.h:154:3: note: previous definition of ‘struct std::hash<int>’
+  154 |   _Cxx_hashtable_define_trivial_hash(int)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.h:6886:12: error: redefinition of ‘struct std::hash<int>’
+ 6886 |     struct hash<wstring>
+      |            ^~~~~~~~~~~~~
+In file included from /usr/include/c++/11/string_view:42,
+                 from /usr/include/c++/11/bits/basic_string.h:48,
+                 from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/functional_hash.h:154:3: note: previous definition of ‘struct std::hash<int>’
+  154 |   _Cxx_hashtable_define_trivial_hash(int)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.h:6896:12: error: redefinition of ‘struct std::__is_fast_hash<std::hash<int> >’
+ 6896 |     struct __is_fast_hash<hash<wstring>> : std::false_type
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6880:12: note: previous definition of ‘struct std::__is_fast_hash<std::hash<int> >’
+ 6880 |     struct __is_fast_hash<hash<string>> : std::false_type
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6920:12: error: redefinition of ‘struct std::hash<int>’
+ 6920 |     struct hash<u16string>
+      |            ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/string_view:42,
+                 from /usr/include/c++/11/bits/basic_string.h:48,
+                 from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/functional_hash.h:154:3: note: previous definition of ‘struct std::hash<int>’
+  154 |   _Cxx_hashtable_define_trivial_hash(int)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.h:6930:12: error: redefinition of ‘struct std::__is_fast_hash<std::hash<int> >’
+ 6930 |     struct __is_fast_hash<hash<u16string>> : std::false_type
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6880:12: note: previous definition of ‘struct std::__is_fast_hash<std::hash<int> >’
+ 6880 |     struct __is_fast_hash<hash<string>> : std::false_type
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6935:12: error: redefinition of ‘struct std::hash<int>’
+ 6935 |     struct hash<u32string>
+      |            ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/string_view:42,
+                 from /usr/include/c++/11/bits/basic_string.h:48,
+                 from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/functional_hash.h:154:3: note: previous definition of ‘struct std::hash<int>’
+  154 |   _Cxx_hashtable_define_trivial_hash(int)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.h:6945:12: error: redefinition of ‘struct std::__is_fast_hash<std::hash<int> >’
+ 6945 |     struct __is_fast_hash<hash<u32string>> : std::false_type
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6880:12: note: previous definition of ‘struct std::__is_fast_hash<std::hash<int> >’
+ 6880 |     struct __is_fast_hash<hash<string>> : std::false_type
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6959:29: error: template argument 3 is invalid
+ 6959 |     inline basic_string<char>
+      |                             ^
+/usr/include/c++/11/bits/basic_string.h: In function ‘int std::literals::string_literals::operator""s(const char*, std::size_t)’:
+/usr/include/c++/11/bits/basic_string.h:6961:31: error: template argument 3 is invalid
+ 6961 |     { return basic_string<char>{__str, __len}; }
+      |                               ^
+/usr/include/c++/11/bits/basic_string.h: At global scope:
+/usr/include/c++/11/bits/basic_string.h:6965:32: error: template argument 3 is invalid
+ 6965 |     inline basic_string<wchar_t>
+      |                                ^
+/usr/include/c++/11/bits/basic_string.h: In function ‘int std::literals::string_literals::operator""s(const wchar_t*, std::size_t)’:
+/usr/include/c++/11/bits/basic_string.h:6967:34: error: template argument 3 is invalid
+ 6967 |     { return basic_string<wchar_t>{__str, __len}; }
+      |                                  ^
+/usr/include/c++/11/bits/basic_string.h: At global scope:
+/usr/include/c++/11/bits/basic_string.h:6978:33: error: template argument 3 is invalid
+ 6978 |     inline basic_string<char16_t>
+      |                                 ^
+/usr/include/c++/11/bits/basic_string.h: In function ‘int std::literals::string_literals::operator""s(const char16_t*, std::size_t)’:
+/usr/include/c++/11/bits/basic_string.h:6980:35: error: template argument 3 is invalid
+ 6980 |     { return basic_string<char16_t>{__str, __len}; }
+      |                                   ^
+/usr/include/c++/11/bits/basic_string.h: At global scope:
+/usr/include/c++/11/bits/basic_string.h:6983:33: error: template argument 3 is invalid
+ 6983 |     inline basic_string<char32_t>
+      |                                 ^
+/usr/include/c++/11/bits/basic_string.h: In function ‘int std::literals::string_literals::operator""s(const char32_t*, std::size_t)’:
+/usr/include/c++/11/bits/basic_string.h:6985:35: error: template argument 3 is invalid
+ 6985 |     { return basic_string<char32_t>{__str, __len}; }
+      |                                   ^
+In file included from /usr/include/c++/11/string:56,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.tcc: At global scope:
+/usr/include/c++/11/bits/basic_string.tcc:1627:42: error: template argument 3 is invalid
+ 1627 |   extern template class basic_string<char>;
+      |                                          ^
+/usr/include/c++/11/bits/basic_string.tcc:1637:5: error: template-id ‘operator>><>’ for ‘std::basic_istream<char>& std::operator>>(std::basic_istream<char>&, std::string&)’ does not match any template declaration
+ 1637 |     operator>>(basic_istream<char>&, string&);
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/basic_string.tcc:1485:5: note: candidates are: ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::operator>>(std::basic_istream<_CharT, _Traits>&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&)’
+ 1485 |     operator>>(basic_istream<_CharT, _Traits>& __in,
+      |     ^~~~~~~~
+In file included from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:1:
+/usr/include/c++/11/cstddef:132:5: note:                 ‘template<class _IntegerType> constexpr std::__byte_op_t<_IntegerType> std::operator>>(std::byte, _IntegerType)’
+  132 |     operator>>(byte __b, _IntegerType __shift) noexcept
+      |     ^~~~~~~~
+In file included from /usr/include/c++/11/string:56,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.tcc:1640:5: error: template-id ‘operator<< <>’ for ‘std::basic_ostream<char>& std::operator<<(std::basic_ostream<char>&, const string&)’ does not match any template declaration
+ 1640 |     operator<<(basic_ostream<char>&, const string&);
+      |     ^~~~~~~~
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.h:6531:5: note: candidates are: ‘template<class _CharT, class _Traits, class _Alloc> std::basic_ostream<_CharT, _Traits>& std::operator<<(std::basic_ostream<_CharT, _Traits>&, const std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&)’
+ 6531 |     operator<<(basic_ostream<_CharT, _Traits>& __os,
+      |     ^~~~~~~~
+In file included from /usr/include/c++/11/bits/basic_string.h:48,
+                 from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/string_view:667:5: note:                 ‘template<class _CharT, class _Traits> std::basic_ostream<_CharT, _Traits>& std::operator<<(std::basic_ostream<_CharT, _Traits>&, std::basic_string_view<_CharT, _Traits>)’
+  667 |     operator<<(basic_ostream<_CharT, _Traits>& __os,
+      |     ^~~~~~~~
+In file included from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:1:
+/usr/include/c++/11/cstddef:126:5: note:                 ‘template<class _IntegerType> constexpr std::__byte_op_t<_IntegerType> std::operator<<(std::byte, _IntegerType)’
+  126 |     operator<<(byte __b, _IntegerType __shift) noexcept
+      |     ^~~~~~~~
+In file included from /usr/include/c++/11/string:56,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.tcc:1643:5: error: template-id ‘getline<>’ for ‘std::basic_istream<char>& std::getline(std::basic_istream<char>&, std::string&, char)’ does not match any template declaration
+ 1643 |     getline(basic_istream<char>&, string&, char);
+      |     ^~~~~~~
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.h:6586:5: note: candidates are: ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&)’
+ 6586 |     getline(basic_istream<_CharT, _Traits>&& __is,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6579:5: note:                 ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&, _CharT)’
+ 6579 |     getline(basic_istream<_CharT, _Traits>&& __is,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6571:5: note:                 ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&)’
+ 6571 |     getline(basic_istream<_CharT, _Traits>& __is,
+      |     ^~~~~~~
+In file included from /usr/include/c++/11/string:56,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.tcc:1557:5: note:                 ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&, _CharT)’
+ 1557 |     getline(basic_istream<_CharT, _Traits>& __in,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.tcc:1646:5: error: template-id ‘getline<>’ for ‘std::basic_istream<char>& std::getline(std::basic_istream<char>&, std::string&)’ does not match any template declaration
+ 1646 |     getline(basic_istream<char>&, string&);
+      |     ^~~~~~~
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.h:6586:5: note: candidates are: ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&)’
+ 6586 |     getline(basic_istream<_CharT, _Traits>&& __is,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6579:5: note:                 ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&, _CharT)’
+ 6579 |     getline(basic_istream<_CharT, _Traits>&& __is,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6571:5: note:                 ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&)’
+ 6571 |     getline(basic_istream<_CharT, _Traits>& __is,
+      |     ^~~~~~~
+In file included from /usr/include/c++/11/string:56,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.tcc:1557:5: note:                 ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&, _CharT)’
+ 1557 |     getline(basic_istream<_CharT, _Traits>& __in,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.tcc:1650:45: error: template argument 3 is invalid
+ 1650 |   extern template class basic_string<wchar_t>;
+      |                                             ^
+/usr/include/c++/11/bits/basic_string.tcc:1658:5: error: template-id ‘operator>><>’ for ‘std::basic_istream<wchar_t>& std::operator>>(std::basic_istream<wchar_t>&, std::wstring&)’ does not match any template declaration
+ 1658 |     operator>>(basic_istream<wchar_t>&, wstring&);
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/basic_string.tcc:1485:5: note: candidates are: ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::operator>>(std::basic_istream<_CharT, _Traits>&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&)’
+ 1485 |     operator>>(basic_istream<_CharT, _Traits>& __in,
+      |     ^~~~~~~~
+In file included from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:1:
+/usr/include/c++/11/cstddef:132:5: note:                 ‘template<class _IntegerType> constexpr std::__byte_op_t<_IntegerType> std::operator>>(std::byte, _IntegerType)’
+  132 |     operator>>(byte __b, _IntegerType __shift) noexcept
+      |     ^~~~~~~~
+In file included from /usr/include/c++/11/string:56,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.tcc:1661:5: error: template-id ‘operator<< <>’ for ‘std::basic_ostream<wchar_t>& std::operator<<(std::basic_ostream<wchar_t>&, const wstring&)’ does not match any template declaration
+ 1661 |     operator<<(basic_ostream<wchar_t>&, const wstring&);
+      |     ^~~~~~~~
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.h:6531:5: note: candidates are: ‘template<class _CharT, class _Traits, class _Alloc> std::basic_ostream<_CharT, _Traits>& std::operator<<(std::basic_ostream<_CharT, _Traits>&, const std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&)’
+ 6531 |     operator<<(basic_ostream<_CharT, _Traits>& __os,
+      |     ^~~~~~~~
+In file included from /usr/include/c++/11/bits/basic_string.h:48,
+                 from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/string_view:667:5: note:                 ‘template<class _CharT, class _Traits> std::basic_ostream<_CharT, _Traits>& std::operator<<(std::basic_ostream<_CharT, _Traits>&, std::basic_string_view<_CharT, _Traits>)’
+  667 |     operator<<(basic_ostream<_CharT, _Traits>& __os,
+      |     ^~~~~~~~
+In file included from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:1:
+/usr/include/c++/11/cstddef:126:5: note:                 ‘template<class _IntegerType> constexpr std::__byte_op_t<_IntegerType> std::operator<<(std::byte, _IntegerType)’
+  126 |     operator<<(byte __b, _IntegerType __shift) noexcept
+      |     ^~~~~~~~
+In file included from /usr/include/c++/11/string:56,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.tcc:1664:5: error: template-id ‘getline<>’ for ‘std::basic_istream<wchar_t>& std::getline(std::basic_istream<wchar_t>&, std::wstring&, wchar_t)’ does not match any template declaration
+ 1664 |     getline(basic_istream<wchar_t>&, wstring&, wchar_t);
+      |     ^~~~~~~
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.h:6586:5: note: candidates are: ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&)’
+ 6586 |     getline(basic_istream<_CharT, _Traits>&& __is,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6579:5: note:                 ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&, _CharT)’
+ 6579 |     getline(basic_istream<_CharT, _Traits>&& __is,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6571:5: note:                 ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&)’
+ 6571 |     getline(basic_istream<_CharT, _Traits>& __is,
+      |     ^~~~~~~
+In file included from /usr/include/c++/11/string:56,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.tcc:1557:5: note:                 ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&, _CharT)’
+ 1557 |     getline(basic_istream<_CharT, _Traits>& __in,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.tcc:1667:5: error: template-id ‘getline<>’ for ‘std::basic_istream<wchar_t>& std::getline(std::basic_istream<wchar_t>&, std::wstring&)’ does not match any template declaration
+ 1667 |     getline(basic_istream<wchar_t>&, wstring&);
+      |     ^~~~~~~
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.h:6586:5: note: candidates are: ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&)’
+ 6586 |     getline(basic_istream<_CharT, _Traits>&& __is,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6579:5: note:                 ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&, _CharT)’
+ 6579 |     getline(basic_istream<_CharT, _Traits>&& __is,
+      |     ^~~~~~~
+/usr/include/c++/11/bits/basic_string.h:6571:5: note:                 ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&)’
+ 6571 |     getline(basic_istream<_CharT, _Traits>& __is,
+      |     ^~~~~~~
+In file included from /usr/include/c++/11/string:56,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/basic_string.tcc:1557:5: note:                 ‘template<class _CharT, class _Traits, class _Alloc> std::basic_istream<_CharT, _Traits>& std::getline(std::basic_istream<_CharT, _Traits>&, std::__cxx11::basic_string<_CharT, _Traits, _Allocator>&, _CharT)’
+ 1557 |     getline(basic_istream<_CharT, _Traits>& __in,
+      |     ^~~~~~~
+In file included from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/locale_classes.h: In constructor ‘std::locale::locale(const string&)’:
+/usr/include/c++/11/bits/locale_classes.h:163:49: error: request for member ‘c_str’ in ‘__s’, which is of non-class type ‘const string’ {aka ‘const int’}
+  163 |     locale(const std::string& __s) : locale(__s.c_str()) { }
+      |                                                 ^~~~~
+/usr/include/c++/11/bits/locale_classes.h: In constructor ‘std::locale::locale(const std::locale&, const string&, std::locale::category)’:
+/usr/include/c++/11/bits/locale_classes.h:178:26: error: request for member ‘c_str’ in ‘__s’, which is of non-class type ‘const string’ {aka ‘const int’}
+  178 |     : locale(__base, __s.c_str(), __cat) { }
+      |                          ^~~~~
+/usr/include/c++/11/bits/locale_classes.h: At global scope:
+/usr/include/c++/11/bits/locale_classes.h:655:34: error: template argument 3 is invalid
+  655 |       typedef basic_string<_CharT>      string_type;
+      |                                  ^
+/usr/include/c++/11/bits/locale_classes.h:828:34: error: template argument 3 is invalid
+  828 |       typedef basic_string<_CharT> string_type;
+      |                                  ^
+/usr/include/c++/11/bits/locale_classes.h: In constructor ‘std::__cxx11::collate_byname<_CharT>::collate_byname(const string&, std::size_t)’:
+/usr/include/c++/11/bits/locale_classes.h:846:28: error: request for member ‘c_str’ in ‘__s’, which is of non-class type ‘const string’ {aka ‘const int’}
+  846 |       : collate_byname(__s.c_str(), __refs) { }
+      |                            ^~~~~
+In file included from /usr/include/c++/11/bits/locale_classes.h:857,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/locale_classes.tcc: In member function ‘virtual int std::__cxx11::collate<_CharT>::do_compare(const _CharT*, const _CharT*, const _CharT*, const _CharT*) const’:
+/usr/include/c++/11/bits/locale_classes.tcc:166:43: error: expression list treated as compound expression in initializer [-fpermissive]
+  166 |       const string_type __one(__lo1, __hi1);
+      |                                           ^
+/usr/include/c++/11/bits/locale_classes.tcc:167:43: error: expression list treated as compound expression in initializer [-fpermissive]
+  167 |       const string_type __two(__lo2, __hi2);
+      |                                           ^
+/usr/include/c++/11/bits/locale_classes.tcc:169:33: error: request for member ‘c_str’ in ‘__one’, which is of non-class type ‘const string_type’ {aka ‘const int’}
+  169 |       const _CharT* __p = __one.c_str();
+      |                                 ^~~~~
+/usr/include/c++/11/bits/locale_classes.tcc:170:36: error: request for member ‘data’ in ‘__one’, which is of non-class type ‘const string_type’ {aka ‘const int’}
+  170 |       const _CharT* __pend = __one.data() + __one.length();
+      |                                    ^~~~
+/usr/include/c++/11/bits/locale_classes.tcc:170:51: error: request for member ‘length’ in ‘__one’, which is of non-class type ‘const string_type’ {aka ‘const int’}
+  170 |       const _CharT* __pend = __one.data() + __one.length();
+      |                                                   ^~~~~~
+/usr/include/c++/11/bits/locale_classes.tcc:171:33: error: request for member ‘c_str’ in ‘__two’, which is of non-class type ‘const string_type’ {aka ‘const int’}
+  171 |       const _CharT* __q = __two.c_str();
+      |                                 ^~~~~
+/usr/include/c++/11/bits/locale_classes.tcc:172:36: error: request for member ‘data’ in ‘__two’, which is of non-class type ‘const string_type’ {aka ‘const int’}
+  172 |       const _CharT* __qend = __two.data() + __two.length();
+      |                                    ^~~~
+/usr/include/c++/11/bits/locale_classes.tcc:172:51: error: request for member ‘length’ in ‘__two’, which is of non-class type ‘const string_type’ {aka ‘const int’}
+  172 |       const _CharT* __qend = __two.data() + __two.length();
+      |                                                   ^~~~~~
+/usr/include/c++/11/bits/locale_classes.tcc: In member function ‘virtual std::__cxx11::collate<_CharT>::string_type std::__cxx11::collate<_CharT>::do_transform(const _CharT*, const _CharT*) const’:
+/usr/include/c++/11/bits/locale_classes.tcc:205:41: error: expression list treated as compound expression in initializer [-fpermissive]
+  205 |       const string_type __str(__lo, __hi);
+      |                                         ^
+/usr/include/c++/11/bits/locale_classes.tcc:207:33: error: request for member ‘c_str’ in ‘__str’, which is of non-class type ‘const string_type’ {aka ‘const int’}
+  207 |       const _CharT* __p = __str.c_str();
+      |                                 ^~~~~
+/usr/include/c++/11/bits/locale_classes.tcc:208:36: error: request for member ‘data’ in ‘__str’, which is of non-class type ‘const string_type’ {aka ‘const int’}
+  208 |       const _CharT* __pend = __str.data() + __str.length();
+      |                                    ^~~~
+/usr/include/c++/11/bits/locale_classes.tcc:208:51: error: request for member ‘length’ in ‘__str’, which is of non-class type ‘const string_type’ {aka ‘const int’}
+  208 |       const _CharT* __pend = __str.data() + __str.length();
+      |                                                   ^~~~~~
+/usr/include/c++/11/bits/locale_classes.tcc:233:21: error: request for member ‘append’ in ‘__ret’, which is of non-class type ‘std::__cxx11::collate<_CharT>::string_type’ {aka ‘int’}
+  233 |               __ret.append(__c, __res);
+      |                     ^~~~~~
+/usr/include/c++/11/bits/locale_classes.tcc:239:21: error: request for member ‘push_back’ in ‘__ret’, which is of non-class type ‘std::__cxx11::collate<_CharT>::string_type’ {aka ‘int’}
+  239 |               __ret.push_back(_CharT());
+      |                     ^~~~~~~~~
+In file included from /usr/include/c++/11/system_error:41,
+                 from /usr/include/c++/11/bits/ios_base.h:46,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/stdexcept: At global scope:
+/usr/include/c++/11/stdexcept:67:28: error: template argument 3 is invalid
+   67 |   typedef basic_string<char> __sso_string;
+      |                            ^
+In file included from /usr/include/c++/11/bits/ios_base.h:46,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/system_error: In constructor ‘std::system_error::system_error(std::error_code, const char*)’:
+/usr/include/c++/11/system_error:459:28: error: invalid operands of types ‘const char*’ and ‘const char*’ to binary ‘operator+’
+  459 |     : runtime_error(__what + (": " + __ec.message())), _M_code(__ec) { }
+      |                     ~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~
+      |                     |              |
+      |                     const char*    const char*
+In file included from /usr/include/c++/11/bits/basic_ios.h:37,
+                 from /usr/include/c++/11/ios:44,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/locale_facets.h: In constructor ‘std::ctype_byname<_CharT>::ctype_byname(const string&, std::size_t)’:
+/usr/include/c++/11/bits/locale_facets.h:1492:26: error: request for member ‘c_str’ in ‘__s’, which is of non-class type ‘const string’ {aka ‘const int’}
+ 1492 |       : ctype_byname(__s.c_str(), __refs) { }
+      |                          ^~~~~
+In file included from /usr/include/c++/11/bits/basic_ios.h:37,
+                 from /usr/include/c++/11/ios:44,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/locale_facets.h: At global scope:
+/usr/include/c++/11/bits/locale_facets.h:1680:34: error: template argument 3 is invalid
+ 1680 |       typedef basic_string<_CharT>      string_type;
+      |                                  ^
+/usr/include/c++/11/bits/locale_facets.h:1910:34: error: template argument 3 is invalid
+ 1910 |       typedef basic_string<_CharT>      string_type;
+      |                                  ^
+/usr/include/c++/11/bits/locale_facets.h: In constructor ‘std::__cxx11::numpunct_byname<_CharT>::numpunct_byname(const string&, std::size_t)’:
+/usr/include/c++/11/bits/locale_facets.h:1929:29: error: request for member ‘c_str’ in ‘__s’, which is of non-class type ‘const string’ {aka ‘const int’}
+ 1929 |       : numpunct_byname(__s.c_str(), __refs) { }
+      |                             ^~~~~
+In file included from /usr/include/c++/11/bits/locale_facets.h:2682,
+                 from /usr/include/c++/11/bits/basic_ios.h:37,
+                 from /usr/include/c++/11/ios:44,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/locale_facets.tcc: In member function ‘void std::__numpunct_cache<_CharT>::_M_cache(const std::locale&)’:
+/usr/include/c++/11/bits/locale_facets.tcc:88:34: error: request for member ‘size’ in ‘__g’, which is of non-class type ‘const string’ {aka ‘const int’}
+   88 |           _M_grouping_size = __g.size();
+      |                                  ^~~~
+/usr/include/c++/11/bits/locale_facets.tcc:90:15: error: request for member ‘copy’ in ‘__g’, which is of non-class type ‘const string’ {aka ‘const int’}
+   90 |           __g.copy(__grouping, _M_grouping_size);
+      |               ^~~~
+/usr/include/c++/11/bits/locale_facets.tcc:96:36: error: template argument 3 is invalid
+   96 |           const basic_string<_CharT>& __tn = __np.truename();
+      |                                    ^
+/usr/include/c++/11/bits/locale_facets.tcc:97:35: error: request for member ‘size’ in ‘__tn’, which is of non-class type ‘const int’
+   97 |           _M_truename_size = __tn.size();
+      |                                   ^~~~
+/usr/include/c++/11/bits/locale_facets.tcc:99:16: error: request for member ‘copy’ in ‘__tn’, which is of non-class type ‘const int’
+   99 |           __tn.copy(__truename, _M_truename_size);
+      |                ^~~~
+/usr/include/c++/11/bits/locale_facets.tcc:101:36: error: template argument 3 is invalid
+  101 |           const basic_string<_CharT>& __fn = __np.falsename();
+      |                                    ^
+/usr/include/c++/11/bits/locale_facets.tcc:102:36: error: request for member ‘size’ in ‘__fn’, which is of non-class type ‘const int’
+  102 |           _M_falsename_size = __fn.size();
+      |                                    ^~~~
+/usr/include/c++/11/bits/locale_facets.tcc:104:16: error: request for member ‘copy’ in ‘__fn’, which is of non-class type ‘const int’
+  104 |           __fn.copy(__falsename, _M_falsename_size);
+      |                ^~~~
+/usr/include/c++/11/bits/locale_facets.tcc: In member function ‘_InIter std::num_get<_CharT, _InIter>::_M_extract_float(_InIter, _InIter, std::ios_base&, std::ios_base::iostate&, std::string&) const’:
+/usr/include/c++/11/bits/locale_facets.tcc:211:26: error: request for member ‘reserve’ in ‘__found_grouping’, which is of non-class type ‘std::string’ {aka ‘int’}
+  211 |         __found_grouping.reserve(32);
+      |                          ^~~~~~~
+/usr/include/c++/11/bits/locale_facets.tcc:282:32: error: request for member ‘clear’ in ‘__xtrc’, which is of non-class type ‘std::string’ {aka ‘int’}
+  282 |                         __xtrc.clear();
+      |                                ^~~~~
+/usr/include/c++/11/bits/locale_facets.tcc:296:42: error: request for member ‘size’ in ‘__found_grouping’, which is of non-class type ‘std::string’ {aka ‘int’}
+  296 |                     if (__found_grouping.size())
+      |                                          ^~~~
+/usr/include/c++/11/bits/locale_facets.tcc:319:42: error: request for member ‘size’ in ‘__found_grouping’, which is of non-class type ‘std::string’ {aka ‘int’}
+  319 |                     if (__found_grouping.size() && !__found_dec)
+      |                                          ^~~~
+/usr/include/c++/11/bits/locale_facets.tcc:355:28: error: request for member ‘size’ in ‘__found_grouping’, which is of non-class type ‘std::string’ {aka ‘int’}
+  355 |       if (__found_grouping.size())
+      |                            ^~~~
+/usr/include/c++/11/bits/locale_facets.tcc: In member function ‘_InIter std::num_get<_CharT, _InIter>::_M_extract_int(_InIter, _InIter, std::ios_base&, std::ios_base::iostate&, _ValueT&) const’:
+/usr/include/c++/11/bits/locale_facets.tcc:469:28: error: request for member ‘reserve’ in ‘__found_grouping’, which is of non-class type ‘std::string’ {aka ‘int’}
+  469 |           __found_grouping.reserve(32);
+      |                            ^~~~~~~
+/usr/include/c++/11/bits/locale_facets.tcc:555:30: error: request for member ‘size’ in ‘__found_grouping’, which is of non-class type ‘std::string’ {aka ‘int’}
+  555 |         if (__found_grouping.size())
+      |                              ^~~~
+/usr/include/c++/11/bits/locale_facets.tcc:568:63: error: request for member ‘size’ in ‘__found_grouping’, which is of non-class type ‘std::string’ {aka ‘int’}
+  568 |         if ((!__sep_pos && !__found_zero && !__found_grouping.size())
+      |                                                               ^~~~
+/usr/include/c++/11/bits/locale_facets.tcc: In member function ‘virtual _InIter std::num_get<_CharT, _InIter>::do_get(std::num_get<_CharT, _InIter>::iter_type, std::num_get<_CharT, _InIter>::iter_type, std::ios_base&, std::ios_base::iostate&, float&) const’:
+/usr/include/c++/11/bits/locale_facets.tcc:695:14: error: request for member ‘reserve’ in ‘__xtrc’, which is of non-class type ‘std::string’ {aka ‘int’}
+  695 |       __xtrc.reserve(32);
+      |              ^~~~~~~
+/usr/include/c++/11/bits/locale_facets.tcc:697:34: error: request for member ‘c_str’ in ‘__xtrc’, which is of non-class type ‘std::string’ {aka ‘int’}
+  697 |       std::__convert_to_v(__xtrc.c_str(), __v, __err, _S_get_c_locale());
+      |                                  ^~~~~
+/usr/include/c++/11/bits/locale_facets.tcc: In member function ‘virtual _InIter std::num_get<_CharT, _InIter>::do_get(std::num_get<_CharT, _InIter>::iter_type, std::num_get<_CharT, _InIter>::iter_type, std::ios_base&, std::ios_base::iostate&, double&) const’:
+/usr/include/c++/11/bits/locale_facets.tcc:710:14: error: request for member ‘reserve’ in ‘__xtrc’, which is of non-class type ‘std::string’ {aka ‘int’}
+  710 |       __xtrc.reserve(32);
+      |              ^~~~~~~
+/usr/include/c++/11/bits/locale_facets.tcc:712:34: error: request for member ‘c_str’ in ‘__xtrc’, which is of non-class type ‘std::string’ {aka ‘int’}
+  712 |       std::__convert_to_v(__xtrc.c_str(), __v, __err, _S_get_c_locale());
+      |                                  ^~~~~
+/usr/include/c++/11/bits/locale_facets.tcc: In member function ‘virtual _InIter std::num_get<_CharT, _InIter>::do_get(std::num_get<_CharT, _InIter>::iter_type, std::num_get<_CharT, _InIter>::iter_type, std::ios_base&, std::ios_base::iostate&, long double&) const’:
+/usr/include/c++/11/bits/locale_facets.tcc:742:14: error: request for member ‘reserve’ in ‘__xtrc’, which is of non-class type ‘std::string’ {aka ‘int’}
+  742 |       __xtrc.reserve(32);
+      |              ^~~~~~~
+/usr/include/c++/11/bits/locale_facets.tcc:744:34: error: request for member ‘c_str’ in ‘__xtrc’, which is of non-class type ‘std::string’ {aka ‘int’}
+  744 |       std::__convert_to_v(__xtrc.c_str(), __v, __err, _S_get_c_locale());
+      |                                  ^~~~~
+In file included from /usr/include/c++/11/vector:66,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:10:
+/usr/include/c++/11/bits/stl_uninitialized.h: At global scope:
+/usr/include/c++/11/bits/stl_uninitialized.h:332:55: error: ‘std::allocator’ is not a template
+  332 |                            _ForwardIterator __result, allocator<_Tp>&)
+      |                                                       ^~~~~~~~~
+/usr/include/c++/11/bits/stl_uninitialized.h:381:44: error: ‘std::allocator’ is not a template
+  381 |                            const _Tp& __x, allocator<_Tp2>&)
+      |                                            ^~~~~~~~~
+/usr/include/c++/11/bits/stl_uninitialized.h:409:46: error: ‘std::allocator’ is not a template
+  409 |                              const _Tp& __x, allocator<_Tp2>&)
+      |                                              ^~~~~~~~~
+/usr/include/c++/11/bits/stl_uninitialized.h:671:31: error: ‘std::allocator’ is not a template
+  671 |                               allocator<_Tp>&)
+      |                               ^~~~~~~~~
+/usr/include/c++/11/bits/stl_uninitialized.h:703:33: error: ‘std::allocator’ is not a template
+  703 |                                 allocator<_Tp>&)
+      |                                 ^~~~~~~~~
+/usr/include/c++/11/bits/stl_uninitialized.h:1007:35: error: ‘std::allocator’ is not a template
+ 1007 |                    _Tp* __result, allocator<_Up>&) noexcept
+      |                                   ^~~~~~~~~
+In file included from /usr/include/c++/11/vector:67,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:10:
+/usr/include/c++/11/bits/stl_vector.h:388:44: error: ‘std::allocator’ is not a template
+  388 |   template<typename _Tp, typename _Alloc = std::allocator<_Tp> >
+      |                                            ^~~
+/usr/include/c++/11/bits/stl_vector.h:1873:34: error: ‘std::allocator’ is not a template
+ 1873 |            typename _Allocator = allocator<_ValT>,
+      |                                  ^~~~~~~~~
+In file included from /usr/include/c++/11/unordered_map:47,
+                 from /usr/include/c++/11/functional:61,
+                 from /usr/include/c++/11/pstl/glue_algorithm_defs.h:13,
+                 from /usr/include/c++/11/algorithm:74,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:11:
+/usr/include/c++/11/bits/unordered_map.h:46:30: error: ‘std::allocator’ is not a template
+   46 |            typename _Alloc = std::allocator<std::pair<const _Key, _Tp> >,
+      |                              ^~~
+/usr/include/c++/11/bits/unordered_map.h:63:30: error: ‘std::allocator’ is not a template
+   63 |            typename _Alloc = std::allocator<std::pair<const _Key, _Tp> >,
+      |                              ^~~
+/usr/include/c++/11/bits/unordered_map.h:101:30: error: ‘std::allocator’ is not a template
+  101 |            typename _Alloc = allocator<std::pair<const _Key, _Tp>>>
+      |                              ^~~~~~~~~
+/usr/include/c++/11/bits/unordered_map.h:1141:34: error: ‘std::allocator’ is not a template
+ 1141 |            typename _Allocator = allocator<__iter_to_alloc_t<_InputIterator>>,
+      |                                  ^~~~~~~~~
+In file included from /usr/include/c++/11/bits/hashtable.h:35,
+                 from /usr/include/c++/11/unordered_map:46,
+                 from /usr/include/c++/11/functional:61,
+                 from /usr/include/c++/11/pstl/glue_algorithm_defs.h:13,
+                 from /usr/include/c++/11/algorithm:74,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:11:
+/usr/include/c++/11/bits/hashtable_policy.h: In instantiation of ‘struct std::__detail::_Hashtable_alloc<std::allocator>’:
+/usr/include/c++/11/bits/hashtable_policy.h:811:13:   required from ‘struct std::__detail::_Insert_base<int, std::pair<const int, int>, std::allocator, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >’
+/usr/include/c++/11/bits/hashtable_policy.h:1004:12:   required from ‘struct std::__detail::_Insert<int, std::pair<const int, int>, std::allocator, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, false>’
+/usr/include/c++/11/bits/hashtable.h:180:11:   required from ‘class std::_Hashtable<int, std::pair<const int, int>, std::allocator, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >’
+/usr/include/c++/11/bits/unordered_map.h:105:18:   required from ‘class std::unordered_map<int, int>’
+/usr/include/c++/11/bits/unordered_map.h:1147:37:   required from here
+/usr/include/c++/11/bits/hashtable_policy.h:1812:13: error: ‘std::__detail::_Hashtable_alloc<std::allocator>::__node_type’ {aka ‘void’} is not a class, struct, or union type
+ 1812 |       using __value_alloc_traits = typename __node_alloc_traits::template
+      |             ^~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/unordered_map:46,
+                 from /usr/include/c++/11/functional:61,
+                 from /usr/include/c++/11/pstl/glue_algorithm_defs.h:13,
+                 from /usr/include/c++/11/algorithm:74,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:11:
+/usr/include/c++/11/bits/hashtable.h: In instantiation of ‘class std::_Hashtable<int, std::pair<const int, int>, std::allocator, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >’:
+/usr/include/c++/11/bits/unordered_map.h:105:18:   required from ‘class std::unordered_map<int, int>’
+/usr/include/c++/11/bits/unordered_map.h:1147:37:   required from here
+/usr/include/c++/11/bits/hashtable.h:204:21: error: static assertion failed: unordered container must have the same value_type as its allocator
+  204 |       static_assert(is_same<typename _Alloc::value_type, _Value>{},
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/hashtable.h:204:21: note: ‘std::is_same<void, std::pair<const int, int> >{}’ evaluates to false
+In file included from /usr/include/c++/11/unordered_map:47,
+                 from /usr/include/c++/11/functional:61,
+                 from /usr/include/c++/11/pstl/glue_algorithm_defs.h:13,
+                 from /usr/include/c++/11/algorithm:74,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:11:
+/usr/include/c++/11/bits/unordered_map.h:1155:34: error: ‘std::allocator’ is not a template
+ 1155 |            typename _Allocator = allocator<pair<const _Key, _Tp>>,
+      |                                  ^~~~~~~~~
+/usr/include/c++/11/bits/unordered_map.h:1244:30: error: ‘std::allocator’ is not a template
+ 1244 |            typename _Alloc = allocator<std::pair<const _Key, _Tp>>>
+      |                              ^~~~~~~~~
+/usr/include/c++/11/bits/unordered_map.h:2041:34: error: ‘std::allocator’ is not a template
+ 2041 |            typename _Allocator = allocator<__iter_to_alloc_t<_InputIterator>>,
+      |                                  ^~~~~~~~~
+In file included from /usr/include/c++/11/unordered_map:46,
+                 from /usr/include/c++/11/functional:61,
+                 from /usr/include/c++/11/pstl/glue_algorithm_defs.h:13,
+                 from /usr/include/c++/11/algorithm:74,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:11:
+/usr/include/c++/11/bits/hashtable.h: In instantiation of ‘class std::_Hashtable<int, std::pair<const int, int>, std::allocator, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, false> >’:
+/usr/include/c++/11/bits/unordered_map.h:1248:18:   required from ‘class std::unordered_multimap<int, int>’
+/usr/include/c++/11/bits/unordered_map.h:2047:38:   required from here
+/usr/include/c++/11/bits/hashtable.h:204:21: error: static assertion failed: unordered container must have the same value_type as its allocator
+  204 |       static_assert(is_same<typename _Alloc::value_type, _Value>{},
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/hashtable.h:204:21: note: ‘std::is_same<void, std::pair<const int, int> >{}’ evaluates to false
+In file included from /usr/include/c++/11/unordered_map:47,
+                 from /usr/include/c++/11/functional:61,
+                 from /usr/include/c++/11/pstl/glue_algorithm_defs.h:13,
+                 from /usr/include/c++/11/algorithm:74,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:11:
+/usr/include/c++/11/bits/unordered_map.h:2056:34: error: ‘std::allocator’ is not a template
+ 2056 |            typename _Allocator = allocator<pair<const _Key, _Tp>>,
+      |                                  ^~~~~~~~~
+In file included from /usr/include/c++/11/bits/basic_string.h:40,
+                 from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/ext/alloc_traits.h: In instantiation of ‘struct __gnu_cxx::__alloc_traits<std::allocator, void>’:
+/usr/include/c++/11/bits/stl_vector.h:87:21:   required from ‘struct std::_Vector_base<int, std::allocator>’
+/usr/include/c++/11/bits/stl_vector.h:389:11:   required from ‘class std::vector<int>’
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:17:25:   required from here
+/usr/include/c++/11/ext/alloc_traits.h:62:53: error: forming reference to void
+   62 |     typedef value_type&                             reference;
+      |                                                     ^~~~~~~~~
+/usr/include/c++/11/ext/alloc_traits.h:63:53: error: forming reference to void
+   63 |     typedef const value_type&                       const_reference;
+      |                                                     ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/vector:67,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:10:
+/usr/include/c++/11/bits/stl_vector.h: In instantiation of ‘class std::vector<int>’:
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:17:25:   required from here
+/usr/include/c++/11/bits/stl_vector.h:404:64: error: static assertion failed: std::vector must have the same value_type as its allocator
+  404 |       static_assert(is_same<typename _Alloc::value_type, _Tp>::value,
+      |                                                                ^~~~~
+/usr/include/c++/11/bits/stl_vector.h:404:64: note: ‘std::integral_constant<bool, false>::value’ evaluates to false
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp: In function ‘long long int count_triangles(int, int*, int*)’:
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:19:15: error: no match for ‘operator[]’ (operand types are ‘std::vector<int>’ and ‘int’)
+   19 |         degree[i] = row_offsets[i + 1] - row_offsets[i];
+      |               ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:38:25: error: no match for ‘operator[]’ (operand types are ‘std::vector<int>’ and ‘int’)
+   38 |         common_neighbors[i] = count;
+      |                         ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:45:37: error: no match for ‘operator[]’ (operand types are ‘std::vector<int>’ and ‘int’)
+   45 |                 if (common_neighbors[i] >= common_neighbors[j] && common_neighbors[j] >= common_neighbors[k]) {
+      |                                     ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:45:60: error: no match for ‘operator[]’ (operand types are ‘std::vector<int>’ and ‘int’)
+   45 |                 if (common_neighbors[i] >= common_neighbors[j] && common_neighbors[j] >= common_neighbors[k]) {
+      |                                                            ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:45:83: error: no match for ‘operator[]’ (operand types are ‘std::vector<int>’ and ‘int’)
+   45 |                 if (common_neighbors[i] >= common_neighbors[j] && common_neighbors[j] >= common_neighbors[k]) {
+      |                                                                                   ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:45:106: error: no match for ‘operator[]’ (operand types are ‘std::vector<int>’ and ‘int’)
+   45 |                 if (common_neighbors[i] >= common_neighbors[j] && common_neighbors[j] >= common_neighbors[k]) {
+      |                                                                                                          ^
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp: At global scope:
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:54:1: error: expected unqualified-id before ‘<’ token
+   54 | <jupyter_output>
+      | ^
+In file included from /usr/include/c++/11/bits/basic_string.h:6608,
+                 from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/ext/string_conversions.h: In instantiation of ‘_String __gnu_cxx::__to_xstring(int (*)(_CharT*, std::size_t, const _CharT*, __va_list_tag*), std::size_t, const _CharT*, ...) [with _String = int; _CharT = char; std::size_t = long unsigned int]’:
+/usr/include/c++/11/bits/basic_string.h:6725:43:   required from here
+/usr/include/c++/11/ext/string_conversions.h:115:14: error: expression list treated as compound expression in functional cast [-fpermissive]
+  115 |       return _String(__s, __s + __len);
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/ext/string_conversions.h:115:14: error: cast from ‘char*’ to ‘int’ loses precision [-fpermissive]
+/usr/include/c++/11/ext/string_conversions.h: In instantiation of ‘_String __gnu_cxx::__to_xstring(int (*)(_CharT*, std::size_t, const _CharT*, __va_list_tag*), std::size_t, const _CharT*, ...) [with _String = int; _CharT = wchar_t; std::size_t = long unsigned int]’:
+/usr/include/c++/11/bits/basic_string.h:6791:44:   required from here
+/usr/include/c++/11/ext/string_conversions.h:115:14: error: expression list treated as compound expression in functional cast [-fpermissive]
+/usr/include/c++/11/ext/string_conversions.h:115:14: error: cast from ‘wchar_t*’ to ‘int’ loses precision [-fpermissive]
+In file included from /usr/include/c++/11/vector:67,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:10:
+/usr/include/c++/11/bits/stl_vector.h: In instantiation of ‘std::_Vector_base<_Tp, _Alloc>::~_Vector_base() [with _Tp = int; _Alloc = std::allocator]’:
+/usr/include/c++/11/bits/stl_vector.h:511:47:   required from ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>::size_type, const allocator_type&) [with _Tp = int; _Alloc = std::allocator; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::allocator_type = std::allocator]’
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:17:25:   required from here
+/usr/include/c++/11/bits/stl_vector.h:336:49: error: invalid use of ‘void’
+  336 |                       _M_impl._M_end_of_storage - _M_impl._M_start);
+      |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/ext/alloc_traits.h:34,
+                 from /usr/include/c++/11/bits/basic_string.h:40,
+                 from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/alloc_traits.h: In instantiation of ‘void std::_Destroy(_ForwardIterator, _ForwardIterator, _Allocator&) [with _ForwardIterator = void*; _Allocator = std::allocator]’:
+/usr/include/c++/11/bits/stl_vector.h:680:15:   required from ‘std::vector<_Tp, _Alloc>::~vector() [with _Tp = int; _Alloc = std::allocator]’
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:17:25:   required from here
+/usr/include/c++/11/bits/alloc_traits.h:839:64: error: ‘void*’ is not a pointer-to-object type
+  839 |                                               std::__addressof(*__first));
+      |                                                                ^~~~~~~~
+In file included from /usr/include/c++/11/vector:67,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:10:
+/usr/include/c++/11/bits/stl_vector.h: In instantiation of ‘static std::vector<_Tp, _Alloc>::size_type std::vector<_Tp, _Alloc>::_S_max_size(const _Tp_alloc_type&) [with _Tp = int; _Alloc = std::allocator; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::_Tp_alloc_type = std::vector<int>::_Tp_alloc_type]’:
+/usr/include/c++/11/bits/stl_vector.h:1769:23:   required from ‘static std::vector<_Tp, _Alloc>::size_type std::vector<_Tp, _Alloc>::_S_check_init_len(std::vector<_Tp, _Alloc>::size_type, const allocator_type&) [with _Tp = int; _Alloc = std::allocator; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::allocator_type = std::allocator]’
+/usr/include/c++/11/bits/stl_vector.h:511:32:   required from ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>::size_type, const allocator_type&) [with _Tp = int; _Alloc = std::allocator; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::allocator_type = std::allocator]’
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:17:25:   required from here
+/usr/include/c++/11/bits/stl_vector.h:1783:58: error: use of deleted function ‘static std::allocator_traits<std::allocator>::size_type std::allocator_traits<std::allocator>::max_size(const allocator_type&)’
+ 1783 |         const size_t __allocmax = _Alloc_traits::max_size(__a);
+      |                                   ~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+In file included from /usr/include/c++/11/ext/alloc_traits.h:34,
+                 from /usr/include/c++/11/bits/basic_string.h:40,
+                 from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/alloc_traits.h:652:7: note: declared here
+  652 |       max_size(const allocator_type&) = delete;
+      |       ^~~~~~~~
+In file included from /usr/include/c++/11/vector:67,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:10:
+/usr/include/c++/11/bits/stl_vector.h: In instantiation of ‘void std::_Vector_base<_Tp, _Alloc>::_M_deallocate(std::_Vector_base<_Tp, _Alloc>::pointer, std::size_t) [with _Tp = int; _Alloc = std::allocator; std::_Vector_base<_Tp, _Alloc>::pointer = void*; std::size_t = long unsigned int]’:
+/usr/include/c++/11/bits/stl_vector.h:335:2:   required from ‘std::_Vector_base<_Tp, _Alloc>::~_Vector_base() [with _Tp = int; _Alloc = std::allocator]’
+/usr/include/c++/11/bits/stl_vector.h:511:47:   required from ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>::size_type, const allocator_type&) [with _Tp = int; _Alloc = std::allocator; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::allocator_type = std::allocator]’
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:17:25:   required from here
+/usr/include/c++/11/bits/stl_vector.h:354:26: error: use of deleted function ‘static void std::allocator_traits<std::allocator>::deallocate(std::allocator_traits<std::allocator>::allocator_type&, void*, std::allocator_traits<std::allocator>::size_type)’
+  354 |           _Tr::deallocate(_M_impl, __p, __n);
+      |           ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/ext/alloc_traits.h:34,
+                 from /usr/include/c++/11/bits/basic_string.h:40,
+                 from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/alloc_traits.h:618:7: note: declared here
+  618 |       deallocate(allocator_type&, void*, size_type) = delete;
+      |       ^~~~~~~~~~
+In file included from /usr/include/c++/11/vector:66,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:10:
+/usr/include/c++/11/bits/stl_uninitialized.h: In instantiation of ‘_ForwardIterator std::__uninitialized_default_n_a(_ForwardIterator, _Size, _Allocator&) [with _ForwardIterator = void*; _Size = long unsigned int; _Allocator = std::allocator]’:
+/usr/include/c++/11/bits/stl_vector.h:1606:36:   required from ‘void std::vector<_Tp, _Alloc>::_M_default_initialize(std::vector<_Tp, _Alloc>::size_type) [with _Tp = int; _Alloc = std::allocator; std::vector<_Tp, _Alloc>::size_type = long unsigned int]’
+/usr/include/c++/11/bits/stl_vector.h:512:9:   required from ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>::size_type, const allocator_type&) [with _Tp = int; _Alloc = std::allocator; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::allocator_type = std::allocator]’
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:17:25:   required from here
+/usr/include/c++/11/bits/stl_uninitialized.h:688:59: error: ‘void*’ is not a pointer-to-object type
+  688 |             __traits::construct(__alloc, std::__addressof(*__cur));
+      |                                                           ^~~~~~
+In file included from /usr/include/c++/11/vector:67,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:10:
+/usr/include/c++/11/bits/stl_vector.h: In instantiation of ‘std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = int; _Alloc = std::allocator; std::_Vector_base<_Tp, _Alloc>::pointer = void*; std::size_t = long unsigned int]’:
+/usr/include/c++/11/bits/stl_vector.h:361:33:   required from ‘void std::_Vector_base<_Tp, _Alloc>::_M_create_storage(std::size_t) [with _Tp = int; _Alloc = std::allocator; std::size_t = long unsigned int]’
+/usr/include/c++/11/bits/stl_vector.h:305:9:   required from ‘std::_Vector_base<_Tp, _Alloc>::_Vector_base(std::size_t, const allocator_type&) [with _Tp = int; _Alloc = std::allocator; std::size_t = long unsigned int; std::_Vector_base<_Tp, _Alloc>::allocator_type = std::allocator]’
+/usr/include/c++/11/bits/stl_vector.h:511:47:   required from ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>::size_type, const allocator_type&) [with _Tp = int; _Alloc = std::allocator; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::allocator_type = std::allocator]’
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:17:25:   required from here
+/usr/include/c++/11/bits/stl_vector.h:346:40: error: use of deleted function ‘static void* std::allocator_traits<std::allocator>::allocate(std::allocator_traits<std::allocator>::allocator_type&, std::allocator_traits<std::allocator>::size_type, const void*)’
+  346 |         return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
+      |                           ~~~~~~~~~~~~~^~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/ext/alloc_traits.h:34,
+                 from /usr/include/c++/11/bits/basic_string.h:40,
+                 from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter9.cpp:9:
+/usr/include/c++/11/bits/alloc_traits.h:614:7: note: declared here
+  614 |       allocate(allocator_type&, size_type, const void* = nullptr) = delete;
+      |       ^~~~~~~~
+

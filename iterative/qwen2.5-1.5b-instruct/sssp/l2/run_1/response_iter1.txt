@@ -1,0 +1,43 @@
+```cpp
+#include <omp.h>
+#include <vector>
+
+// Function to perform parallel Single Source Shortest Paths (SSSP)
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    // Initialize distances to infinity except for the source node
+    for (int i = 0; i < n; ++i) {
+        dist[i] = std::numeric_limits<double>::infinity();
+    }
+    dist[source] = 0;
+
+    // Relax edges multiple times
+    while (true) {
+        bool changed = false;
+        #pragma omp parallel for reduction(+:changed)
+        for (int i = 0; i < m; ++i) {
+            int u = src[i];
+            int v = dst[i];
+            double w = weight[i];
+
+            if (dist[u] != std::numeric_limits<double>::infinity() && dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+                changed = true;
+            }
+        }
+
+        // Check for convergence
+        bool converged = true;
+        for (int i = 0; i < n; ++i) {
+            if (dist[i] == std::numeric_limits<double>::infinity()) {
+                converged = false;
+                break;
+            }
+        }
+        if (!changed || !converged) {
+            break;
+        }
+    }
+}
+```
+
+This code defines a function `sssp` that performs a parallel version of the Bellman-Ford algorithm to find the shortest path from a specified source node to all other nodes in a weighted directed graph represented by its adjacency lists. The algorithm uses OpenMP to allow concurrent processing of edges during relaxation steps.

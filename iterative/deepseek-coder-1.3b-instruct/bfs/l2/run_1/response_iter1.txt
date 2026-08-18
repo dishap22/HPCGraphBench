@@ -1,0 +1,41 @@
+Here is a parallel implementation of BFS in C++ using OpenMP. This code assumes that the graph is represented as an adjacency list.
+
+```cpp
+#include <omp.h>
+#include <vector>
+#include <queue>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    std::vector<int> frontier;
+    std::vector<bool> visited(n, false);
+
+    dist[source] = 0;
+    visited[source] = true;
+    frontier.push_back(source);
+
+    int level = 0;
+    while (!frontier.empty()) {
+        level++;
+        std::vector<int> next_frontier;
+
+        #pragma omp parallel for default(none) shared(frontier, visited, row_offsets, col_indices, next_frontier, level)
+        for (int i = 0; i < frontier.size(); i++) {
+            int vertex = frontier[i];
+            for (int j = row_offsets[vertex]; j < row_offsets[vertex + 1]; j++) {
+                int neighbour = col_indices[j];
+                if (!visited[neighbour]) {
+                    visited[neighbour] = true;
+                    dist[neighbour] = level + 1;
+                    next_frontier.push_back(neighbour);
+                }
+            }
+        }
+
+        frontier = next_frontier;
+    }
+}
+```
+
+This code uses OpenMP to parallelize the BFS algorithm. The `#pragma omp parallel for` directive is used to parallelize the loop over the frontier. The `default(none)` clause means that the loop is executed in a single thread, and the `shared(...)` clause means that the variables `frontier`, `visited`, `row_offsets`, `col_indices`, `next_frontier`, and `level` are shared among all threads.
+
+Please note that this code assumes that the graph is connected and that the source vertex is reachable. If the graph is not connected or the source vertex is not reachable, the BFS algorithm may not terminate. You may need to add additional checks for such cases.

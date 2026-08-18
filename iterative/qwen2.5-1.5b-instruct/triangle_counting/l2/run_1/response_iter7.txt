@@ -1,0 +1,40 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    vector<vector<int>> adj(n + 1); // Adjacency list representation
+
+    // Build adjacency list
+    for (int i = 0; i < n; ++i) {
+        for (int j = row_offsets[i]; j < row_offsets[i + 1]; ++j) {
+            adj[col_indices[j]].push_back(i);
+        }
+    }
+
+    long long total_triangles = 0;
+
+    // Parallel loop with OpenMP
+    #pragma omp parallel for reduction(+:total_triangles)
+    for (int u = 0; u < n; ++u) {
+        sort(adj[u].begin(), adj[u].end()); // Sort neighbor list
+        for (int v : adj[u]) {
+            if (v > u) {
+                auto it_v = upper_bound(adj[v].begin(), adj[v].end(), u);
+                int k = lower_bound(adj[u].begin(), adj[u].end(), *it_v) - adj[u].begin();
+                auto it_w = upper_bound(adj[w].begin(), adj[w].end(), v);
+                int l = lower_bound(adj[v].begin(), adj[v].end(), *it_w) - adj[v].begin();
+
+                if (k < l && find(adj[u].begin() + k, adj[u].end(), *it_w) != adj[u].end()) {
+                    total_triangles++;
+                }
+            }
+        }
+    }
+
+    return total_triangles;
+}
+```

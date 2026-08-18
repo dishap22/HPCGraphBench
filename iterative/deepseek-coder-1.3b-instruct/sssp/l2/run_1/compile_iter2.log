@@ -1,0 +1,19 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/deepseek-coder-1.3b-instruct/sssp/l2/run_1/binary generated/deepseek-coder-1.3b-instruct/sssp/l2/run_1/assembled_iter2.cpp
+Return code: 1
+Compile time: 0.191s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/deepseek-coder-1.3b-instruct/sssp/l2/run_1/assembled_iter2.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/deepseek-coder-1.3b-instruct/sssp/l2/run_1/assembled_iter2.cpp:29:32: error: ‘INFINITY’ was not declared in this scope
+   29 |             if (distCopy[i] == INFINITY) {
+      |                                ^~~~~~~~
+generated/deepseek-coder-1.3b-instruct/sssp/l2/run_1/assembled_iter2.cpp:29:32: note: the macro ‘INFINITY’ had not yet been defined
+In file included from /usr/include/c++/11/cmath:45,
+                 from generated/deepseek-coder-1.3b-instruct/sssp/l2/run_1/assembled_iter2.cpp:65:
+/usr/include/math.h:91: note: it was later defined here
+   91 | #  define INFINITY (__builtin_inff ())
+      | 
+

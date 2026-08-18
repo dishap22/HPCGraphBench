@@ -1,0 +1,67 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+// Function to perform BFS using OpenMP
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    // Initialize data structures
+    vector<vector<int>> frontier;
+    vector<bool> visited(n + 1, false);
+
+    // Start BFS from the given source
+    queue<int> q;
+    q.push(source);
+    visited[source] = true;
+    dist[source] = 0;
+
+    // Process nodes until the queue is empty
+    while (!q.empty()) {
+        int front = q.front();
+        q.pop();
+
+        // Add all neighbors of the current node to the frontier
+        for (int i = row_offsets[front]; i < row_offsets[front + 1]; ++i) {
+            int neighbor = col_indices[i];
+            if (!visited[neighbor]) {
+                q.push(neighbor);
+                visited[neighbor] = true;
+                dist[neighbor] = dist[front] + 1;
+            }
+        }
+
+        // Remove the current node from the frontier
+        frontier.clear();
+        for (int i = row_offsets[front]; i < row_offsets[front + 1]; ++i) {
+            int neighbor = col_indices[i];
+            if (!visited[neighbor]) {
+                frontier.push_back(neighbor);
+            }
+        }
+    }
+}
+
+// Example usage
+int main() {
+    // Example input data
+    const int n = 10;
+    int row_offsets[n + 1] = {0};
+    int col_indices[n * n] = {};
+    int dist[n];
+
+    // Populate row_offsets and col_indices with example values
+    // ...
+
+    // Call the BFS function
+    bfs(n, row_offsets, col_indices, 0, dist);
+
+    // Print the distances array
+    cout << "Distances from source:" << endl;
+    for (int i = 0; i < n; ++i) {
+        cout << "Vertex " << i << ": " << dist[i] << endl;
+    }
+
+    return 0;
+}
+```

@@ -1,0 +1,22 @@
+{
+  "model": "qwen2.5-coder-1.5b-instruct",
+  "problem": "sssp",
+  "prompt_level": "l2",
+  "run": 1,
+  "timestamp": "2026-08-18T14:32:01.650712+00:00",
+  "mode": "iterative",
+  "max_iterations": 10,
+  "iterations_used": 2,
+  "compile_success_iteration": 2,
+  "total_generation_time": 155.32143655899927,
+  "total_prompt_tokens": 832,
+  "total_output_tokens": 747,
+  "code_extracted": true,
+  "compile_success": true,
+  "compile_time": 0.31770610499916074,
+  "compile_return_code": 0,
+  "execution_success": true,
+  "output_correct": true,
+  "correctness_details": "All test cases passed.",
+  "timed_out": null
+}

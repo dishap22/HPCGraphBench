@@ -1,0 +1,40 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/binary generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter7.cpp
+Return code: 1
+Compile time: 0.279s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter7.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter7.cpp:13:5: error: ‘queue’ was not declared in this scope
+   13 |     queue<int> q;
+      |     ^~~~~
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter7.cpp:3:1: note: ‘std::queue’ is defined in header ‘<queue>’; did you forget to ‘#include <queue>’?
+    2 | #include <vector>
+  +++ |+#include <queue>
+    3 | 
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter7.cpp:13:11: error: expected primary-expression before ‘int’
+   13 |     queue<int> q;
+      |           ^~~
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter7.cpp:14:5: error: ‘q’ was not declared in this scope
+   14 |     q.push(source);
+      |     ^
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter7.cpp:38:35: error: no matching function for call to ‘std::vector<std::vector<int> >::push_back(int&)’
+   38 |                 frontier.push_back(neighbor);
+      |                 ~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+In file included from /usr/include/c++/11/vector:67,
+                 from generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter7.cpp:2:
+/usr/include/c++/11/bits/stl_vector.h:1187:7: note: candidate: ‘void std::vector<_Tp, _Alloc>::push_back(const value_type&) [with _Tp = std::vector<int>; _Alloc = std::allocator<std::vector<int> >; std::vector<_Tp, _Alloc>::value_type = std::vector<int>]’
+ 1187 |       push_back(const value_type& __x)
+      |       ^~~~~~~~~
+/usr/include/c++/11/bits/stl_vector.h:1187:35: note:   no known conversion for argument 1 from ‘int’ to ‘const value_type&’ {aka ‘const std::vector<int>&’}
+ 1187 |       push_back(const value_type& __x)
+      |                 ~~~~~~~~~~~~~~~~~~^~~
+/usr/include/c++/11/bits/stl_vector.h:1203:7: note: candidate: ‘void std::vector<_Tp, _Alloc>::push_back(std::vector<_Tp, _Alloc>::value_type&&) [with _Tp = std::vector<int>; _Alloc = std::allocator<std::vector<int> >; std::vector<_Tp, _Alloc>::value_type = std::vector<int>]’
+ 1203 |       push_back(value_type&& __x)
+      |       ^~~~~~~~~
+/usr/include/c++/11/bits/stl_vector.h:1203:30: note:   no known conversion for argument 1 from ‘int’ to ‘std::vector<std::vector<int> >::value_type&&’ {aka ‘std::vector<int>&&’}
+ 1203 |       push_back(value_type&& __x)
+      |                 ~~~~~~~~~~~~~^~~
+

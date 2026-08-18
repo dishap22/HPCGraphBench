@@ -1,0 +1,22 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/binary generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter5.cpp
+Return code: 1
+Compile time: 0.185s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter5.cpp:6:83: error: conflicting declaration ‘double* weight’
+    6 | void relax(int u, int v, double weight, int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+      |                                                                           ~~~~~~~~^~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter5.cpp:6:33: note: previous declaration as ‘double weight’
+    6 | void relax(int u, int v, double weight, int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+      |                          ~~~~~~~^~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter5.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter5.cpp:30:43: error: invalid types ‘double[int]’ for array subscript
+   30 |                     double weight = weight[i];
+      |                                           ^
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter5.cpp:43:43: error: invalid types ‘double[int]’ for array subscript
+   43 |                     double weight = weight[i];
+      |                                           ^
+

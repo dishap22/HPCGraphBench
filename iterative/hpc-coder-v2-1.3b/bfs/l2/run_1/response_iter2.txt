@@ -1,0 +1,51 @@
+The error is due to the use of the `<` operator in the C++ code. This operator is used to denote the beginning of a line in C++. To fix this error, you need to replace `<` with `<<`.
+
+Here's the corrected C++ function:
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <omp.h>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    std::vector<bool> visited(n, false);
+    std::queue<int> q;
+    q.push(source);
+    visited[source] = true;
+    dist[source] = 0;
+
+    while (!q.empty()) {
+        int current = q.front();
+        q.pop();
+
+        #pragma omp parallel for
+        for (int i = row_offsets[current]; i < row_offsets[current + 1]; i++) {
+            int neighbour = col_indices[i];
+            if (!visited[neighbour]) {
+                q.push(neighbour);
+                visited[neighbour] = true;
+                dist[neighbour] = dist[current] + 1;
+            }
+        }
+    }
+}
+
+int main() {
+    int n = 5;
+    int row_offsets[] = {0, 1, 2, 3, 4, 5};
+    int col_indices[] = {0, 1, 2, 3, 4, 5};
+    int source = 0;
+    int dist[n];
+
+    bfs(n, row_offsets, col_indices, source, dist);
+
+    for (int i = 0; i < n; i++) {
+        std::cout << "Distance from source to vertex " << i << ": " << dist[i] << std::endl;
+    }
+
+    return 0;
+}
+```
+
+This code uses OpenMP to parallelize the BFS algorithm. The `#pragma omp parallel for` directive is used to parallelize the loop that iterates over the neighbours of the current vertex. The `visited` array is used to keep track of which vertices have been visited, and the `dist` array is used to store the distance from the source vertex to each vertex.

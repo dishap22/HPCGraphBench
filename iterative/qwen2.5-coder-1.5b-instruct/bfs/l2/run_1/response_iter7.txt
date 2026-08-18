@@ -1,0 +1,38 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <omp.h>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    std::vector<int> next_frontier;
+    std::vector<bool> visited(n, false);
+
+    // Initialize the source vertex
+    dist[source] = 0;
+    visited[source] = true;
+
+    // Add the source vertex to the next frontier
+    next_frontier.push_back(source);
+
+    while (!next_frontier.empty()) {
+        // Process all vertices in the current frontier
+        #pragma omp parallel for
+        for (int i = 0; i < next_frontier.size(); ++i) {
+            int curr_vertex = next_frontier[i];
+
+            // Explore all neighbors of the current vertex
+            for (int j = row_offsets[curr_vertex]; j < row_offsets[curr_vertex + 1]; ++j) {
+                int neighbor = col_indices[j];
+                if (!visited[neighbor]) {
+                    dist[neighbor] = dist[curr_vertex] + 1;
+                    visited[neighbor] = true;
+                    next_frontier.push_back(neighbor);
+                }
+            }
+        }
+
+        // Barrier to wait for all threads to finish processing the current frontier
+        #pragma omp barrier
+    }
+}
+```

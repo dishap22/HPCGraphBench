@@ -1,0 +1,19 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l2/run_1/binary generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l2/run_1/assembled_iter10.cpp
+Return code: 1
+Compile time: 0.384s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l2/run_1/assembled_iter10.cpp: In function ‘long long int count_triangles(int, int*, int*)’:
+generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l2/run_1/assembled_iter10.cpp:28:42: error: ‘total_count’ has not been declared
+   28 |     #pragma omp parallel for reduction(+:total_count)
+      |                                          ^~~~~~~~~~~
+generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l2/run_1/assembled_iter10.cpp:43:13: error: ‘total_count’ was not declared in this scope
+   43 |             total_count += common_neighbors.size();
+      |             ^~~~~~~~~~~
+generated/qwen2.5-coder-1.5b-instruct/triangle_counting/l2/run_1/assembled_iter10.cpp:47:12: error: ‘total_count’ was not declared in this scope
+   47 |     return total_count;
+      |            ^~~~~~~~~~~
+

@@ -1,0 +1,12 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/binary generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter7.cpp
+Return code: 1
+Compile time: 0.371s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/hpc-coder-v2-1.3b/triangle_counting/l2/run_1/assembled_iter7.cpp:30:1: error: expected unqualified-id before ‘<’ token
+   30 | <jupyter_output>
+      | ^
+

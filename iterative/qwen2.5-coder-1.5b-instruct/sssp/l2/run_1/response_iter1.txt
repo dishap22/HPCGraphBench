@@ -1,0 +1,49 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <omp.h>
+
+#define INFINITY 1e9
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    // Initialize distances to infinity except for the source vertex
+    for (int i = 0; i < n; ++i) {
+        dist[i] = INFINITY;
+    }
+    dist[source] = 0;
+
+    // Perform n-1 iterations of Bellman-Ford
+    #pragma omp parallel for schedule(dynamic)
+    for (int k = 0; k < n - 1; ++k) {
+        bool changed = false;
+        #pragma omp parallel for schedule(static)
+        for (int i = 0; i < m; ++i) {
+            int u = src[i];
+            int v = dst[i];
+            double w = weight[i];
+
+            if (dist[u] != INFINITY && dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+                changed = true;
+            }
+        }
+        // If no changes were made in this iteration, terminate early
+        if (!changed) break;
+    }
+
+    // Check for negative cycles
+    #pragma omp parallel for schedule(static)
+    for (int i = 0; i < m; ++i) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+
+        if (dist[u] != INFINITY && dist[u] + w < dist[v]) {
+            std::cout << "Graph contains a negative cycle." << std::endl;
+            return;
+        }
+    }
+}
+```
+
+This solution implements the parallel single-source shortest paths algorithm using OpenMP. It initializes the distances to infinity except for the source vertex and then iterates through the graph multiple times, relaxing each edge in parallel. The `#pragma omp parallel for` directive ensures that the loop is executed in parallel across multiple threads. The `schedule(dynamic)` clause allows the compiler to dynamically adjust the number of threads based on the workload. After performing `n-1` iterations, it checks for any remaining negative cycles by relaxing each edge again. If a negative cycle is detected, it prints an error message and returns. Otherwise, it sets the final distances in the `dist` array.

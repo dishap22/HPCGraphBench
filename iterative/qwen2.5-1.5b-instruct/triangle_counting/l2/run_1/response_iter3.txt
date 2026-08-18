@@ -1,0 +1,49 @@
+```cpp
+#include <omp.h>
+#include <vector>
+
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    std::vector<int> neighbor_counts(n + 1, 0); // Count occurrences of each vertex as a potential first vertex of a triangle
+    std::vector<std::vector<int>> adj_lists(n + 1); // Adjacency lists for each vertex
+    
+    #pragma omp parallel for schedule(static)
+    for (int i = 0; i <= n; ++i) {
+        neighbor_counts[row_offsets[i]]++;
+        for (int j = row_offsets[i]; j < row_offsets[i + 1]; ++j) {
+            adj_lists[col_indices[j]].push_back(i);
+        }
+    }
+
+    long long triangle_count = 0;
+    
+    #pragma omp parallel for reduction(+:triangle_count)
+    for (int u = 0; u <= n; ++u) {
+        if (neighbor_counts[u] >= 3) {
+            for (int v : adj_lists[u]) {
+                if (v > u && neighbor_counts[v] >= 2) {
+                    auto it_v = std::upper_bound(adj_lists[v].begin(), adj_lists[v].end(), u);
+                    auto it_u = std::lower_bound(adj_lists[u].begin(), adj_lists[u].end(), v);
+                    
+                    while (it_v != adj_lists[v].end() && *it_v == u) {
+                        auto it_next_v = std::next(it_v);
+                        while (it_u != adj_lists[u].end() && *it_u == v) {
+                            auto it_next_u = std::next(it_u);
+                            
+                            if (*it_next_v == *it_next_u) {
+                                ++triangle_count;
+                                break;
+                            } else {
+                                ++it_u;
+                            }
+                        }
+                        
+                        ++it_v;
+                    }
+                }
+            }
+        }
+    }
+    
+    return triangle_count;
+}
+```

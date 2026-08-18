@@ -1,0 +1,31 @@
+```cpp
+#include <omp.h>
+#include <vector>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    const int MAX_LEVEL = 100;
+    std::vector<int> current_level(MAX_LEVEL), next_level(MAX_LEVEL);
+
+    // Initialize level 0 with the source node
+    current_level[0] = source;
+
+    while (!std::all_of(current_level.begin(), current_level.end(), [](int x){ return x != -1; })) {
+        #pragma omp parallel for schedule(static)
+        for (int i = 0; i < current_level.size(); ++i) {
+            int u = current_level[i];
+            for (int j = row_offsets[u]; j < row_offsets[u + 1]; ++j) {
+                int v = col_indices[j];
+                if (v == -1 || dist[v] >= 0) continue;
+                dist[v] = dist[u] + 1;
+                next_level.push_back(v);
+            }
+        }
+
+        // Barrier ensures all threads have finished processing this level
+        #pragma omp barrier
+
+        std::swap(current_level, next_level);
+        next_level.clear();
+    }
+}
+```

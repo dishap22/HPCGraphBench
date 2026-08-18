@@ -1,0 +1,28 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/binary generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter4.cpp
+Return code: 1
+Compile time: 0.354s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter4.cpp:6:83: error: conflicting declaration ‘double* weight’
+    6 | void relax(int u, int v, double weight, int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+      |                                                                           ~~~~~~~~^~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter4.cpp:6:33: note: previous declaration as ‘double weight’
+    6 | void relax(int u, int v, double weight, int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+      |                          ~~~~~~~^~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter4.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter4.cpp:24:35: error: invalid types ‘double[int]’ for array subscript
+   24 |             double weight = weight[i];
+      |                                   ^
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter4.cpp:38:31: error: invalid types ‘double[int]’ for array subscript
+   38 |         double weight = weight[i];
+      |                               ^
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter4.cpp:17:32: error: ‘num_threads’ not specified in enclosing ‘parallel’
+   17 |         int start = tid * (m / num_threads);
+      |                                ^~~~~~~~~~~
+generated/qwen2.5-1.5b-instruct/sssp/l2/run_1/assembled_iter4.cpp:14:13: note: enclosing ‘parallel’
+   14 |     #pragma omp parallel default(none) shared(dist, src, dst, weight, source, n, m)
+      |             ^~~
+

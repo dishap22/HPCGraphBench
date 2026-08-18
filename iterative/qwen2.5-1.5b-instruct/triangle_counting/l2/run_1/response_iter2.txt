@@ -1,0 +1,31 @@
+```cpp
+#include <omp.h>
+#include <iostream>
+
+// Function to count triangles in an undirected graph using OpenMP
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    // Initialize the total triangle count
+    long long total_triangles = 0;
+
+    #pragma omp parallel for reduction(+:total_triangles)
+    for (int i = 0; i < n; ++i) {
+        // Get the index of the first neighbor of vertex i
+        int j = row_offsets[i + 1];
+        
+        // Iterate over each neighbor of vertex i
+        while (j < row_offsets[i + 1] && col_indices[j] > i) {
+            int k = std::min(col_indices[j], col_indices[j - 1]);
+            
+            // Count triangles involving vertex i as one of the vertices
+            if (k > i) {
+                total_triangles += 3;
+            }
+            
+            // Move to the next pair of neighbors
+            j++;
+        }
+    }
+
+    return total_triangles;
+}
+```

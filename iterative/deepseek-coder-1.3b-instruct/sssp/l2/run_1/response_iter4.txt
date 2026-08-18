@@ -1,0 +1,52 @@
+Here is the corrected C++ function:
+
+```cpp
+#include <vector>
+#include <queue>
+#include <omp.h>
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    std::vector<std::vector<std::pair<int, double>>> graph(n);
+    for (int i = 0; i < m; i++) {
+        graph[src[i]].push_back({dst[i], weight[i]});
+    }
+
+    std::vector<double> dist_vec(n, INFINITY);
+    dist_vec[source] = 0.0;
+
+    std::priority_queue<std::pair<double, int>> pq;
+    pq.push({0.0, source});
+
+    #pragma omp parallel for schedule(dynamic)
+    for (int i = 0; i < n; i++) {
+        while (!pq.empty() && pq.top().second == i) {
+            int u = pq.top().second;
+            pq.pop();
+
+            #pragma omp critical
+            {
+                for (auto& edge : graph[u]) {
+                    int v = edge.first;
+                    double w = edge.second;
+                    if (dist_vec[u] + w < dist_vec[v]) {
+                        dist_vec[v] = dist_vec[u] + w;
+                        pq.push({-dist_vec[v], v});
+                    }
+                }
+            }
+        }
+    }
+
+    for (int i = 0; i < n; i++) {
+        dist[i] = dist_vec[i];
+    }
+}
+```
+
+This function first creates a graph from the edge list. Then it initializes the distance from the source to all other vertices to infinity. It also creates a priority queue and enqueues the source vertex with distance 0.
+
+The `#pragma omp parallel for schedule(dynamic)` directive is used to parallelize the loop over all vertices. The `schedule(dynamic)` directive tells OpenMP to schedule the iterations dynamically, which means it will try to schedule the iterations in a way that will make the most progress in the critical section.
+
+Inside the parallel region, the code enqueues all vertices that can be reached from the current vertex in the priority queue. The critical section is entered for each vertex that can be reached from the current vertex, and the code relaxes all edges that can be reached from the current vertex.
+
+Finally, the function copies the distances from the `dist_vec` vector to the `dist` array.

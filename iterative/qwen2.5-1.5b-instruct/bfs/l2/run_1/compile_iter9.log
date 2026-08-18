@@ -1,0 +1,13 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/binary generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter9.cpp
+Return code: 1
+Compile time: 0.271s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter9.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/qwen2.5-1.5b-instruct/bfs/l2/run_1/assembled_iter9.cpp:33:29: error: ‘next_frontier’ was not declared in this scope
+   33 |                             next_frontier.push_back(value);
+      |                             ^~~~~~~~~~~~~
+

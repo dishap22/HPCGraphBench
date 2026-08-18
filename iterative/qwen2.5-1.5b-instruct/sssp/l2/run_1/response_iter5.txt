@@ -1,0 +1,54 @@
+```cpp
+#include <omp.h>
+#include <vector>
+
+using namespace std;
+
+void relax(int u, int v, double weight, int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    // Relaxation logic here
+}
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    const int num_threads = omp_get_num_threads();
+    int start = 0;
+    int end = m / num_threads;
+    
+    for (int thread_id = 0; thread_id < num_threads; ++thread_id) {
+        int current_start = start;
+        int current_end = end;
+        
+        if (thread_id == num_threads - 1) {
+            current_end = m;
+        }
+        
+        #pragma omp parallel sections
+        {
+            #pragma omp section
+            {
+                for (int i = current_start; i < current_end; ++i) {
+                    int u = src[i];
+                    int v = dst[i];
+                    double weight = weight[i];
+                    
+                    if (weight > 0 && dist[u] + weight < dist[v]) {
+                        dist[v] = dist[u] + weight;
+                    }
+                }
+            }
+            
+            #pragma omp section
+            {
+                for (int i = current_start; i < current_end; ++i) {
+                    int u = src[i];
+                    int v = dst[i];
+                    double weight = weight[i];
+                    
+                    if (weight > 0 && dist[u] + weight < dist[v]) {
+                        dist[v] = dist[u] + weight;
+                    }
+                }
+            }
+        }
+    }
+}
+```

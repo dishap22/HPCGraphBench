@@ -1,0 +1,14 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/deepseek-coder-1.3b-instruct/triangle_counting/l2/run_1/binary generated/deepseek-coder-1.3b-instruct/triangle_counting/l2/run_1/assembled_iter6.cpp
+Return code: 1
+Compile time: 0.218s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/deepseek-coder-1.3b-instruct/triangle_counting/l2/run_1/assembled_iter6.cpp: In function ‘long long int count_triangles(int, int*, int*)’:
+generated/deepseek-coder-1.3b-instruct/triangle_counting/l2/run_1/assembled_iter6.cpp:22:64: error: ‘row_offset_w’ was not declared in this scope; did you mean ‘row_offset_u’?
+   22 |                 int num_neighbors_w = row_offsets_vec[w + 1] - row_offset_w;
+      |                                                                ^~~~~~~~~~~~
+      |                                                                row_offset_u
+
