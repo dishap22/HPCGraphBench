@@ -235,7 +235,16 @@ def run_generation(
         logger.info("Loading model: %s", model_name)
         logger.info("=" * 60)
 
-        model = create_model(model_config)
+        try:
+            model = create_model(model_config)
+        except Exception as e:
+            logger.error("Failed to load model '%s': %s", model_name, e)
+            import gc
+            import torch
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            continue
 
         try:
             for problem in problems:
@@ -379,7 +388,16 @@ def run_iterative_generation(
         logger.info("Loading model (iterative mode): %s", model_name)
         logger.info("=" * 60)
 
-        model = create_model(model_config)
+        try:
+            model = create_model(model_config)
+        except Exception as e:
+            logger.error("Failed to load model '%s' (iterative mode): %s", model_name, e)
+            import gc
+            import torch
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            continue
 
         try:
             for problem in problems:
