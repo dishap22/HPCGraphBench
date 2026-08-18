@@ -49,6 +49,7 @@ echo "============================================"
 
 # ---- Module Loading ----
 module load u22/python/3.12.4
+module load u22/cuda/12.4
 
 # ---- Environment Setup ----
 export HF_TOKEN="${HF_TOKEN:-${HUGGING_FACE_HUB_TOKEN:-}}"

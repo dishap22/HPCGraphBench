@@ -13,7 +13,7 @@
 #SBATCH --job-name=graph-bench-problem
 #SBATCH --output=logs/slurm/problem_%j_%x.out
 #SBATCH --error=logs/slurm/problem_%j_%x.err
-#SBATCH --partition=cpu
+#SBATCH --gres=gpu:1
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
@@ -39,9 +39,8 @@ echo "Start Time:    $(date)"
 echo "============================================"
 
 # ---- Module Loading ----
-module purge
-module load u18/gcc/9.4.0
-module load u18/python/3.11.2
+module load u22/python/3.12.4
+module load u22/cuda/12.4
 
 # ---- Environment Setup ----
 VENV_DIR="${VENV_DIR:-venv}"
