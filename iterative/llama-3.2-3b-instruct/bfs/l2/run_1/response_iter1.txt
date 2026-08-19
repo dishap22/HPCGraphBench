@@ -1,0 +1,51 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <mutex>
+
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    std::vector<int> frontier;
+    std::vector<bool> visited(n, false);
+    std::vector<int> next_frontier;
+
+    // Initialize the frontier with the source vertex
+    frontier.push_back(source);
+    visited[source] = true;
+    dist[source] = 0;
+
+    #pragma omp parallel for
+    for (int i = 0; i < n; i++) {
+        if (visited[i]) {
+            continue;
+        }
+
+        #pragma omp for schedule(static) collapse(2)
+        for (int j = row_offsets[i]; row_offsets[i] < row_offsets[i + 1]; j++) {
+            int neighbor = col_indices[j];
+            if (!visited[neighbor]) {
+                frontier.push_back(neighbor);
+                visited[neighbor] = true;
+                dist[neighbor] = dist[i] + 1;
+            }
+        }
+    }
+
+    #pragma omp barrier
+
+    while (!frontier.empty()) {
+        int vertex = frontier.front();
+        frontier.erase(frontier.begin());
+
+        #pragma omp for schedule(static) collapse(2)
+        for (int j = row_offsets[vertex]; row_offsets[vertex] < row_offsets[vertex + 1]; j++) {
+            int neighbor = col_indices[j];
+            if (!visited[neighbor]) {
+                frontier.push_back(neighbor);
+                visited[neighbor] = true;
+                dist[neighbor] = dist[vertex] + 1;
+            }
+        }
+    }
+}
+```

@@ -1,0 +1,68 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/sssp/l2/run_1/binary generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter1.cpp
+Return code: 1
+Compile time: 0.586s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter1.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter1.cpp:9:19: error: ‘INFINITY’ was not declared in this scope
+    9 |         dist[i] = INFINITY;
+      |                   ^~~~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter1.cpp:9:19: note: the macro ‘INFINITY’ had not yet been defined
+In file included from /usr/include/c++/11/cmath:45,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter1.cpp:83:
+/usr/include/math.h:91: note: it was later defined here
+   91 | #  define INFINITY (__builtin_inff ())
+      | 
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter1.cpp:14:28: error: ‘std::thread’ has not been declared
+   14 |     int num_threads = std::thread::hardware_concurrency();
+      |                            ^~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter1.cpp:18:24: error: no matching function for call to ‘std::vector<std::vector<std::pair<int, int> > >::push_back(<brace-enclosed initializer list>)’
+   18 |         edges.push_back({src[i], dst[i], weight[i]});
+      |         ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/vector:67,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter1.cpp:2:
+/usr/include/c++/11/bits/stl_vector.h:1187:7: note: candidate: ‘void std::vector<_Tp, _Alloc>::push_back(const value_type&) [with _Tp = std::vector<std::pair<int, int> >; _Alloc = std::allocator<std::vector<std::pair<int, int> > >; std::vector<_Tp, _Alloc>::value_type = std::vector<std::pair<int, int> >]’
+ 1187 |       push_back(const value_type& __x)
+      |       ^~~~~~~~~
+/usr/include/c++/11/bits/stl_vector.h:1187:35: note:   no known conversion for argument 1 from ‘<brace-enclosed initializer list>’ to ‘const value_type&’ {aka ‘const std::vector<std::pair<int, int> >&’}
+ 1187 |       push_back(const value_type& __x)
+      |                 ~~~~~~~~~~~~~~~~~~^~~
+/usr/include/c++/11/bits/stl_vector.h:1203:7: note: candidate: ‘void std::vector<_Tp, _Alloc>::push_back(std::vector<_Tp, _Alloc>::value_type&&) [with _Tp = std::vector<std::pair<int, int> >; _Alloc = std::allocator<std::vector<std::pair<int, int> > >; std::vector<_Tp, _Alloc>::value_type = std::vector<std::pair<int, int> >]’
+ 1203 |       push_back(value_type&& __x)
+      |       ^~~~~~~~~
+/usr/include/c++/11/bits/stl_vector.h:1203:30: note:   no known conversion for argument 1 from ‘<brace-enclosed initializer list>’ to ‘std::vector<std::vector<std::pair<int, int> > >::value_type&&’ {aka ‘std::vector<std::pair<int, int> >&&’}
+ 1203 |       push_back(value_type&& __x)
+      |                 ~~~~~~~~~~~~~^~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter1.cpp:24:26: error: ‘class std::vector<std::pair<int, int> >’ has no member named ‘first’
+   24 |             int u = edge.first;
+      |                          ^~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter1.cpp:25:26: error: ‘class std::vector<std::pair<int, int> >’ has no member named ‘second’
+   25 |             int v = edge.second;
+      |                          ^~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter1.cpp:26:29: error: ‘class std::vector<std::pair<int, int> >’ has no member named ‘third’
+   26 |             double w = edge.third;
+      |                             ^~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter1.cpp:41:30: error: ‘class std::vector<std::pair<int, int> >’ has no member named ‘first’
+   41 |                 int u = edge.first;
+      |                              ^~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter1.cpp:42:30: error: ‘class std::vector<std::pair<int, int> >’ has no member named ‘second’
+   42 |                 int v = edge.second;
+      |                              ^~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter1.cpp:43:33: error: ‘class std::vector<std::pair<int, int> >’ has no member named ‘third’
+   43 |                 double w = edge.third;
+      |                                 ^~~~~
+In file included from /usr/include/c++/11/vector:66,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter1.cpp:2:
+/usr/include/c++/11/bits/stl_uninitialized.h: In instantiation of ‘_ForwardIterator std::uninitialized_fill_n(_ForwardIterator, _Size, const _Tp&) [with _ForwardIterator = std::atomic<double>*; _Size = long unsigned int; _Tp = std::atomic<double>]’:
+/usr/include/c++/11/bits/stl_uninitialized.h:410:39:   required from ‘_ForwardIterator std::__uninitialized_fill_n_a(_ForwardIterator, _Size, const _Tp&, std::allocator<_Tp2>&) [with _ForwardIterator = std::atomic<double>*; _Size = long unsigned int; _Tp = std::atomic<double>; _Tp2 = std::atomic<double>]’
+/usr/include/c++/11/bits/stl_vector.h:1596:33:   required from ‘void std::vector<_Tp, _Alloc>::_M_fill_initialize(std::vector<_Tp, _Alloc>::size_type, const value_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::value_type = std::atomic<double>]’
+/usr/include/c++/11/bits/stl_vector.h:525:9:   required from ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>::size_type, const value_type&, const allocator_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::value_type = std::atomic<double>; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >]’
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter1.cpp:15:50:   required from here
+/usr/include/c++/11/bits/stl_uninitialized.h:288:63: error: static assertion failed: result type must be constructible from input type
+  288 |       static_assert(is_constructible<_ValueType, const _Tp&>::value,
+      |                                                               ^~~~~
+/usr/include/c++/11/bits/stl_uninitialized.h:288:63: note: ‘std::integral_constant<bool, false>::value’ evaluates to false
+

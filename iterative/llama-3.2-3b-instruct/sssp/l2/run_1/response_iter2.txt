@@ -1,0 +1,48 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <cmath>
+#include <algorithm>
+#include <atomic>
+#include <thread>
+
+#define INFINITY 1e100
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    std::vector<std::vector<std::pair<int, int>>> edges(n);
+    for (int i = 0; i < m; i++) {
+        edges[src[i]].push_back({dst[i], weight[i]});
+    }
+
+    std::atomic<double> dist_copy(dist, std::memory_order_relaxed);
+
+    auto relax = [&](int u) {
+        for (const auto& edge : edges[u]) {
+            int v = edge.first;
+            double w = edge.second;
+            if (dist_copy.load(std::memory_order_relaxed) + w < dist_copy.load(std::memory_order_relaxed)) {
+                dist_copy.store(dist_copy.load(std::memory_order_relaxed) + w, std::memory_order_relaxed);
+            }
+        }
+    };
+
+    int num_threads = std::thread::hardware_concurrency();
+    std::vector<std::thread> threads;
+    for (int i = 0; i < n; i++) {
+        threads.emplace_back(relax, i);
+    }
+    for (auto& t : threads) {
+        t.join();
+    }
+
+    for (int i = 0; i < n; i++) {
+        if (dist_copy.load(std::memory_order_relaxed) != INFINITY) {
+            for (int j = 0; j < n; j++) {
+                if (dist_copy.load(std::memory_order_relaxed) + weight[j * n + i] < dist_copy.load(std::memory_order_relaxed)) {
+                    dist_copy.store(dist_copy.load(std::memory_order_relaxed) + weight[j * n + i], std::memory_order_relaxed);
+                }
+            }
+        }
+    }
+}
+```

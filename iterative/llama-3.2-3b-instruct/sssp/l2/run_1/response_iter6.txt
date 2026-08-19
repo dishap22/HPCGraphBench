@@ -1,0 +1,46 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <numeric>
+#include <algorithm>
+#include <atomic>
+#include <limits>
+
+#define INFINITY std::numeric_limits<double>::infinity()
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    std::vector<std::vector<std::pair<int, int>>> graph(n);
+    for (int i = 0; i < m; ++i) {
+        graph[src[i]].emplace_back(dst[i], weight[i]);
+    }
+
+    for (int _ = 0; _ < n - 1; ++_) {
+        std::vector<std::atomic<double>> dist_copy(n, INFINITY);
+        std::vector<bool> updated(n, false);
+        for (int i = 0; i < n; ++i) {
+            dist_copy[i] = dist[i];
+        }
+
+        #pragma omp parallel for
+        for (int i = 0; i < n; ++i) {
+            for (const auto& edge : graph[i]) {
+                const int u = edge.first;
+                const int v = edge.second;
+                const double weight = edge.third;
+                if (dist_copy[u] + weight < dist_copy[v]) {
+                    dist_copy[v] = dist_copy[u] + weight;
+                    updated[v] = true;
+                }
+            }
+        }
+
+        if (std::equal(dist_copy.begin(), dist_copy.end(), dist.begin(), [](double a, double b) {
+            return a == b;
+        })) {
+            break;
+        }
+
+        dist = dist_copy.data();
+    }
+}
+```

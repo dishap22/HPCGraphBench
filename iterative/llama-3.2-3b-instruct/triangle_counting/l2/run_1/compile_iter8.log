@@ -1,0 +1,29 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/binary generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter8.cpp
+Return code: 1
+Compile time: 0.301s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter8.cpp: In function ‘long long int count_triangles(int, int*, int*)’:
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter8.cpp:15:45: error: ‘upper_bound’ is not a member of ‘std’; did you mean ‘lower_bound’?
+   15 |                 int common_neighbors = std::upper_bound(col_indices + start, col_indices + end, v_neighbors, std::greater<int>()) - std::lower_bound(col_indices + start, col_indices + end, w_neighbors, std::greater<int>());
+      |                                             ^~~~~~~~~~~
+      |                                             lower_bound
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter8.cpp:15:149: error: no matching function for call to ‘lower_bound(int*, int*, int&, std::greater<int>)’
+   15 |                 int common_neighbors = std::upper_bound(col_indices + start, col_indices + end, v_neighbors, std::greater<int>()) - std::lower_bound(col_indices + start, col_indices + end, w_neighbors, std::greater<int>());
+      |                                                                                                                                     ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/bits/char_traits.h:39,
+                 from /usr/include/c++/11/ios:40,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter8.cpp:1:
+/usr/include/c++/11/bits/stl_algobase.h:1490:5: note: candidate: ‘template<class _ForwardIterator, class _Tp> _ForwardIterator std::lower_bound(_ForwardIterator, _ForwardIterator, const _Tp&)’
+ 1490 |     lower_bound(_ForwardIterator __first, _ForwardIterator __last,
+      |     ^~~~~~~~~~~
+/usr/include/c++/11/bits/stl_algobase.h:1490:5: note:   template argument deduction/substitution failed:
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter8.cpp:15:149: note:   candidate expects 3 arguments, 4 provided
+   15 |                 int common_neighbors = std::upper_bound(col_indices + start, col_indices + end, v_neighbors, std::greater<int>()) - std::lower_bound(col_indices + start, col_indices + end, w_neighbors, std::greater<int>());
+      |                                                                                                                                     ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+

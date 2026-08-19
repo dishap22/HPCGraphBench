@@ -1,0 +1,28 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/sssp/l2/run_1/binary generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter8.cpp
+Return code: 1
+Compile time: 0.227s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter8.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter8.cpp:3:10: error: ‘vector’ is not a member of ‘std’
+    3 |     std::vector<std::atomic<double>> dist_copy(n, std::numeric_limits<double>::infinity());
+      |          ^~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter8.cpp:1:1: note: ‘std::vector’ is defined in header ‘<vector>’; did you forget to ‘#include <vector>’?
+  +++ |+#include <vector>
+    1 | void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter8.cpp:3:22: error: ‘atomic’ is not a member of ‘std’
+    3 |     std::vector<std::atomic<double>> dist_copy(n, std::numeric_limits<double>::infinity());
+      |                      ^~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter8.cpp:1:1: note: ‘std::atomic’ is defined in header ‘<atomic>’; did you forget to ‘#include <atomic>’?
+  +++ |+#include <atomic>
+    1 | void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter8.cpp:3:29: error: expected primary-expression before ‘double’
+    3 |     std::vector<std::atomic<double>> dist_copy(n, std::numeric_limits<double>::infinity());
+      |                             ^~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter8.cpp:4:5: error: ‘dist_copy’ was not declared in this scope
+    4 |     dist_copy[source] = 0.0;
+      |     ^~~~~~~~~
+

@@ -1,0 +1,19 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/sssp/l2/run_1/binary generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter7.cpp
+Return code: 1
+Compile time: 0.558s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter7.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter7.cpp:8:56: error: ‘numeric_limits’ is not a member of ‘std’
+    8 |     std::vector<std::atomic<double>> dist_copy(n, std::numeric_limits<double>::infinity());
+      |                                                        ^~~~~~~~~~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter7.cpp:8:71: error: expected primary-expression before ‘double’
+    8 |     std::vector<std::atomic<double>> dist_copy(n, std::numeric_limits<double>::infinity());
+      |                                                                       ^~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter7.cpp:36:17: error: invalid exit from OpenMP structured block
+   36 |                 return;
+      |                 ^~~~~~
+

@@ -1,0 +1,26 @@
+```cpp
+#include <iostream>
+#include <algorithm>
+#include <vector>
+#include <numeric>
+
+__attribute__((noinline)) long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    long long total_triangles = 0;
+    #pragma omp parallel for reduction(+: total_triangles)
+    for (int v = 0; v < n; ++v) {
+        int v_offset = row_offsets[v];
+        int v_end = row_offsets[v + 1];
+        int common_neighbors = 0;
+        #pragma omp parallel for reduction(max:common_neighbors)
+        for (int w = v + 1; w < v_end; ++w) {
+            int w_offset = row_offsets[w];
+            int w_end = row_offsets[w + 1];
+            auto it = std::upper_bound(col_indices + v_offset, col_indices + v_end, col_indices[w]);
+            auto jt = std::upper_bound(col_indices + w_offset, col_indices + w_end, col_indices[w]);
+            common_neighbors = std::max(common_neighbors, static_cast<long long>(std::distance(it, jt)));
+        }
+        total_triangles += (v_end - v) * common_neighbors;
+    }
+    return total_triangles;
+}
+```

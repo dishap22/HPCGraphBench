@@ -1,0 +1,22 @@
+{
+  "model": "llama-3.2-3b-instruct",
+  "problem": "sssp",
+  "prompt_level": "l2",
+  "run": 1,
+  "timestamp": "2026-08-18T19:10:59.817769+00:00",
+  "mode": "iterative",
+  "max_iterations": 10,
+  "iterations_used": 10,
+  "compile_success_iteration": null,
+  "total_generation_time": 149.74199220910668,
+  "total_prompt_tokens": 7917,
+  "total_output_tokens": 3340,
+  "code_extracted": true,
+  "compile_success": false,
+  "compile_time": 0.21353006607387215,
+  "compile_return_code": 1,
+  "execution_success": false,
+  "output_correct": false,
+  "correctness_details": null,
+  "timed_out": null
+}

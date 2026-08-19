@@ -1,0 +1,35 @@
+```cpp
+void bfs(int n, int* row_offsets, int* col_indices, int source, int* dist) {
+    #pragma omp parallel for
+    for (int i = 0; i < n; i++) {
+        dist[i] = -1;
+    }
+
+    int frontier_size = 1;
+    int frontier[1] = {source};
+    int frontier_size_lock = 0;
+    int* frontier_lock = new int[1];
+
+    #pragma omp parallel for num_threads(frontier_size)
+    for (int i = 0; i < frontier_size; i++) {
+        int v = frontier[i];
+        dist[v] = 0;
+
+        #pragma omp barrier
+
+        #pragma omp for schedule(static)
+        for (int j = row_offsets[v]; j < row_offsets[v + 1]; j++) {
+            int neighbor = col_indices[j];
+            if (dist[neighbor] == -1) {
+                frontier[frontier_size_lock] = neighbor;
+                frontier[frontier_size_lock + 1] = frontier_size;
+                frontier_size += 2;
+                frontier_lock[0]++;
+                dist[neighbor] = dist[v] + 1;
+            }
+        }
+    }
+
+    delete[] frontier_lock;
+}
+```

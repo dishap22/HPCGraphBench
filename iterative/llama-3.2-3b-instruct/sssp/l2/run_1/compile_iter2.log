@@ -1,0 +1,30 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/sssp/l2/run_1/binary generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter2.cpp
+Return code: 1
+Compile time: 0.670s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter2.cpp:8: warning: "INFINITY" redefined
+    8 | #define INFINITY 1e100
+      | 
+In file included from /usr/include/c++/11/cmath:45,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter2.cpp:3:
+/usr/include/math.h:91: note: this is the location of the previous definition
+   91 | #  define INFINITY (__builtin_inff ())
+      | 
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter2.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter2.cpp:16:66: error: no matching function for call to ‘std::atomic<double>::atomic(double*&, std::memory_order)’
+   16 |     std::atomic<double> dist_copy(dist, std::memory_order_relaxed);
+      |                                                                  ^
+In file included from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter2.cpp:5:
+/usr/include/c++/11/atomic:231:17: note: candidate: ‘constexpr std::atomic<_Tp>::atomic(_Tp) [with _Tp = double]’
+  231 |       constexpr atomic(_Tp __i) noexcept : _M_i(__i) { }
+      |                 ^~~~~~
+/usr/include/c++/11/atomic:231:17: note:   candidate expects 1 argument, 2 provided
+/usr/include/c++/11/atomic:225:7: note: candidate: ‘std::atomic<_Tp>::atomic() [with _Tp = double]’
+  225 |       atomic() = default;
+      |       ^~~~~~
+/usr/include/c++/11/atomic:225:7: note:   candidate expects 0 arguments, 2 provided
+

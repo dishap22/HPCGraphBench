@@ -1,0 +1,25 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/sssp/l2/run_1/binary generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter10.cpp
+Return code: 1
+Compile time: 0.214s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter10.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter10.cpp:3:5: error: ‘dist_copy’ was not declared in this scope
+    3 |     dist_copy = new double[n];
+      |     ^~~~~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter10.cpp:4:10: error: ‘uninitialized_fill_n’ is not a member of ‘std’
+    4 |     std::uninitialized_fill_n(dist_copy, n, std::numeric_limits<double>::infinity());
+      |          ^~~~~~~~~~~~~~~~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter10.cpp:4:50: error: ‘numeric_limits’ is not a member of ‘std’
+    4 |     std::uninitialized_fill_n(dist_copy, n, std::numeric_limits<double>::infinity());
+      |                                                  ^~~~~~~~~~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter10.cpp:4:65: error: expected primary-expression before ‘double’
+    4 |     std::uninitialized_fill_n(dist_copy, n, std::numeric_limits<double>::infinity());
+      |                                                                 ^~~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter10.cpp:39:10: error: ‘copy’ is not a member of ‘std’
+   39 |     std::copy(dist_copy, dist_copy + n, dist);
+      |          ^~~~
+

@@ -1,0 +1,22 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/bfs/l2/run_1/binary generated/llama-3.2-3b-instruct/bfs/l2/run_1/assembled_iter1.cpp
+Return code: 1
+Compile time: 0.534s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/bfs/l2/run_1/assembled_iter1.cpp: In function ‘void bfs(int, int*, int*, int, int*)’:
+generated/llama-3.2-3b-instruct/bfs/l2/run_1/assembled_iter1.cpp:24:13: error: not enough for loops to collapse
+   24 |             int neighbor = col_indices[j];
+      |             ^~~
+generated/llama-3.2-3b-instruct/bfs/l2/run_1/assembled_iter1.cpp:24:40: error: ‘j’ was not declared in this scope
+   24 |             int neighbor = col_indices[j];
+      |                                        ^
+generated/llama-3.2-3b-instruct/bfs/l2/run_1/assembled_iter1.cpp:41:13: error: not enough for loops to collapse
+   41 |             int neighbor = col_indices[j];
+      |             ^~~
+generated/llama-3.2-3b-instruct/bfs/l2/run_1/assembled_iter1.cpp:41:40: error: ‘j’ was not declared in this scope
+   41 |             int neighbor = col_indices[j];
+      |                                        ^
+

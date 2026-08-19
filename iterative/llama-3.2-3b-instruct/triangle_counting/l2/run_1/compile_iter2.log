@@ -1,0 +1,55 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/binary generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter2.cpp
+Return code: 1
+Compile time: 0.419s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter2.cpp: In function ‘long long int count_triangles(int, int*, int*)’:
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter2.cpp:18:48: error: no matching function for call to ‘max(int&, long int)’
+   18 |                     common_neighbors = std::max(common_neighbors, std::upper_bound(col_indices + v_offset, col_indices + v_end, col_indices[w]) - col_indices);
+      |                                        ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/bits/char_traits.h:39,
+                 from /usr/include/c++/11/ios:40,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter2.cpp:1:
+/usr/include/c++/11/bits/stl_algobase.h:254:5: note: candidate: ‘template<class _Tp> constexpr const _Tp& std::max(const _Tp&, const _Tp&)’
+  254 |     max(const _Tp& __a, const _Tp& __b)
+      |     ^~~
+/usr/include/c++/11/bits/stl_algobase.h:254:5: note:   template argument deduction/substitution failed:
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter2.cpp:18:48: note:   deduced conflicting types for parameter ‘const _Tp’ (‘int’ and ‘long int’)
+   18 |                     common_neighbors = std::max(common_neighbors, std::upper_bound(col_indices + v_offset, col_indices + v_end, col_indices[w]) - col_indices);
+      |                                        ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/bits/char_traits.h:39,
+                 from /usr/include/c++/11/ios:40,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/include/c++/11/iostream:39,
+                 from generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter2.cpp:1:
+/usr/include/c++/11/bits/stl_algobase.h:300:5: note: candidate: ‘template<class _Tp, class _Compare> constexpr const _Tp& std::max(const _Tp&, const _Tp&, _Compare)’
+  300 |     max(const _Tp& __a, const _Tp& __b, _Compare __comp)
+      |     ^~~
+/usr/include/c++/11/bits/stl_algobase.h:300:5: note:   template argument deduction/substitution failed:
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter2.cpp:18:48: note:   deduced conflicting types for parameter ‘const _Tp’ (‘int’ and ‘long int’)
+   18 |                     common_neighbors = std::max(common_neighbors, std::upper_bound(col_indices + v_offset, col_indices + v_end, col_indices[w]) - col_indices);
+      |                                        ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/algorithm:62,
+                 from generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter2.cpp:3:
+/usr/include/c++/11/bits/stl_algo.h:3461:5: note: candidate: ‘template<class _Tp> constexpr _Tp std::max(std::initializer_list<_Tp>)’
+ 3461 |     max(initializer_list<_Tp> __l)
+      |     ^~~
+/usr/include/c++/11/bits/stl_algo.h:3461:5: note:   template argument deduction/substitution failed:
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter2.cpp:18:48: note:   mismatched types ‘std::initializer_list<_Tp>’ and ‘int’
+   18 |                     common_neighbors = std::max(common_neighbors, std::upper_bound(col_indices + v_offset, col_indices + v_end, col_indices[w]) - col_indices);
+      |                                        ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/algorithm:62,
+                 from generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter2.cpp:3:
+/usr/include/c++/11/bits/stl_algo.h:3467:5: note: candidate: ‘template<class _Tp, class _Compare> constexpr _Tp std::max(std::initializer_list<_Tp>, _Compare)’
+ 3467 |     max(initializer_list<_Tp> __l, _Compare __comp)
+      |     ^~~
+/usr/include/c++/11/bits/stl_algo.h:3467:5: note:   template argument deduction/substitution failed:
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter2.cpp:18:48: note:   mismatched types ‘std::initializer_list<_Tp>’ and ‘int’
+   18 |                     common_neighbors = std::max(common_neighbors, std::upper_bound(col_indices + v_offset, col_indices + v_end, col_indices[w]) - col_indices);
+      |                                        ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+

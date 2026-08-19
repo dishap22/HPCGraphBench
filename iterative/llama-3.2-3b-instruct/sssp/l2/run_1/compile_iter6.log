@@ -1,0 +1,32 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/sssp/l2/run_1/binary generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter6.cpp
+Return code: 1
+Compile time: 0.576s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter6.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter6.cpp:28:44: error: ‘const struct std::pair<int, int>’ has no member named ‘third’
+   28 |                 const double weight = edge.third;
+      |                                            ^~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter6.cpp:36:65: error: request for member ‘begin’ in ‘dist’, which is of non-class type ‘double*’
+   36 |         if (std::equal(dist_copy.begin(), dist_copy.end(), dist.begin(), [](double a, double b) {
+      |                                                                 ^~~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter6.cpp:42:30: error: cannot convert ‘std::atomic<double>*’ to ‘double*’ in assignment
+   42 |         dist = dist_copy.data();
+      |                ~~~~~~~~~~~~~~^~
+      |                              |
+      |                              std::atomic<double>*
+In file included from /usr/include/c++/11/vector:66,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter6.cpp:2:
+/usr/include/c++/11/bits/stl_uninitialized.h: In instantiation of ‘_ForwardIterator std::uninitialized_fill_n(_ForwardIterator, _Size, const _Tp&) [with _ForwardIterator = std::atomic<double>*; _Size = long unsigned int; _Tp = std::atomic<double>]’:
+/usr/include/c++/11/bits/stl_uninitialized.h:410:39:   required from ‘_ForwardIterator std::__uninitialized_fill_n_a(_ForwardIterator, _Size, const _Tp&, std::allocator<_Tp2>&) [with _ForwardIterator = std::atomic<double>*; _Size = long unsigned int; _Tp = std::atomic<double>; _Tp2 = std::atomic<double>]’
+/usr/include/c++/11/bits/stl_vector.h:1596:33:   required from ‘void std::vector<_Tp, _Alloc>::_M_fill_initialize(std::vector<_Tp, _Alloc>::size_type, const value_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::value_type = std::atomic<double>]’
+/usr/include/c++/11/bits/stl_vector.h:525:9:   required from ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>::size_type, const value_type&, const allocator_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::value_type = std::atomic<double>; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >]’
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter6.cpp:17:63:   required from here
+/usr/include/c++/11/bits/stl_uninitialized.h:288:63: error: static assertion failed: result type must be constructible from input type
+  288 |       static_assert(is_constructible<_ValueType, const _Tp&>::value,
+      |                                                               ^~~~~
+/usr/include/c++/11/bits/stl_uninitialized.h:288:63: note: ‘std::integral_constant<bool, false>::value’ evaluates to false
+

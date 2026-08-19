@@ -1,0 +1,22 @@
+{
+  "model": "llama-3.2-3b-instruct",
+  "problem": "bfs",
+  "prompt_level": "l2",
+  "run": 1,
+  "timestamp": "2026-08-18T19:08:25.842510+00:00",
+  "mode": "iterative",
+  "max_iterations": 10,
+  "iterations_used": 3,
+  "compile_success_iteration": 3,
+  "total_generation_time": 71.48587731400039,
+  "total_prompt_tokens": 1408,
+  "total_output_tokens": 1006,
+  "code_extracted": true,
+  "compile_success": true,
+  "compile_time": 0.3657202150207013,
+  "compile_return_code": 0,
+  "execution_success": true,
+  "output_correct": true,
+  "correctness_details": "All test cases passed.",
+  "timed_out": null
+}

@@ -1,0 +1,44 @@
+```cpp
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    // Initialize distance to infinity for all vertices
+    std::vector<std::atomic<double>> dist_copy(n, std::numeric_limits<double>::infinity());
+    dist_copy[source] = 0.0;
+
+    #pragma omp parallel for
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            int u = src[j];
+            int v = dst[j];
+            double w = weight[j];
+
+            #pragma omp critical
+            {
+                double new_dist = dist_copy[u] + w;
+                if (new_dist < dist_copy[v]) {
+                    dist_copy[v] = new_dist;
+                }
+            }
+        }
+    }
+
+    bool changed = true;
+    while (changed) {
+        changed = false;
+        #pragma omp parallel for
+        for (int i = 0; i < m; i++) {
+            int u = src[i];
+            int v = dst[i];
+            double w = weight[i];
+
+            #pragma omp critical
+            {
+                double new_dist = dist_copy[u] + w;
+                if (new_dist < dist_copy[v]) {
+                    dist_copy[v] = new_dist;
+                    changed = true;
+                }
+            }
+        }
+    }
+}
+```

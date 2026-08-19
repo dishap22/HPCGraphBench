@@ -1,0 +1,31 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <atomic>
+#include <algorithm>
+
+#define INFINITY 1e100
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    std::vector<std::vector<std::pair<int, double>>> graph(n);
+    for (int i = 0; i < m; i++) {
+        graph[src[i]].push_back({dst[i], weight[i]});
+    }
+
+    for (int k = 0; k < n - 1; k++) {
+        std::vector<std::atomic<double>> dist_copy(dist, std::memory_order_relaxed);
+        #pragma omp parallel for
+        for (int i = 0; i < n; i++) {
+            for (const auto& edge : graph[i]) {
+                const double new_dist = dist_copy[i] + edge.second;
+                if (new_dist < dist_copy[edge.first]) {
+                    dist_copy[edge.first] = new_dist;
+                }
+            }
+        }
+        std::vector<double> temp_dist(dist, dist_copy.load(std::memory_order_relaxed));
+        std::vector<std::atomic<double>> temp_dist_copy(temp_dist, std::memory_order_relaxed);
+        dist_copy = temp_dist;
+    }
+}
+```

@@ -1,0 +1,179 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/sssp/l2/run_1/binary generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter3.cpp
+Return code: 1
+Compile time: 0.560s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter3.cpp: In function ‘void sssp(int, int, int*, int*, double*, int, double*)’:
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter3.cpp:15:83: error: no matching function for call to ‘std::vector<std::atomic<double> >::vector(double*&, std::memory_order)’
+   15 |         std::vector<std::atomic<double>> dist_copy(dist, std::memory_order_relaxed);
+      |                                                                                   ^
+In file included from /usr/include/c++/11/vector:67,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter3.cpp:2:
+/usr/include/c++/11/bits/stl_vector.h:653:9: note: candidate: ‘template<class _InputIterator, class> std::vector<_Tp, _Alloc>::vector(_InputIterator, _InputIterator, const allocator_type&) [with _InputIterator = _InputIterator; <template-parameter-2-2> = <template-parameter-1-2>; _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >]’
+  653 |         vector(_InputIterator __first, _InputIterator __last,
+      |         ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:653:9: note:   template argument deduction/substitution failed:
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter3.cpp:15:83: note:   deduced conflicting types for parameter ‘_InputIterator’ (‘double*’ and ‘std::memory_order’)
+   15 |         std::vector<std::atomic<double>> dist_copy(dist, std::memory_order_relaxed);
+      |                                                                                   ^
+In file included from /usr/include/c++/11/vector:67,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter3.cpp:2:
+/usr/include/c++/11/bits/stl_vector.h:625:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >]’
+  625 |       vector(initializer_list<value_type> __l,
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:625:43: note:   no known conversion for argument 1 from ‘double*’ to ‘std::initializer_list<std::atomic<double> >’
+  625 |       vector(initializer_list<value_type> __l,
+      |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/usr/include/c++/11/bits/stl_vector.h:607:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>&&, const allocator_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >]’
+  607 |       vector(vector&& __rv, const allocator_type& __m)
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:607:23: note:   no known conversion for argument 1 from ‘double*’ to ‘std::vector<std::atomic<double> >&&’
+  607 |       vector(vector&& __rv, const allocator_type& __m)
+      |              ~~~~~~~~~^~~~
+/usr/include/c++/11/bits/stl_vector.h:589:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>&&, const allocator_type&, std::false_type) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >; std::false_type = std::integral_constant<bool, false>]’
+  589 |       vector(vector&& __rv, const allocator_type& __m, false_type)
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:589:7: note:   candidate expects 3 arguments, 2 provided
+/usr/include/c++/11/bits/stl_vector.h:585:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>&&, const allocator_type&, std::true_type) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >; std::true_type = std::integral_constant<bool, true>]’
+  585 |       vector(vector&& __rv, const allocator_type& __m, true_type) noexcept
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:585:7: note:   candidate expects 3 arguments, 2 provided
+/usr/include/c++/11/bits/stl_vector.h:575:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(const std::vector<_Tp, _Alloc>&, const allocator_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >]’
+  575 |       vector(const vector& __x, const allocator_type& __a)
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:575:28: note:   no known conversion for argument 1 from ‘double*’ to ‘const std::vector<std::atomic<double> >&’
+  575 |       vector(const vector& __x, const allocator_type& __a)
+      |              ~~~~~~~~~~~~~~^~~
+/usr/include/c++/11/bits/stl_vector.h:572:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>&&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >]’
+  572 |       vector(vector&&) noexcept = default;
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:572:7: note:   candidate expects 1 argument, 2 provided
+/usr/include/c++/11/bits/stl_vector.h:553:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(const std::vector<_Tp, _Alloc>&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >]’
+  553 |       vector(const vector& __x)
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:553:7: note:   candidate expects 1 argument, 2 provided
+/usr/include/c++/11/bits/stl_vector.h:522:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>::size_type, const value_type&, const allocator_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::value_type = std::atomic<double>; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >]’ (near match)
+  522 |       vector(size_type __n, const value_type& __value,
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:522:7: note:   conversion of argument 1 would be ill-formed:
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter3.cpp:15:52: error: invalid conversion from ‘double*’ to ‘std::vector<std::atomic<double> >::size_type’ {aka ‘long unsigned int’} [-fpermissive]
+   15 |         std::vector<std::atomic<double>> dist_copy(dist, std::memory_order_relaxed);
+      |                                                    ^~~~
+      |                                                    |
+      |                                                    double*
+In file included from /usr/include/c++/11/vector:67,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter3.cpp:2:
+/usr/include/c++/11/bits/stl_vector.h:510:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>::size_type, const allocator_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >]’
+  510 |       vector(size_type __n, const allocator_type& __a = allocator_type())
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:510:51: note:   no known conversion for argument 2 from ‘std::memory_order’ to ‘const allocator_type&’ {aka ‘const std::allocator<std::atomic<double> >&’}
+  510 |       vector(size_type __n, const allocator_type& __a = allocator_type())
+      |                             ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/stl_vector.h:497:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(const allocator_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >]’
+  497 |       vector(const allocator_type& __a) _GLIBCXX_NOEXCEPT
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:497:7: note:   candidate expects 1 argument, 2 provided
+/usr/include/c++/11/bits/stl_vector.h:487:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector() [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >]’
+  487 |       vector() = default;
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:487:7: note:   candidate expects 0 arguments, 2 provided
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter3.cpp:25:55: error: ‘class std::vector<std::atomic<double> >’ has no member named ‘load’
+   25 |         std::vector<double> temp_dist(dist, dist_copy.load(std::memory_order_relaxed));
+      |                                                       ^~~~
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter3.cpp:26:93: error: no matching function for call to ‘std::vector<std::atomic<double> >::vector(std::vector<double>&, std::memory_order)’
+   26 |         std::vector<std::atomic<double>> temp_dist_copy(temp_dist, std::memory_order_relaxed);
+      |                                                                                             ^
+In file included from /usr/include/c++/11/vector:67,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter3.cpp:2:
+/usr/include/c++/11/bits/stl_vector.h:653:9: note: candidate: ‘template<class _InputIterator, class> std::vector<_Tp, _Alloc>::vector(_InputIterator, _InputIterator, const allocator_type&) [with _InputIterator = _InputIterator; <template-parameter-2-2> = <template-parameter-1-2>; _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >]’
+  653 |         vector(_InputIterator __first, _InputIterator __last,
+      |         ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:653:9: note:   template argument deduction/substitution failed:
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter3.cpp:26:93: note:   deduced conflicting types for parameter ‘_InputIterator’ (‘std::vector<double>’ and ‘std::memory_order’)
+   26 |         std::vector<std::atomic<double>> temp_dist_copy(temp_dist, std::memory_order_relaxed);
+      |                                                                                             ^
+In file included from /usr/include/c++/11/vector:67,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter3.cpp:2:
+/usr/include/c++/11/bits/stl_vector.h:625:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >]’
+  625 |       vector(initializer_list<value_type> __l,
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:625:43: note:   no known conversion for argument 1 from ‘std::vector<double>’ to ‘std::initializer_list<std::atomic<double> >’
+  625 |       vector(initializer_list<value_type> __l,
+      |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/usr/include/c++/11/bits/stl_vector.h:607:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>&&, const allocator_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >]’
+  607 |       vector(vector&& __rv, const allocator_type& __m)
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:607:23: note:   no known conversion for argument 1 from ‘std::vector<double>’ to ‘std::vector<std::atomic<double> >&&’
+  607 |       vector(vector&& __rv, const allocator_type& __m)
+      |              ~~~~~~~~~^~~~
+/usr/include/c++/11/bits/stl_vector.h:589:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>&&, const allocator_type&, std::false_type) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >; std::false_type = std::integral_constant<bool, false>]’
+  589 |       vector(vector&& __rv, const allocator_type& __m, false_type)
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:589:7: note:   candidate expects 3 arguments, 2 provided
+/usr/include/c++/11/bits/stl_vector.h:585:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>&&, const allocator_type&, std::true_type) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >; std::true_type = std::integral_constant<bool, true>]’
+  585 |       vector(vector&& __rv, const allocator_type& __m, true_type) noexcept
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:585:7: note:   candidate expects 3 arguments, 2 provided
+/usr/include/c++/11/bits/stl_vector.h:575:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(const std::vector<_Tp, _Alloc>&, const allocator_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >]’
+  575 |       vector(const vector& __x, const allocator_type& __a)
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:575:28: note:   no known conversion for argument 1 from ‘std::vector<double>’ to ‘const std::vector<std::atomic<double> >&’
+  575 |       vector(const vector& __x, const allocator_type& __a)
+      |              ~~~~~~~~~~~~~~^~~
+/usr/include/c++/11/bits/stl_vector.h:572:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>&&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >]’
+  572 |       vector(vector&&) noexcept = default;
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:572:7: note:   candidate expects 1 argument, 2 provided
+/usr/include/c++/11/bits/stl_vector.h:553:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(const std::vector<_Tp, _Alloc>&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >]’
+  553 |       vector(const vector& __x)
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:553:7: note:   candidate expects 1 argument, 2 provided
+/usr/include/c++/11/bits/stl_vector.h:522:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>::size_type, const value_type&, const allocator_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::value_type = std::atomic<double>; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >]’
+  522 |       vector(size_type __n, const value_type& __value,
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:522:24: note:   no known conversion for argument 1 from ‘std::vector<double>’ to ‘std::vector<std::atomic<double> >::size_type’ {aka ‘long unsigned int’}
+  522 |       vector(size_type __n, const value_type& __value,
+      |              ~~~~~~~~~~^~~
+/usr/include/c++/11/bits/stl_vector.h:510:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(std::vector<_Tp, _Alloc>::size_type, const allocator_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::size_type = long unsigned int; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >]’
+  510 |       vector(size_type __n, const allocator_type& __a = allocator_type())
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:510:24: note:   no known conversion for argument 1 from ‘std::vector<double>’ to ‘std::vector<std::atomic<double> >::size_type’ {aka ‘long unsigned int’}
+  510 |       vector(size_type __n, const allocator_type& __a = allocator_type())
+      |              ~~~~~~~~~~^~~
+/usr/include/c++/11/bits/stl_vector.h:497:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector(const allocator_type&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >; std::vector<_Tp, _Alloc>::allocator_type = std::allocator<std::atomic<double> >]’
+  497 |       vector(const allocator_type& __a) _GLIBCXX_NOEXCEPT
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:497:7: note:   candidate expects 1 argument, 2 provided
+/usr/include/c++/11/bits/stl_vector.h:487:7: note: candidate: ‘std::vector<_Tp, _Alloc>::vector() [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >]’
+  487 |       vector() = default;
+      |       ^~~~~~
+/usr/include/c++/11/bits/stl_vector.h:487:7: note:   candidate expects 0 arguments, 2 provided
+generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter3.cpp:27:21: error: no match for ‘operator=’ (operand types are ‘std::vector<std::atomic<double> >’ and ‘std::vector<double>’)
+   27 |         dist_copy = temp_dist;
+      |                     ^~~~~~~~~
+In file included from /usr/include/c++/11/vector:72,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter3.cpp:2:
+/usr/include/c++/11/bits/vector.tcc:198:5: note: candidate: ‘std::vector<_Tp, _Alloc>& std::vector<_Tp, _Alloc>::operator=(const std::vector<_Tp, _Alloc>&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >]’
+  198 |     vector<_Tp, _Alloc>::
+      |     ^~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/vector.tcc:199:42: note:   no known conversion for argument 1 from ‘std::vector<double>’ to ‘const std::vector<std::atomic<double> >&’
+  199 |     operator=(const vector<_Tp, _Alloc>& __x)
+      |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+In file included from /usr/include/c++/11/vector:67,
+                 from generated/llama-3.2-3b-instruct/sssp/l2/run_1/assembled_iter3.cpp:2:
+/usr/include/c++/11/bits/stl_vector.h:709:7: note: candidate: ‘std::vector<_Tp, _Alloc>& std::vector<_Tp, _Alloc>::operator=(std::vector<_Tp, _Alloc>&&) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >]’
+  709 |       operator=(vector&& __x) noexcept(_Alloc_traits::_S_nothrow_move())
+      |       ^~~~~~~~
+/usr/include/c++/11/bits/stl_vector.h:709:26: note:   no known conversion for argument 1 from ‘std::vector<double>’ to ‘std::vector<std::atomic<double> >&&’
+  709 |       operator=(vector&& __x) noexcept(_Alloc_traits::_S_nothrow_move())
+      |                 ~~~~~~~~~^~~
+/usr/include/c++/11/bits/stl_vector.h:730:7: note: candidate: ‘std::vector<_Tp, _Alloc>& std::vector<_Tp, _Alloc>::operator=(std::initializer_list<_Tp>) [with _Tp = std::atomic<double>; _Alloc = std::allocator<std::atomic<double> >]’
+  730 |       operator=(initializer_list<value_type> __l)
+      |       ^~~~~~~~
+/usr/include/c++/11/bits/stl_vector.h:730:46: note:   no known conversion for argument 1 from ‘std::vector<double>’ to ‘std::initializer_list<std::atomic<double> >’
+  730 |       operator=(initializer_list<value_type> __l)
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+

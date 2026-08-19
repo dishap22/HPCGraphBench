@@ -1,0 +1,50 @@
+```cpp
+#include <iostream>
+#include <vector>
+
+// Function to count triangles in the graph using OpenMP
+long long count_triangles(int n, int* row_offsets, int* col_indices) {
+    // Initialize total triangle count to 0
+    long long total_triangles = 0;
+
+    #pragma omp parallel for reduction(+: total_triangles)
+    for (int u = 0; u < n; ++u) {
+        // Get the start and end indices of the current vertex's neighbors
+        int start = row_offsets[u];
+        int end = row_offsets[u + 1];
+
+        // Iterate over each neighbor of the current vertex
+        for (int v = start; v < end; ++v) {
+            // Get the start and end indices of the current neighbor's neighbors
+            int v_start = row_offsets[v];
+            int v_end = row_offsets[v + 1];
+
+            // Iterate over each neighbor of the current neighbor
+            for (int w = v_start; w < v_end; ++w) {
+                // Check if the current neighbor is greater than the current vertex
+                if (col_indices[w] > u) {
+                    // Get the start and end indices of the common neighbors of the current vertex and the current neighbor
+                    int common_start = std::max(start, v_start);
+                    int common_end = std::min(end, v_end);
+
+                    // Count the number of common neighbors
+                    int common_neighbors = 0;
+                    for (int i = common_start; i < common_end; ++i) {
+                        if (col_indices[i] > u && col_indices[i] < v) {
+                            ++common_neighbors;
+                        }
+                    }
+
+                    // Add the number of common neighbors to the total triangle count
+                    total_triangles += common_neighbors;
+                }
+            }
+        }
+    }
+
+    // Return the total triangle count
+    return total_triangles;
+}
+```
+
+This function uses OpenMP to parallelize the iteration over each vertex and its neighbors. The `#pragma omp parallel for` directive parallelizes the loop over each vertex, and the `reduction(+: total_triangles)` directive accumulates the total triangle count from each thread. The function also uses a nested loop to iterate over each neighbor of each vertex and its neighbors, and another nested loop to count the common neighbors of the current vertex and the current neighbor. The `std::max` and `std::min` functions are used to find the start and end indices of the common neighbors.

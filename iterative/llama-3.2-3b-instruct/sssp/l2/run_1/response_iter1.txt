@@ -1,0 +1,61 @@
+```cpp
+#include <iostream>
+#include <vector>
+#include <atomic>
+#include <algorithm>
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    // Initialize distances to infinity for all vertices
+    for (int i = 0; i < n; i++) {
+        dist[i] = INFINITY;
+    }
+    dist[source] = 0.0;
+
+    // Relax edges in parallel
+    int num_threads = std::thread::hardware_concurrency();
+    std::vector<std::atomic<double>> dists(n, 0.0);
+    std::vector<std::vector<std::pair<int, int>>> edges;
+    for (int i = 0; i < m; i++) {
+        edges.push_back({src[i], dst[i], weight[i]});
+    }
+
+    #pragma omp parallel for num_threads(num_threads)
+    for (int i = 0; i < n; i++) {
+        for (auto& edge : edges) {
+            int u = edge.first;
+            int v = edge.second;
+            double w = edge.third;
+            double new_dist = dist[u] + w;
+            if (new_dist < dists[v]) {
+                dists[v] = new_dist;
+            }
+        }
+    }
+
+    // Check for convergence
+    bool changed = true;
+    while (changed) {
+        changed = false;
+        #pragma omp parallel for num_threads(num_threads)
+        for (int i = 0; i < n; i++) {
+            for (auto& edge : edges) {
+                int u = edge.first;
+                int v = edge.second;
+                double w = edge.third;
+                double new_dist = dist[u] + w;
+                if (new_dist < dists[v]) {
+                    dists[v] = new_dist;
+                    changed = true;
+                }
+            }
+        }
+    }
+
+    // Print the shortest distances
+    for (int i = 0; i < n; i++) {
+        std::cout << "Distance from source " << source << " to vertex " << i << ": " << dist[i] << std::endl;
+    }
+}
+```
+
+Note: This code assumes that the `INFINITY` constant is defined elsewhere in your code. If not, you can define it as `const double INFINITY = 1e100;` at the top of the file.

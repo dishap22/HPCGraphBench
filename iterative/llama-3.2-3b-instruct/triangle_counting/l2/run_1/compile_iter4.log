@@ -1,0 +1,19 @@
+Command: g++ -O3 -fopenmp -std=c++17 -o generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/binary generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter4.cpp
+Return code: 1
+Compile time: 0.424s
+
+--- STDOUT ---
+
+
+--- STDERR ---
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter4.cpp: In function ‘long long int count_triangles(int, int*, int*)’:
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter4.cpp:17:33: error: invalid type argument of unary ‘*’ (have ‘int’)
+   17 |                 if (col_indices[*it] < row_offsets[u + 1]) {
+      |                                 ^~~
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter4.cpp:18:118: error: invalid type argument of unary ‘*’ (have ‘int’)
+   18 |                     common_neighbors = std::max(common_neighbors, static_cast<long long>(std::distance(col_indices + *it, std::upper_bound(col_indices + v, col_indices + row_offsets[u + 1], *it, std::greater<int>())) - col_indices));
+      |                                                                                                                      ^~~
+generated/llama-3.2-3b-instruct/triangle_counting/l2/run_1/assembled_iter4.cpp:18:191: error: invalid type argument of unary ‘*’ (have ‘int’)
+   18 |                     common_neighbors = std::max(common_neighbors, static_cast<long long>(std::distance(col_indices + *it, std::upper_bound(col_indices + v, col_indices + row_offsets[u + 1], *it, std::greater<int>())) - col_indices));
+      |                                                                                                                                                                                               ^~~
+

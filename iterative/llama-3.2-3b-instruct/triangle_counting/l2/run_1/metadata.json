@@ -1,0 +1,22 @@
+{
+  "model": "llama-3.2-3b-instruct",
+  "problem": "triangle_counting",
+  "prompt_level": "l2",
+  "run": 1,
+  "timestamp": "2026-08-18T19:18:51.095894+00:00",
+  "mode": "iterative",
+  "max_iterations": 10,
+  "iterations_used": 10,
+  "compile_success_iteration": null,
+  "total_generation_time": 129.1321854967391,
+  "total_prompt_tokens": 6138,
+  "total_output_tokens": 2878,
+  "code_extracted": true,
+  "compile_success": true,
+  "compile_time": 0.5263546589994803,
+  "compile_return_code": 0,
+  "execution_success": true,
+  "output_correct": false,
+  "correctness_details": "Graph size 1000: Execution timed out after 120s. Your algorithm is too slow or contains an infinite loop.\nGraph size 10000: Runtime error (exit code -11).\nStderr: \nGraph size 100000: Runtime error (exit code -11).\nStderr: ",
+  "timed_out": null
+}

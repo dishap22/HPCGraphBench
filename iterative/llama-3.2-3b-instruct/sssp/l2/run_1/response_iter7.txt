@@ -1,0 +1,42 @@
+```cpp
+#include <vector>
+#include <algorithm>
+#include <atomic>
+#include <iostream>
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    // Initialize the distance array with INFINITY for all vertices
+    std::vector<std::atomic<double>> dist_copy(n, std::numeric_limits<double>::infinity());
+    for (int i = 0; i < n; i++) {
+        dist_copy[i] = dist[i];
+    }
+
+    // Relax all edges m times
+    for (int i = 0; i < n - 1; i++) {
+        #pragma omp parallel for num_threads(n)
+        for (int j = 0; j < m; j++) {
+            int u = src[j], v = dst[j];
+            double w = weight[j];
+            #pragma omp critical
+            {
+                if (dist_copy[u] + w < dist_copy[v]) {
+                    dist_copy[v] = dist_copy[u] + w;
+                }
+            }
+        }
+    }
+
+    // Check for negative-weight cycles
+    for (int j = 0; j < m; j++) {
+        int u = src[j], v = dst[j];
+        double w = weight[j];
+        #pragma omp critical
+        {
+            if (dist_copy[u] + w < dist_copy[v]) {
+                std::cout << "Negative-weight cycle detected" << std::endl;
+                return;
+            }
+        }
+    }
+}
+```

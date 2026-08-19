@@ -1,0 +1,53 @@
+```cpp
+#include <vector>
+#include <atomic>
+#include <numeric>
+#include <limits>
+
+void sssp(int n, int m, int* src, int* dst, double* weight, int source, double* dist) {
+    // Initialize distance to infinity for all vertices
+    std::vector<std::atomic<double>> dist_copy(n, std::numeric_limits<double>::infinity());
+    for (int i = 0; i < n; i++) {
+        dist_copy[i] = std::atomic<double>(std::numeric_limits<double>::infinity());
+    }
+    dist_copy[source] = 0.0;
+
+    // Relax edges in parallel
+    #pragma omp parallel for
+    for (int i = 0; i < m; i++) {
+        int u = src[i];
+        int v = dst[i];
+        double w = weight[i];
+        #pragma omp critical
+        {
+            if (dist_copy[u] + w < dist_copy[v]) {
+                dist_copy[v] = dist_copy[u] + w;
+            }
+        }
+    }
+
+    // Check for convergence
+    bool changed = true;
+    while (changed) {
+        changed = false;
+        #pragma omp parallel for
+        for (int i = 0; i < m; i++) {
+            int u = src[i];
+            int v = dst[i];
+            double w = weight[i];
+            #pragma omp critical
+            {
+                if (dist_copy[u] + w < dist_copy[v]) {
+                    dist_copy[v] = dist_copy[u] + w;
+                    changed = true;
+                }
+            }
+        }
+    }
+
+    // Copy final distances to dist array
+    for (int i = 0; i < n; i++) {
+        dist[i] = dist_copy[i];
+    }
+}
+```
