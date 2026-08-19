@@ -30,7 +30,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --gres=gpu:1
 #SBATCH --exclude=gnode035
-#SBATCH --mem=16G
+#SBATCH --mem=24G
 #SBATCH --time=12:00:00
 
 set -euo pipefail
@@ -78,7 +78,7 @@ source "$VENV_DIR/bin/activate"
 echo "Activated virtualenv: $VENV_DIR ($(python --version))"
 
 # Install requirements if packages are missing
-if ! python -c "import yaml, torch, transformers" 2>/dev/null; then
+if ! python -c "import yaml, torch, transformers, accelerate" 2>/dev/null; then
     echo "Installing requirements..."
     pip install --no-cache-dir -r requirements.txt || python -m pip install -r requirements.txt
 fi

@@ -91,7 +91,7 @@ class HFLocalModel(BaseModel):
         if torch.cuda.is_available():
             torch.cuda.manual_seed_all(self._seed)
 
-        # Move to available device.
+        # Detect available device.
         self._device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         if self._device.type == "cpu":
             self._torch_dtype = torch.float32
@@ -99,9 +99,8 @@ class HFLocalModel(BaseModel):
         # Load tokenizer.
         self._tokenizer = self._load_tokenizer(config)
 
-        # Load model.
+        # Load model (device_map="auto" handles multi-GPU placement).
         self._model = self._load_model(config)
-        self._model.to(self._device)
         self._model.eval()
 
         logger.info(
@@ -187,12 +186,19 @@ class HFLocalModel(BaseModel):
         """
         model_class_name = config.get("model_class", "AutoModelForCausalLM")
 
+        # Use device_map="auto" to shard across all available GPUs (and
+        # overflow to CPU / disk when GPU VRAM is insufficient).  For
+        # single-GPU setups that fit in memory this behaves identically
+        # to the old explicit .to(device) path.
+        dm = "auto" if self._device.type == "cuda" else None
+
         if model_class_name == "GPTNeoXForCausalLM":
             from transformers import GPTNeoXForCausalLM
             model = GPTNeoXForCausalLM.from_pretrained(
                 config["model_path"],
                 torch_dtype=self._torch_dtype,
                 trust_remote_code=self._trust_remote_code,
+                device_map=dm,
             )
         else:
             from transformers import AutoModelForCausalLM
@@ -200,6 +206,7 @@ class HFLocalModel(BaseModel):
                 config["model_path"],
                 torch_dtype=self._torch_dtype,
                 trust_remote_code=self._trust_remote_code,
+                device_map=dm,
             )
 
         return model
@@ -239,12 +246,17 @@ class HFLocalModel(BaseModel):
         """
         formatted_prompt = self._format_prompt(prompt)
 
+        # When device_map="auto" is used, different layers may live on
+        # different GPUs.  Send inputs to the device of the model's first
+        # parameter so the embedding layer can process them; Accelerate
+        # takes care of moving activations between devices after that.
+        target_device = next(self._model.parameters()).device
         inputs = self._tokenizer(
             formatted_prompt,
             return_tensors="pt",
             padding=False,
             truncation=True,
-        ).to(self._device)
+        ).to(target_device)
 
         # Pop token_type_ids if present (GPTNeoX does not accept token_type_ids)
         if "token_type_ids" in inputs:

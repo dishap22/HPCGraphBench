@@ -9,6 +9,7 @@ pandas>=2.0.0
 # Model inference
 torch>=2.0.0
 transformers>=4.43.0
+accelerate>=0.26.0       # Required for device_map="auto" multi-GPU model sharding
 
 # NOTE: Install torch with the correct CUDA version for your cluster:
 #   pip install torch --index-url https://download.pytorch.org/whl/cu118

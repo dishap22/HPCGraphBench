@@ -25,7 +25,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --gres=gpu:1
 #SBATCH --exclude=gnode035
-#SBATCH --mem=16G
+#SBATCH --mem=24G
 #SBATCH --time=04:00:00
 
 
@@ -79,7 +79,7 @@ source "$VENV_DIR/bin/activate"
 echo "Activated virtualenv: $VENV_DIR ($(python --version))"
 
 # Install missing dependencies inside the virtual environment
-if ! python -c "import torch, yaml, transformers" 2>/dev/null; then
+if ! python -c "import torch, yaml, transformers, accelerate" 2>/dev/null; then
     echo "=== Installing requirements into virtual environment ==="
     python -m pip install --upgrade pip
     python -m pip install -r requirements.txt
