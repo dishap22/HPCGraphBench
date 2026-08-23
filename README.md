@@ -1,6 +1,6 @@
-# SLM OpenMP Graph Algorithm Benchmark
+# OpenMP Graph Algorithm Benchmark
 
-A production-quality framework for evaluating Small Language Models (SLMs) on parallel graph algorithm code generation using OpenMP. Designed for reproducibility, resumability, and extensibility on HPC clusters with SLURM.
+A framework for evaluating Language Models on parallel graph algorithm code generation using OpenMP. Designed for reproducibility, resumability, and extensibility on HPC clusters with SLURM.
 
 ## Overview
 
@@ -91,7 +91,7 @@ This framework evaluates **5 language models** across **3 graph problems** and *
 ```bash
 # Clone the repository
 git clone <repo-url>
-cd slm-par-graph-eval-
+cd HPCGraphBench
 
 # Create virtual environment
 python -m venv venv
@@ -194,18 +194,18 @@ Connect to IIIT VPN, then copy the project directory to Ada:
 
 **From Linux:**
 ```bash
-rsync -avz ./ username@ada.iiit.ac.in:~/SLM-GraphBench
+rsync -avz ./ username@ada.iiit.ac.in:~/HPCGraphBench
 ```
 
 **From Windows PowerShell:**
 ```powershell
-scp -r C:\path\to\SLM-GraphBench username@ada.iiit.ac.in:~/SLM-GraphBench
+scp -r C:\path\to\HPCGraphBench username@ada.iiit.ac.in:~/HPCGraphBench
 ```
 
 ### 2. Connect & Submit SLURM Benchmark Job
 ```bash
 ssh -X username@ada.iiit.ac.in
-cd ~/SLM-GraphBench
+cd ~/HPCGraphBench
 
 # Ensure log directory exists
 mkdir -p logs/slurm
